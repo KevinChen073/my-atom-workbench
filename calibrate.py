@@ -25,5 +25,5 @@ def controls(out):
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,default=ROOT/".cache"/"controls");a=ap.parse_args()
     if not a.out.resolve().is_relative_to((ROOT/".cache").resolve()):ap.error("Control fixtures belong under .cache/")
-    summary=controls(a.out);dump(ROOT/"results"/"calibration.json",summary)
+    summary=controls(a.out);dump(a.out/"calibration.json",summary)
     print("Rejected",sum(s["rejected"] for s in summary),"/",len(summary))

@@ -12,7 +12,7 @@ import { build as buildVite } from 'vite'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const [output, split, ...requested] = process.argv.slice(2)
-const cases = fs.readFileSync(path.join(root,'dataset',split+'.jsonl'),'utf8').trim().split(/\r?\n/).map(JSON.parse)
+const cases = fs.readFileSync(path.join(root,'dataset','repo-change','v1',split+'.jsonl'),'utf8').trim().split(/\r?\n/).map(JSON.parse)
 const json = file => JSON.parse(fs.readFileSync(file,'utf8'))
 const now = () => performance.now()
 const logCheck = (list,name) => list.push(name)

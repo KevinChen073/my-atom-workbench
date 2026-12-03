@@ -1,5 +1,7 @@
 """Validate split identities and publish a reviewable requirement index."""
 import csv
+import json
+from skill_input import load_cases, packet
 from collections import Counter
 from bench import ROOT,read_cases
 splits={s:read_cases(s) for s in ("main","holdout","exceptions")}
@@ -13,10 +15,30 @@ for s,total in [("main",10),("holdout",2)]:
     assert all(v==total for v in Counter(r["category"] for r in splits[s]).values())
 for r in rows:
     assert all("/blob/" in ref["url"] and len(ref["url"].split("/blob/")[1].split("/")[0])==40 for ref in r["references"])
-with (ROOT/"dataset"/"catalog.csv").open("w",encoding="utf-8-sig",newline="") as f:
-    w=csv.writer(f);w.writerow(["编号","分组","类别","应用","目标实体","需求","验收入口","来源与题号","改编说明"])
-    for r in rows:
-        check=r.get("expected") or ("Vite 构建及产物消费" if r.get("build") else f'{len(r["checks"])} 个操作或断言；另检查候选范围与构建')
-        w.writerow([r["id"],r["split"],r["category"],r["app"],r["entity"],r["prompt"],check,
-            "\n".join(ref["url"]+" # "+ref["anchor"] for ref in r["references"]),r["adaptation"]])
-print("Validated 50 + 10 + 5 distinct cases.")
+def topic(category):
+    if category in {"ui-library", "typescript", "toolchain"}:
+        return "技术改造"
+    return "错误异常流程" if category=="process-safety" else "功能与交互"
+
+
+entries=[]
+for r in rows:
+    check=r.get("expected") or ("Vite 构建及产物消费" if r.get("build") else f'{len(r["checks"])} 个操作或断言；另检查候选范围与构建')
+    entries.append([r["id"],r["split"],r["category"],r["app"],r["entity"],r["prompt"],check,
+                    "\n".join(ref["url"]+" # "+ref["anchor"] for ref in r["references"]),r["adaptation"],
+                    "Agent","repo-change/v1",topic(r["category"])])
+for line in (ROOT/"dataset/myatom/v1/cases.jsonl").read_text("utf8").splitlines():
+    r=json.loads(line)
+    entries.append([r["id"],r["split"],r["category"],r["task"],"",r["prompt"],"原生版本与浏览器抽检",
+                    r["source"],"原生场景快照","Agent","myatom/v1",topic(r["category"])])
+for r in load_cases():
+    entries.append([r["id"],r["split"],r["category"],"","",packet(r)["request"],"两份文档及独立评分",
+                    r["source"],"复用基线或自建流程题","Skill","design-skill/v1",topic(r["category"])])
+ids=[r[0] for r in entries]
+if len(set(ids))!=len(ids):
+    raise ValueError("Duplicate case IDs")
+with (ROOT/"dataset/catalog.csv").open("w",encoding="utf-8-sig",newline="") as file:
+    writer=csv.writer(file)
+    writer.writerow(["编号","分组","类别","应用","目标实体","需求","验收入口","来源与题号","改编说明","面向对象","题包","主题"])
+    writer.writerows(entries)
+print(f"Indexed {len(entries)} cases.")

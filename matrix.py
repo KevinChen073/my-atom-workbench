@@ -9,7 +9,7 @@ for provider in ("gpt","deepseek","qwen"):
     p.add_argument("--"+provider+"-env",type=Path,required=True)
 p.add_argument("--execute",action="store_true")
 p.add_argument("--jobs",type=int,default=4)
-p.add_argument("--out",type=Path,default=ROOT/"results/matrix")
+p.add_argument("--out",type=Path,default=ROOT/".work/matrix")
 a=p.parse_args()
 for rep in range(1,4):
     for provider in ("gpt","deepseek","qwen"):

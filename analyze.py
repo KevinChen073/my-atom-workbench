@@ -42,6 +42,6 @@ def summarize(folder,split):
     dump(folder/"summary.json",result)
     return result
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,default=ROOT/"results"/"deepseek-single-r1")
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,default=ROOT/".work"/"repo-change-main-r1")
     p.add_argument("--split",choices=["main","holdout"],default="main");a=p.parse_args()
     print(json.dumps(summarize(a.out,a.split),indent=2))

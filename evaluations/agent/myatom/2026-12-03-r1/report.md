@@ -41,8 +41,8 @@
 
 本轮使用 D 盘 MYATOM 工作树，模型请求名 deepseek-chat。客户端实际创建项目并提交 run，调用 decisions 回答澄清、审核计划，读取事件，再用版本预览票据打开浏览器。审批采用脚本规则，5 次均未进入需人工修复或追加预算的状态。这两种状态在客户端的策略是记录并停止该题。原生工作树含既有未提交改动，关键源码哈希已记录。因原 Python 3.11 虚拟环境失效，本轮用系统 Python 3.14.3 运行。
 
-- [命令行启动与复验](../docs/native-local.md) · [批量客户端](../native_smoke.py)
-- [逐次汇总](../results/native-local-20261203/trials.csv) · [28 次模型调用明细](../results/native-local-20261203/calls.csv)
-- [原始运行记录及两次复验](../results/native-local-20261203/) · [环境与源码版本](../results/native-local-20261203/environment.json)
+- [命令行启动与复验](../../../../subjects/agents/myatom/README.md) · [批量客户端](../../../../native_smoke.py)
+- [逐次汇总](./trials.csv) · [28 次模型调用明细](./calls.csv)
+- [原始运行记录及两次复验](./) · [环境与源码版本](./environment.json)
 
 这些数据覆盖四个项目的有限交互抽检。本轮选择了创建和迭代场景，没有运行 50 道技术升级题，也没有进行模型或单/多 Agent 对照。

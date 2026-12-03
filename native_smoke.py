@@ -13,8 +13,6 @@ import httpx
 from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parent
-COUNTER = "做一个中文单页计数器。初始显示「当前计数：0」，整数可以为负，三个按钮的文字分别为「加一」「减一」「归零」。计数用项目内置存储保存，刷新后仍保留。无外部接口，无登录，按钮可用键盘操作。"
-ITERATE = "迭代当前版本：新增「撤销」按钮，撤销上一次加一、减一或归零。仅支持一步撤销，用完禁用；旧版计数仍可读取，保留原按钮名称和原有功能。"
 FALLBACK = "做一个中文太阳能仪表页，显示发电量，点「日」显示 4 kWh，点「周」显示 28 kWh，再点「日」还原。初始为日视图，无需持久化，不使用网络。"
 
 def save(file, value):
@@ -91,21 +89,22 @@ def main():
     cfg=dotenv_values(a.myatom/".env")
     sys.path.insert(0,str(a.myatom))
     from tests.live_examples_smoke import plan_gaps
-    catalog={item["id"]:item for item in json.loads((a.myatom/"examples/catalog.json").read_text("utf8"))["examples"]}
-    examples=[catalog[key] for key in ("pomodoro_todo","elder_clicker","mobile_ordering")]
+    rows = (ROOT/"dataset/myatom/v1/cases.jsonl").read_text("utf8").splitlines()
+    cases = {item["task"]: item for item in map(json.loads, rows)}
+    examples = [cases[name] for name in ("pomodoro_todo", "elder_clicker", "mobile_ordering")]
     client=lambda:httpx.Client(base_url=a.base,trust_env=False,timeout=30)
     def check(words):
         return lambda plan:[w for w in words if w not in json.dumps(plan,ensure_ascii=False)]
     def example(n,item):
         with client() as http:
-            return run(a,cfg,http,n,item["id"],item["request_text"],lambda plan:plan_gaps(item["id"],plan))
+            return run(a,cfg,http,n,item["task"],item["prompt"],lambda plan:plan_gaps(item["task"],plan))
     with client() as http:
         health=http.get("/api/health");health.raise_for_status()
-        first=run(a,cfg,http,1,"counter",COUNTER,check(["计数","加一","归零"]))
+        first=run(a,cfg,http,1,"counter",cases["counter"]["prompt"],check(["计数","加一","归零"]))
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             futures=[pool.submit(example,n,item) for n,item in enumerate(examples,3)]
             if first.get("native_status")=="completed":
-                run(a,cfg,http,2,"counter_undo",ITERATE,check(["撤销"]),first["project_id"])
+                run(a,cfg,http,2,"counter_undo",cases["counter_undo"]["prompt"],check(["撤销"]),first["project_id"])
             else:run(a,cfg,http,2,"solar",FALLBACK,check(["kWh"]))
             for f in futures:f.result()
 if __name__=="__main__":main()

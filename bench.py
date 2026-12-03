@@ -12,8 +12,10 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent
+CASES = ROOT / "dataset" / "repo-change" / "v1"
+
 def read_cases(split):
-    return [json.loads(s) for s in (ROOT/"dataset"/(split+".jsonl")).read_text("utf-8").splitlines() if s]
+    return [json.loads(s) for s in (CASES/(split+".jsonl")).read_text("utf-8").splitlines() if s]
 
 def dump(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -156,7 +158,7 @@ def main():
     ap.add_argument("--ids",nargs="+")
     a=ap.parse_args()
     if a.jobs<1 or a.round<1:ap.error("Jobs and round must be positive.")
-    if a.out is None:a.out=ROOT/"results"/("deepseek-single-r1" if a.split=="main" else "holdout-single-r1")
+    if a.out is None:a.out=ROOT/".work"/("repo-change-"+a.split+"-r"+str(a.round))
     cases=[c for c in read_cases(a.split) if not a.ids or c["id"] in a.ids]
     if a.ids and set(a.ids)!={c["id"] for c in cases}:ap.error("Unknown ID in selected split.")
     if a.action=="safety":
@@ -168,11 +170,11 @@ def main():
         return
     if a.action=="verify":
         stamp=json.loads((a.out/"config.json").read_text("utf-8"))
-        fingerprint=hashlib.sha256((ROOT/"dataset"/(a.split+".jsonl")).read_bytes()).hexdigest()
+        fingerprint=hashlib.sha256((CASES/(a.split+".jsonl")).read_bytes()).hexdigest()
         if stamp["split"]!=a.split or stamp["dataset_sha256"]!=fingerprint:ap.error("Run and dataset version differ.")
         subprocess.run(["node",str(ROOT/"verify.mjs"),str(a.out.resolve()),a.split,*[c["id"] for c in cases]],check=True);return
     cfg=load_config(a.env_file,a.model)
-    claims={"model":cfg["MODEL_NAME"],"mode":a.mode,"round":a.round,"split":a.split,"budget_calls":2,"max_output_tokens":2300,"temperature":0,"dataset_sha256":hashlib.sha256((ROOT/"dataset"/(a.split+".jsonl")).read_bytes()).hexdigest()}
+    claims={"model":cfg["MODEL_NAME"],"mode":a.mode,"round":a.round,"split":a.split,"budget_calls":2,"max_output_tokens":2300,"temperature":0,"dataset_sha256":hashlib.sha256((CASES/(a.split+".jsonl")).read_bytes()).hexdigest()}
     p=a.out/"config.json"
     if p.exists() and json.loads(p.read_text("utf-8"))!=claims:sys.exit("Conflicting run configuration; select a new --out.")
     a.out.mkdir(parents=True,exist_ok=True)
