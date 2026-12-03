@@ -1,0 +1,84 @@
+{
+  "trial": 8,
+  "task": "archive-delete",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 254,
+      "completion_tokens": 500,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 386,
+      "completion_tokens": 600,
+      "finish_reason": "length"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 2,
+      "prompt_tokens": 386,
+      "completion_tokens": 106,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 603,
+      "completion_tokens": 648,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 625,
+      "completion_tokens": 563,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1519,
+      "completion_tokens": 2682,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "14ba9b14-6abf-4e40-8446-60cddf1fa5cc",
+  "run_id": "fae68e92-b6fb-4f99-b560-db6d57fab1c5",
+  "native_status": "completed",
+  "tokens": 8872,
+  "attempts": 6,
+  "fix_rounds": 0,
+  "native_error": null,
+  "elapsed_seconds": 106.68,
+  "events": [
+    {
+      "type": "model_output_issue",
+      "code": "length"
+    }
+  ],
+  "version_id": "5e083187-197b-4d7b-abb4-12b945999524",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "T 河岸简报",
+      "B 删除河岸简报",
+      "H 河岸简报",
+      "T 车站简报",
+      "R",
+      "H 河岸简报",
+      "T 车站简报"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 108.4
+}

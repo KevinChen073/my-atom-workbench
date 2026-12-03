@@ -1,0 +1,60 @@
+{
+  "workbench_commit": "dd29834e914f68b3b5631d34d0217943ad709940",
+  "source_head": "a68cb6de0d808c695300db11621d84a7553bfb50",
+  "source_file_sha256": {
+    "backend/api.py": "76f4714ad77dbba7b8c4b9ab6ff9875f4661123cda7426197bd869d1e4f409ce",
+    "backend/store.py": "bad30cfbebdecc8b5b2726129c508850d7849a2add14b598ab2ddaceea220523",
+    "backend/workflow.py": "46759601118d9bf46942ff48e79585f8d03288e9dc57380b70bf314442991040",
+    "backend/model.py": "c82eae0acb31a6986c2235fd1f551fb5581713b94ce894f1d4ae6ea2f545b906",
+    "templates/react-vite/package-lock.json": "ef3cad59875ff457f5e83e86a1dd01a42776a9e4864ef1ba9a1f934a295b52b5"
+  },
+  "tracked_local_modifications": [
+    "backend/api.py",
+    "backend/store.py",
+    "docs/ARCHITECTURE.md",
+    "web/src/App.tsx"
+  ],
+  "model_request_name": "deepseek-chat",
+  "reasoning_effort": "high",
+  "code_reasoning_effort": "none",
+  "native_limits": {
+    "tokens": 100000,
+    "calls": 80,
+    "seconds": 900,
+    "fix_rounds": 60
+  },
+  "pack_sha256": "1e7a5e2359a62b0fb84fa801ada66dd386f7c296d031fff76545d54b61588c64",
+  "python": "3.14.3",
+  "packages": {
+    "langgraph": "1.0.8",
+    "fastapi": "0.136.1",
+    "openai": "2.17.0",
+    "langgraph-checkpoint-sqlite": "3.0.3",
+    "httpx": "0.28.1"
+  },
+  "workers": "5 loopback MYATOM service instances, one native worker and SQLite database each; 2 cases sequentially per instance",
+  "lanes": {
+    "lane0": [
+      "N06",
+      "N36"
+    ],
+    "lane1": [
+      "N08",
+      "N42"
+    ],
+    "lane2": [
+      "N12",
+      "N48"
+    ],
+    "lane3": [
+      "N18",
+      "N27"
+    ],
+    "lane4": [
+      "N25",
+      "N35"
+    ]
+  },
+  "approval": "default clarification answers; original per-case keyword gate, one revision; no budget extensions",
+  "browser": "Playwright Chromium headless shell-1181; Windows host isolation; preview origin only"
+}

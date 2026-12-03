@@ -1,0 +1,80 @@
+{
+  "trial": 42,
+  "task": "doc-history",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 266,
+      "completion_tokens": 611,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 459,
+      "completion_tokens": 571,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 676,
+      "completion_tokens": 923,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1952,
+      "completion_tokens": 5304,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2019,
+      "completion_tokens": 6911,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "2495d432-4786-43ed-9e48-a0cee81e4eca",
+  "run_id": "4caf246c-0f32-425e-acdb-43822acba28d",
+  "native_status": "completed",
+  "tokens": 19692,
+  "attempts": 5,
+  "fix_rounds": 1,
+  "native_error": null,
+  "elapsed_seconds": 115.58,
+  "events": [
+    {
+      "type": "source_validation_failed",
+      "code": "invalid_layout"
+    }
+  ],
+  "version_id": "f0ecbb01-bfff-4aa7-a892-9446974ed6d8",
+  "build_ok": true,
+  "browser": {
+    "status": "check_incomplete",
+    "checks": [
+      "preview renders",
+      "B 打开目录",
+      "B 打开示例"
+    ],
+    "http": 200,
+    "stopped_at": "T 动手示例",
+    "error_type": "Error",
+    "visible_controls": [
+      "后退",
+      "前进",
+      "回首页",
+      "打开示例"
+    ]
+  },
+  "wall_seconds": 122.98
+}

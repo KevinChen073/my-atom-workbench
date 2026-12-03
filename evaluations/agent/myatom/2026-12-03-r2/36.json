@@ -1,0 +1,64 @@
+{
+  "trial": 36,
+  "task": "rectangle-tool",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 290,
+      "completion_tokens": 685,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 456,
+      "completion_tokens": 326,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 673,
+      "completion_tokens": 721,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1758,
+      "completion_tokens": 3958,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "90e17cbe-9e3e-4af2-ab65-99fedb3fa5b2",
+  "run_id": "886ce030-e018-4368-8c29-2611e33f7a99",
+  "native_status": "completed",
+  "tokens": 8867,
+  "attempts": 4,
+  "fix_rounds": 0,
+  "native_error": null,
+  "elapsed_seconds": 74.08,
+  "events": [],
+  "version_id": "fbc72225-534e-4806-b208-6b41c5f60cb0",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "COUNT [data-testid=board] rect 0",
+      "B 矩形",
+      "DRAG 20,30,120,90",
+      "COUNT [data-testid=board] rect 1",
+      "ATTR rect width 100",
+      "ATTR rect height 60"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 75.8
+}

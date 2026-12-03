@@ -1,0 +1,65 @@
+{
+  "trial": 25,
+  "task": "min-comment",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 256,
+      "completion_tokens": 648,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 436,
+      "completion_tokens": 205,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 653,
+      "completion_tokens": 502,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1474,
+      "completion_tokens": 1919,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "9de6cb7d-a808-41d9-85ab-fbd0c349928b",
+  "run_id": "7bcbe330-b181-4be5-bde1-43193e03cdfc",
+  "native_status": "completed",
+  "tokens": 6093,
+  "attempts": 4,
+  "fix_rounds": 0,
+  "native_error": null,
+  "elapsed_seconds": 93.3,
+  "events": [],
+  "version_id": "ed332e20-60b5-4cb2-b753-0cdae0c096e5",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "F 反馈意见 好",
+      "B 提交反馈",
+      "T 至少三个字",
+      "F 反馈意见 非常好",
+      "B 提交反馈",
+      "T 已收录",
+      "H 至少三个字"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 95.06
+}

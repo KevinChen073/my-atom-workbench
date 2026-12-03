@@ -1,0 +1,64 @@
+{
+  "trial": 27,
+  "task": "save-survey",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 261,
+      "completion_tokens": 932,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 425,
+      "completion_tokens": 247,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 642,
+      "completion_tokens": 863,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1858,
+      "completion_tokens": 3081,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "35b3e25d-090f-4890-8f2d-91cb4b3f3fd5",
+  "run_id": "d9177b10-ab7d-48dc-8070-680e1a00186a",
+  "native_status": "completed",
+  "tokens": 8309,
+  "attempts": 4,
+  "fix_rounds": 0,
+  "native_error": null,
+  "elapsed_seconds": 71.26,
+  "events": [],
+  "version_id": "bedba89a-9a91-4ddf-ba79-84db0be2237d",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "F 问卷名称 秋游",
+      "B 保存草稿",
+      "T 已保存",
+      "F 问卷名称 临时",
+      "R",
+      "VALUE 问卷名称 秋游"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 72.85
+}

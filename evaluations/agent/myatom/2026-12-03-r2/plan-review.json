@@ -1,0 +1,66 @@
+[
+  {
+    "id": "N12",
+    "run_id": "7db8a990-d3a8-4bfc-8f13-a226f7439436",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "id": "N18",
+    "run_id": "02164354-8f0f-469d-a901-febb45a97f68",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "list",
+        "validation_error": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据",
+        "matched_clause": "页面不发起任何服务端业务 CRUD、SQL、缓存或外部接口请求",
+        "matched_word": "SQL",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "id": "N35",
+    "run_id": "0eb8cbe4-5999-40ab-95e5-4bfc2b0611bd",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据",
+        "matched_clause": "不引入任何第三方库、外部接口或服务端存储",
+        "matched_word": "服务端存储",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": false
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+﻿trial,task,mode,status,calls,responses,fix_rounds,tokens,clarify,clarity_gate,plan,code_loop,other_nodes,unattributed,to_native_status_seconds,with_browser_seconds,build_ok,browser,saved_version_recheck,model_seconds
+6,reading-list,create,completed,5,5,0,9712,1033,761,3277,4641,0,0,106.99,108.63,True,sample_checks_passed,,78.89
+8,archive-delete,create,completed,6,6,0,8872,754,1478,2439,4201,0,0,106.68,108.4,True,sample_checks_passed,,78.98
+12,reciprocal,create,failed,4,4,0,4086,788,635,2663,0,0,0,85.14,85.15,,not_run,,65.92
+18,arrow-grid,create,failed,5,5,0,6362,1072,2284,3006,0,0,0,85.77,85.78,,not_run,,66.91
+25,min-comment,create,completed,4,4,0,6093,904,641,1155,3393,0,0,93.3,95.06,True,sample_checks_passed,,67.38
+27,save-survey,create,completed,4,4,0,8309,1193,672,1505,4939,0,0,71.26,72.85,True,sample_checks_passed,,48.79
+35,auto-editor,create,failed,4,4,0,5343,784,752,3807,0,0,0,66.0,66.01,,not_run,,51.32
+36,rectangle-tool,create,completed,4,4,0,8867,975,782,1394,5716,0,0,74.08,75.8,True,sample_checks_passed,,54.07
+42,doc-history,create,completed,5,5,1,19692,877,1030,1599,16186,0,0,115.58,122.98,True,check_incomplete,,92.77
+48,card-gallery,create,completed,4,4,0,6276,878,597,1277,3524,0,0,68.56,70.46,True,sample_checks_passed,,46.88

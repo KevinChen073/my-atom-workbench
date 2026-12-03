@@ -1,0 +1,48 @@
+{
+  "trial": 35,
+  "task": "auto-editor",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 256,
+      "completion_tokens": 528,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 466,
+      "completion_tokens": 286,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 683,
+      "completion_tokens": 1269,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 703,
+      "completion_tokens": 1152,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "c2ce2a9b-4755-4657-86bb-fecc3cf471be",
+  "run_id": "0eb8cbe4-5999-40ab-95e5-4bfc2b0611bd",
+  "native_status": "failed",
+  "tokens": 5343,
+  "attempts": 4,
+  "fix_rounds": 0,
+  "native_error": "模型生成的计划未通过结构或产品边界校验，自动修正后仍未解决。",
+  "elapsed_seconds": 66.0,
+  "events": [],
+  "wall_seconds": 66.01
+}

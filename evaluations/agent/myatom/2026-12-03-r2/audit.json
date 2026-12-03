@@ -1,0 +1,232 @@
+[
+  {
+    "case_id": "N06",
+    "run_id": "44000e5b-59fd-4627-8fcc-02a562b9738c",
+    "from_database": {
+      "tokens": 9712,
+      "model_calls": 5,
+      "created_at": "2026-12-03T15:06:36.481554+00:00",
+      "updated_at": "2026-12-03T15:08:22.979519+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 17,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      },
+      {
+        "seq": 34,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "N08",
+    "run_id": "fae68e92-b6fb-4f99-b560-db6d57fab1c5",
+    "from_database": {
+      "tokens": 8872,
+      "model_calls": 6,
+      "created_at": "2026-12-03T15:06:36.493387+00:00",
+      "updated_at": "2026-12-03T15:08:22.972073+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 12,
+        "event": "model_output_issue",
+        "node": "clarity_gate",
+        "attempt": 1,
+        "reason_code": "length"
+      },
+      {
+        "seq": 21,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      },
+      {
+        "seq": 38,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "N12",
+    "run_id": "7db8a990-d3a8-4bfc-8f13-a226f7439436",
+    "from_database": {
+      "tokens": 4086,
+      "model_calls": 4,
+      "created_at": "2026-12-03T15:06:36.454713+00:00",
+      "updated_at": "2026-12-03T15:08:01.101576+00:00",
+      "status": "failed"
+    },
+    "events": [
+      {
+        "seq": 17,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      },
+      {
+        "seq": 21,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      }
+    ]
+  },
+  {
+    "case_id": "N18",
+    "run_id": "02164354-8f0f-469d-a901-febb45a97f68",
+    "from_database": {
+      "tokens": 6362,
+      "model_calls": 5,
+      "created_at": "2026-12-03T15:06:36.488391+00:00",
+      "updated_at": "2026-12-03T15:08:02.208170+00:00",
+      "status": "failed"
+    },
+    "events": [
+      {
+        "seq": 12,
+        "event": "model_output_issue",
+        "node": "clarity_gate",
+        "attempt": 1,
+        "reason_code": "length"
+      },
+      {
+        "seq": 21,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      },
+      {
+        "seq": 25,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      }
+    ]
+  },
+  {
+    "case_id": "N25",
+    "run_id": "7bcbe330-b181-4be5-bde1-43193e03cdfc",
+    "from_database": {
+      "tokens": 6093,
+      "model_calls": 4,
+      "created_at": "2026-12-03T15:06:36.473280+00:00",
+      "updated_at": "2026-12-03T15:08:09.271350+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 30,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "N27",
+    "run_id": "d9177b10-ab7d-48dc-8070-680e1a00186a",
+    "from_database": {
+      "tokens": 8309,
+      "model_calls": 4,
+      "created_at": "2026-12-03T15:08:02.270199+00:00",
+      "updated_at": "2026-12-03T15:09:13.008845+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 30,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "N35",
+    "run_id": "0eb8cbe4-5999-40ab-95e5-4bfc2b0611bd",
+    "from_database": {
+      "tokens": 5343,
+      "model_calls": 4,
+      "created_at": "2026-12-03T15:08:11.539341+00:00",
+      "updated_at": "2026-12-03T15:09:17.377810+00:00",
+      "status": "failed"
+    },
+    "events": [
+      {
+        "seq": 17,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      },
+      {
+        "seq": 21,
+        "event": "plan_validation_failed",
+        "reason_code": "invalid_plan"
+      }
+    ]
+  },
+  {
+    "case_id": "N36",
+    "run_id": "886ce030-e018-4368-8c29-2611e33f7a99",
+    "from_database": {
+      "tokens": 8867,
+      "model_calls": 4,
+      "created_at": "2026-12-03T15:08:25.110199+00:00",
+      "updated_at": "2026-12-03T15:09:38.997845+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 30,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "N42",
+    "run_id": "4caf246c-0f32-425e-acdb-43822acba28d",
+    "from_database": {
+      "tokens": 19692,
+      "model_calls": 5,
+      "created_at": "2026-12-03T15:08:24.894948+00:00",
+      "updated_at": "2026-12-03T15:10:20.412848+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 25,
+        "event": "source_validation_failed",
+        "attempt": 1,
+        "reason_code": "invalid_layout",
+        "reason_codes": [
+          "invalid_layout",
+          "invalid_layout"
+        ],
+        "target_files": []
+      },
+      {
+        "seq": 36,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "N48",
+    "run_id": "aac14e89-334c-4dcd-ac48-75d6909bc325",
+    "from_database": {
+      "tokens": 6276,
+      "model_calls": 4,
+      "created_at": "2026-12-03T15:08:01.603471+00:00",
+      "updated_at": "2026-12-03T15:09:09.690495+00:00",
+      "status": "completed"
+    },
+    "events": [
+      {
+        "seq": 30,
+        "event": "build_result",
+        "ok": true
+      }
+    ]
+  }
+]

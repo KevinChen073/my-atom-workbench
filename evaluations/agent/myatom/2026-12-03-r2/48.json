@@ -1,0 +1,64 @@
+{
+  "trial": 48,
+  "task": "card-gallery",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 283,
+      "completion_tokens": 595,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 464,
+      "completion_tokens": 133,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 681,
+      "completion_tokens": 596,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1608,
+      "completion_tokens": 1916,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "dd56bf46-ef2b-411c-b389-01e74b8cb28b",
+  "run_id": "aac14e89-334c-4dcd-ac48-75d6909bc325",
+  "native_status": "completed",
+  "tokens": 6276,
+  "attempts": 4,
+  "fix_rounds": 0,
+  "native_error": null,
+  "elapsed_seconds": 68.56,
+  "events": [],
+  "version_id": "bac5070d-6c74-4308-ba90-3d7255e8384c",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "W 1200",
+      "COUNT article 12",
+      "ROWS article 3,3,3,3",
+      "SCROLL gallery",
+      "B 查看第十二张",
+      "T 已选择第十二张"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 70.46
+}

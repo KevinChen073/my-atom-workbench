@@ -1,0 +1,71 @@
+{
+  "trial": 6,
+  "task": "reading-list",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 260,
+      "completion_tokens": 773,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 461,
+      "completion_tokens": 300,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 678,
+      "completion_tokens": 859,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 700,
+      "completion_tokens": 1040,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2071,
+      "completion_tokens": 2570,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "b2d1b008-89c4-4acd-8cad-7c299872b54b",
+  "run_id": "44000e5b-59fd-4627-8fcc-02a562b9738c",
+  "native_status": "completed",
+  "tokens": 9712,
+  "attempts": 5,
+  "fix_rounds": 0,
+  "native_error": null,
+  "elapsed_seconds": 106.99,
+  "events": [],
+  "version_id": "e83d47fe-74a2-4e93-9ed5-8a89467329bf",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "T 清晨的站台",
+      "B 晚班",
+      "T 末班车到了",
+      "H 清晨的站台",
+      "B 晨班",
+      "T 清晨的站台"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 108.63
+}

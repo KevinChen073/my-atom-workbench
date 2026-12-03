@@ -1,0 +1,29 @@
+{
+  "trial": 42,
+  "version_id": "f0ecbb01-bfff-4aa7-a892-9446974ed6d8",
+  "method": "offline Chromium replay of saved dist",
+  "sha256": {
+    "dist/assets/index-CrTirJOe.css": "08afe58d5837f5a3674348951cf71f9608527a46873ed13b4a599e98810f4136",
+    "dist/assets/index-CwEc0GyY.js": "66ecb790d8484a6bf0253a1547a554a53420ac513098abe2974afb369f4943d2",
+    "dist/index.html": "4de5ee4d968c9f6f7e8dd711086801fc3debed27500b42c85e86979dfd738156"
+  },
+  "additional_model_calls": 0,
+  "seconds": 3.25,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "B 打开目录",
+      "B 打开示例",
+      "T 动手示例",
+      "B 后退",
+      "T 资料目录",
+      "B 前进",
+      "T 动手示例",
+      "B 回首页",
+      "T 指南首页"
+    ],
+    "http": 200
+  },
+  "extra_delay_before_each_click_ms": 350
+}
