@@ -1,0 +1,23 @@
+{
+  "trial": 4,
+  "version_id": "69517385-ba56-42f4-8df6-7c3ef39ca935",
+  "method": "offline Chromium replay of saved dist",
+  "sha256": {
+    "dist/assets/index-CiDQNkOK.js": "c87a5cb2d394aa262b5ae55248f18970498299401dd016a8801d2d6ffd3dc64f",
+    "dist/assets/index-Cj1OyzU7.css": "99d9376a9be2913a983a807ca042e13b7cd615e90435630920129fb1bd2f7471",
+    "dist/index.html": "d7d68f76b47709fb1226d30330ae1393944cbee51df6375a3c298808f5dc0e11"
+  },
+  "additional_model_calls": 0,
+  "seconds": 11.59,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "select demo round",
+      "start round",
+      "click scores",
+      "round ends with one point"
+    ],
+    "http": 200
+  }
+}

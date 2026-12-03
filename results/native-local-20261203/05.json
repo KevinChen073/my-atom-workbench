@@ -1,0 +1,97 @@
+{
+  "trial": 5,
+  "task": "mobile_ordering",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 421,
+      "completion_tokens": 609,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 645,
+      "completion_tokens": 158,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 862,
+      "completion_tokens": 1130,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2355,
+      "completion_tokens": 7620,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 2,
+      "prompt_tokens": 2376,
+      "completion_tokens": 7651,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2422,
+      "completion_tokens": 6440,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "189388f8-2f73-4ec9-87fb-c5ce86b0f8c0",
+  "run_id": "feeab2a9-4746-4f15-9a2e-e0f07420853b",
+  "native_status": "completed",
+  "tokens": 32689,
+  "attempts": 6,
+  "fix_rounds": 1,
+  "native_error": null,
+  "elapsed_seconds": 223.68,
+  "events": [
+    {
+      "type": "model_output_issue",
+      "code": "invalid_json"
+    },
+    {
+      "type": "source_validation_failed",
+      "code": "invalid_layout"
+    }
+  ],
+  "version_id": "5742ed3f-90d7-4310-a898-ecd6894dd814",
+  "build_ok": true,
+  "browser": {
+    "status": "check_incomplete",
+    "checks": [
+      "preview renders",
+      "add product"
+    ],
+    "http": 200,
+    "stopped_at": "view cart",
+    "error_type": "TimeoutError",
+    "visible_controls": [
+      "加入",
+      "加入",
+      "加入",
+      "加入",
+      "加入",
+      "减少",
+      "增加",
+      "移除",
+      "提交订单",
+      "点单",
+      "我的订单"
+    ]
+  },
+  "wall_seconds": 229.42
+}

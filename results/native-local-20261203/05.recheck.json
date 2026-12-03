@@ -1,0 +1,23 @@
+{
+  "trial": 5,
+  "version_id": "5742ed3f-90d7-4310-a898-ecd6894dd814",
+  "method": "offline Chromium replay of saved dist",
+  "sha256": {
+    "dist/assets/index-CJXKe_Pc.js": "9dcbbec2dedac92967bb8ec226d68cfee89e347f6dddc61deca45cc2815bc68a",
+    "dist/assets/index-CgYr0NyN.css": "b49485d4159232625a779962531fe34f33ba17f1cb63abcc4012d634901d1a30",
+    "dist/index.html": "b3484cc983c76d0e906f0ea24f6f914f92dbb78bb6362b8042747702bda83148"
+  },
+  "additional_model_calls": 0,
+  "seconds": 1.6,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "add product",
+      "view cart",
+      "submit order",
+      "reload retains order"
+    ],
+    "http": 200
+  }
+}

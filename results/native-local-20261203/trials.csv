@@ -1,0 +1,6 @@
+﻿trial,task,mode,status,calls,responses,fix_rounds,tokens,clarify,clarity_gate,plan,code_loop,other_nodes,unattributed,to_native_status_seconds,with_browser_seconds,build_ok,browser,saved_version_recheck,model_seconds
+1,counter,create,completed,6,6,1,11524,1975,605,1489,7455,0,0,83.64,89.22,True,sample_checks_passed,,69.36
+2,counter_undo,iterate,completed,4,4,0,13237,1331,1511,2693,7702,0,0,153.9,156.07,True,sample_checks_passed,,49.85
+3,pomodoro_todo,create,completed,5,5,1,26169,1119,811,1724,22515,0,0,351.31,352.92,True,sample_checks_passed,,227.0
+4,elder_clicker,create,completed,7,7,2,39576,1320,785,3985,33486,0,0,469.51,475.33,True,check_incomplete,sample_checks_passed,135.88
+5,mobile_ordering,create,completed,6,6,1,32689,1030,803,1992,28864,0,0,223.68,229.42,True,check_incomplete,sample_checks_passed,105.89

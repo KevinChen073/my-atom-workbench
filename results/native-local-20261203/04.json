@@ -1,0 +1,94 @@
+{
+  "trial": 4,
+  "task": "elder_clicker",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "revise_plan",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 386,
+      "completion_tokens": 934,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 594,
+      "completion_tokens": 191,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 811,
+      "completion_tokens": 1248,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 830,
+      "completion_tokens": 1096,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2272,
+      "completion_tokens": 9912,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2384,
+      "completion_tokens": 10616,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 6720,
+      "completion_tokens": 1582,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "38b48077-7488-4856-a598-f9fa253515df",
+  "run_id": "bf59dcbd-22a0-4c56-b475-428688f5b6b8",
+  "native_status": "completed",
+  "tokens": 39576,
+  "attempts": 7,
+  "fix_rounds": 2,
+  "native_error": null,
+  "elapsed_seconds": 469.51,
+  "events": [
+    {
+      "type": "source_validation_failed",
+      "code": "invalid_layout"
+    }
+  ],
+  "version_id": "69517385-ba56-42f4-8df6-7c3ef39ca935",
+  "build_ok": true,
+  "browser": {
+    "status": "check_incomplete",
+    "checks": [
+      "preview renders",
+      "select demo round"
+    ],
+    "http": 200,
+    "stopped_at": "start round",
+    "error_type": "TimeoutError",
+    "visible_controls": [
+      "点击老爷爷加 1 分，当前剩余 7 秒",
+      "切换为田园爷爷",
+      "切换为宇航员爷爷",
+      "切换为魔法师爷爷"
+    ]
+  },
+  "wall_seconds": 475.33
+}

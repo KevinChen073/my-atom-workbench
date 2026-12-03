@@ -1,0 +1,85 @@
+{
+  "trial": 1,
+  "task": "counter",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 232,
+      "completion_tokens": 697,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarify",
+      "attempt": 2,
+      "prompt_tokens": 253,
+      "completion_tokens": 793,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 403,
+      "completion_tokens": 202,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 620,
+      "completion_tokens": 869,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 1726,
+      "completion_tokens": 2149,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2735,
+      "completion_tokens": 845,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "1ece81f9-d554-49af-98e6-e9eeab0b6c1b",
+  "run_id": "a19af16b-9b26-4063-bb4f-e1971af1576e",
+  "native_status": "completed",
+  "tokens": 11524,
+  "attempts": 6,
+  "fix_rounds": 1,
+  "native_error": null,
+  "elapsed_seconds": 83.64,
+  "events": [
+    {
+      "type": "model_output_issue",
+      "code": "invalid_json"
+    },
+    {
+      "type": "source_validation_failed",
+      "code": "updater_side_effect"
+    }
+  ],
+  "version_id": "ef7f0c35-3448-4880-8c8b-10a8c4166e59",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "initial zero",
+      "increment",
+      "reload retains count",
+      "decrement and reset"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 89.22
+}

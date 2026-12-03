@@ -1,0 +1,72 @@
+{
+  "trial": 3,
+  "task": "pomodoro_todo",
+  "mode": "create",
+  "decisions": [
+    "confirm_clarification",
+    "approve_plan"
+  ],
+  "calls": [
+    {
+      "node": "clarify",
+      "attempt": 1,
+      "prompt_tokens": 332,
+      "completion_tokens": 787,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "clarity_gate",
+      "attempt": 1,
+      "prompt_tokens": 563,
+      "completion_tokens": 248,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "plan",
+      "attempt": 1,
+      "prompt_tokens": 780,
+      "completion_tokens": 944,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2077,
+      "completion_tokens": 9188,
+      "finish_reason": "stop"
+    },
+    {
+      "node": "code_loop",
+      "attempt": 1,
+      "prompt_tokens": 2190,
+      "completion_tokens": 9060,
+      "finish_reason": "stop"
+    }
+  ],
+  "project_id": "6c38fece-4b09-44bf-bdb8-05860cbf405d",
+  "run_id": "d47429e8-e958-4e5a-9169-a415a1d8e2a3",
+  "native_status": "completed",
+  "tokens": 26169,
+  "attempts": 5,
+  "fix_rounds": 1,
+  "native_error": null,
+  "elapsed_seconds": 351.31,
+  "events": [
+    {
+      "type": "source_validation_failed",
+      "code": "invalid_layout"
+    }
+  ],
+  "version_id": "dabaa315-ae76-433b-93c6-63d07470a74a",
+  "build_ok": true,
+  "browser": {
+    "status": "sample_checks_passed",
+    "checks": [
+      "preview renders",
+      "add task",
+      "reload retains task"
+    ],
+    "http": 200
+  },
+  "wall_seconds": 352.92
+}

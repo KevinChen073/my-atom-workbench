@@ -1,0 +1,40 @@
+{
+  "source_head": "a68cb6de0d808c695300db11621d84a7553bfb50",
+  "source_file_sha256": {
+    "backend/api.py": "76f4714ad77dbba7b8c4b9ab6ff9875f4661123cda7426197bd869d1e4f409ce",
+    "backend/store.py": "bad30cfbebdecc8b5b2726129c508850d7849a2add14b598ab2ddaceea220523",
+    "backend/workflow.py": "46759601118d9bf46942ff48e79585f8d03288e9dc57380b70bf314442991040",
+    "backend/model.py": "c82eae0acb31a6986c2235fd1f551fb5581713b94ce894f1d4ae6ea2f545b906",
+    "templates/react-vite/package-lock.json": "ef3cad59875ff457f5e83e86a1dd01a42776a9e4864ef1ba9a1f934a295b52b5"
+  },
+  "tracked_local_modifications": [
+    "backend/api.py",
+    "backend/store.py",
+    "docs/ARCHITECTURE.md",
+    "web/src/App.tsx"
+  ],
+  "database": "isolated local SQLite",
+  "model_request_name": "deepseek-chat",
+  "reasoning_effort": "high",
+  "code_reasoning_effort": "none",
+  "native_limits": {
+    "tokens": 100000,
+    "calls": 80,
+    "seconds": 900,
+    "fix_rounds": 60
+  },
+  "python": "3.14.3",
+  "packages": {
+    "langgraph": "1.0.8",
+    "fastapi": "0.136.1",
+    "openai": "2.17.0",
+    "langgraph-checkpoint-sqlite": "3.0.3",
+    "httpx": "0.28.1"
+  },
+  "server": "loopback FastAPI via Uvicorn",
+  "worker_threads": 1,
+  "npm_cache": "prewarmed from existing native template cache",
+  "browser": "Playwright Chromium headless shell build 1181, restricted Windows host",
+  "approval": "suggested clarification answers, checked plan, one revision allowed",
+  "on_manual_repair_or_budget": "record state without extending the run"
+}
