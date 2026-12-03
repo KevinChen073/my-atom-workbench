@@ -1,0 +1,77 @@
+{
+  "id": "M47",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "e15181042ec4c113b7b1a77226d669b4e7db95f4bdf6714ad2deb7fa9d1ba6db",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.575,
+      "tokens": 337,
+      "input_tokens": 296,
+      "output_tokens": 41,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 2.354,
+      "tokens": 1114,
+      "input_tokens": 711,
+      "output_tokens": 403,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/EditTitle.tsx": "import {useState} from \"react\";\n\ntype Memo = {id: number; title: string};\n\nexport default function EditTitle(){\n  const [memos, setMemos] = useState<Memo[]>([\n    {id: 1, title: \"News\"},\n    {id: 2, title: \"Memo\"},\n  ]);\n  const [selectedId, setSelectedId] = useState<number | null>(null);\n  const [draft, setDraft] = useState(\"\");\n\n  const startEdit = (memo: Memo) => {\n    setSelectedId(memo.id);\n    setDraft(memo.title);\n  };\n\n  const save = () => {\n    if (selectedId === null) return;\n    setMemos((prev) =>\n      prev.map((m) => (m.id === selectedId ? {...m, title: draft} : m))\n    );\n    setSelectedId(null);\n  };\n\n  return (\n    <>\n      <ul>\n        {memos.map((memo) => (\n          <li key={memo.id}>\n            {memo.title}\n            <button onClick={() => startEdit(memo)}>Edit</button>\n          </li>\n        ))}\n      </ul>\n      {selectedId !== null && (\n        <>\n          <input\n            value={draft}\n            onChange={(e) => setDraft(e.target.value)}\n          />\n          <button onClick={save}>Save</button>\n        </>\n      )}\n    </>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/briefs",
+    "entity": "EditTitle",
+    "read": [
+      "apps/briefs/src/EditTitle.tsx",
+      "apps/briefs/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.929,
+  "steps": 2,
+  "tokens": 1451,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6",
+      "behavior 7"
+    ],
+    "error": null,
+    "verify_seconds": 0.438
+  },
+  "total_seconds": 3.367
+}

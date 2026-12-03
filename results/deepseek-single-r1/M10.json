@@ -1,0 +1,75 @@
+{
+  "id": "M10",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "68047e4ab6d5137acd35fd9018c1390cdc5943994631cfd301de37160e583421",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.606,
+      "tokens": 342,
+      "input_tokens": 299,
+      "output_tokens": 43,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.318,
+      "tokens": 903,
+      "input_tokens": 717,
+      "output_tokens": 186,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "package.json": "{\n  \"name\": \"focus\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"19.0.0\",\n    \"react-dom\": \"19.0.0\"\n  }\n}\n",
+    "src/SearchFocus.tsx": "import React from \"react\";\n\nexport default class SearchFocus extends React.Component {\n  private box = React.createRef<HTMLInputElement>();\n\n  render() {\n    return (\n      <>\n        <input aria-label=\"Search\" ref={this.box} />\n        <button onClick={() => this.box.current?.focus()}>Focus</button>\n      </>\n    );\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "focus",
+    "entity": "react-dom",
+    "read": [
+      "apps/focus/package.json",
+      "apps/focus/src/SearchFocus.tsx"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.924,
+  "steps": 2,
+  "tokens": 1245,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4"
+    ],
+    "error": null,
+    "verify_seconds": 0.437
+  },
+  "total_seconds": 2.361
+}

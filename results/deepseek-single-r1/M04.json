@@ -1,0 +1,73 @@
+{
+  "id": "M04",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "15adc5da329262a9df70b4a991db655ad56cdb764cfa12e9e2199de32a23e877",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.729,
+      "tokens": 338,
+      "input_tokens": 300,
+      "output_tokens": 38,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.958,
+      "tokens": 927,
+      "input_tokens": 733,
+      "output_tokens": 194,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/StatusTip.tsx": "import { Tooltip } from \"react-tooltip\";\n\nexport default function StatusTip() {\n  return (\n    <>\n      <span data-tooltip-id=\"state\" data-tooltip-content=\"Available now\">\n        online\n      </span>\n      <Tooltip id=\"state\" />\n    </>\n  );\n}\n",
+    "package.json": "{\n  \"name\": \"status\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"react-tooltip\": \"5.26.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "status",
+    "entity": "react-tooltip",
+    "read": [
+      "apps/status/src/StatusTip.tsx",
+      "apps/status/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.687,
+  "steps": 2,
+  "tokens": 1265,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.452
+  },
+  "total_seconds": 2.139
+}

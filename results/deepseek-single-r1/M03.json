@@ -1,0 +1,74 @@
+{
+  "id": "M03",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "e7453783d28415d3a5cab82b13002c59ee8c6fd9fe3640374014d9b6db52a45c",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.753,
+      "tokens": 329,
+      "input_tokens": 294,
+      "output_tokens": 35,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.01,
+      "tokens": 922,
+      "input_tokens": 737,
+      "output_tokens": 185,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "package.json": "{\n  \"name\": \"docs\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"react-router-dom\": \"6.22.3\"\n  }\n}\n",
+    "src/ChapterNav.tsx": "import {MemoryRouter,NavLink} from \"react-router-dom\";export default function ChapterNav(){return <MemoryRouter><NavLink end to=\"/\" className={({isActive})=>isActive?\"selected\":undefined}>Home</NavLink><NavLink to=\"/guide\" className={({isActive})=>isActive?\"selected\":undefined}>Guide</NavLink></MemoryRouter>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "docs",
+    "entity": "react-router-dom",
+    "read": [
+      "apps/docs/src/ChapterNav.tsx",
+      "apps/docs/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.763,
+  "steps": 2,
+  "tokens": 1251,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.406
+  },
+  "total_seconds": 2.169
+}

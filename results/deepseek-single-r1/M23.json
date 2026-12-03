@@ -1,0 +1,73 @@
+{
+  "id": "M23",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "d9756454e66af79380353a915ded64c1d41578e07a946683deb291e6a0789104",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.723,
+      "tokens": 464,
+      "input_tokens": 411,
+      "output_tokens": 53,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.291,
+      "tokens": 1170,
+      "input_tokens": 942,
+      "output_tokens": 228,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default {\n  build: {\n    lib: {\n      entry: 'src/api.js',\n      name: 'Badge',\n      formats: ['iife'],\n      fileName: (format) => ({ iife: 'badge.global.js' })[format],\n    },\n    sourcemap: false,\n    emptyOutDir: true,\n  },\n};\n",
+    "package.json": "{\n  \"name\": \"badge-sdk\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/badge-sdk",
+    "entity": "Badge",
+    "read": [
+      "apps/badge-sdk/src/api.js",
+      "apps/badge-sdk/rollup.config.mjs",
+      "apps/badge-sdk/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.014,
+  "steps": 2,
+  "tokens": 1634,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume iife"
+    ],
+    "error": null,
+    "verify_seconds": 0.079
+  },
+  "total_seconds": 2.093
+}

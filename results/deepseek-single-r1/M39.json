@@ -1,0 +1,74 @@
+{
+  "id": "M39",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "22f82d26b8c9300c2c7ff8e92bb73cf06324f90b9814f9717b9962f7844536f6",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.645,
+      "tokens": 333,
+      "input_tokens": 289,
+      "output_tokens": 44,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.512,
+      "tokens": 876,
+      "input_tokens": 672,
+      "output_tokens": 204,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/Difficulty.tsx": "import { useState } from \"react\";\n\nexport default function Difficulty() {\n  const [level, setLevel] = useState(\"Easy\");\n\n  return (\n    <>\n      <header>\n        <h1>Chess</h1>\n      </header>\n      <p>Chess board</p>\n      <label htmlFor=\"difficulty\">Difficulty</label>\n      <select\n        id=\"difficulty\"\n        aria-label=\"Difficulty\"\n        value={level}\n        onChange={(event) => setLevel(event.target.value)}\n      >\n        <option value=\"Easy\">Easy</option>\n        <option value=\"Hard\">Hard</option>\n      </select>\n      <output>{level}</output>\n    </>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/chess",
+    "entity": "Difficulty",
+    "read": [
+      "apps/chess/src/Difficulty.tsx",
+      "apps/chess/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.157,
+  "steps": 2,
+  "tokens": 1209,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4"
+    ],
+    "error": null,
+    "verify_seconds": 0.385
+  },
+  "total_seconds": 2.542
+}

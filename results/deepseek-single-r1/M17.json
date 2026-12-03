@@ -1,0 +1,72 @@
+{
+  "id": "M17",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "d4de4fa63f310207bdfdcfd6f2ba1bfb35610d484ed5c52f83da67c4e4454549",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.528,
+      "tokens": 355,
+      "input_tokens": 318,
+      "output_tokens": 37,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.038,
+      "tokens": 856,
+      "input_tokens": 735,
+      "output_tokens": 121,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/RouteTuple.ts": "export function list<T extends readonly string[]>(...x: T): T { return x; }\nexport function transform(s: string) { return list(s, \"end\").join(\"/\"); }\n",
+    "package.json": "{\n  \"name\": \"routing\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/routing",
+    "entity": "TypeScript",
+    "read": [
+      "apps/routing/src/RouteTuple.ts",
+      "apps/routing/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.566,
+  "steps": 2,
+  "tokens": 1211,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.249
+  },
+  "total_seconds": 1.815
+}

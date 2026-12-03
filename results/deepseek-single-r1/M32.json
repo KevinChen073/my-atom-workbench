@@ -1,0 +1,74 @@
+{
+  "id": "M32",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "ba580c9a8497b8b49443bb32ade268c379411885b43431a2172652fcddbd6c2b",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.455,
+      "tokens": 327,
+      "input_tokens": 288,
+      "output_tokens": 39,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.166,
+      "tokens": 855,
+      "input_tokens": 667,
+      "output_tokens": 188,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/PortfolioCard.tsx": "import { useState } from \"react\";\n\nexport default function PortfolioCard() {\n  const [holdings, setHoldings] = useState<string[]>([]);\n\n  const addMsft = () => {\n    setHoldings((prev) => (prev.includes(\"MSFT\") ? prev : [...prev, \"MSFT\"]));\n  };\n\n  return (\n    <>\n      <h2>Portfolio</h2>\n      <button type=\"button\" onClick={addMsft}>Add MSFT</button>\n      <ul>\n        {holdings.map((symbol) => (\n          <li key={symbol}>{symbol}</li>\n        ))}\n      </ul>\n    </>\n  );\n}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "watchlist",
+    "entity": "PortfolioCard",
+    "read": [
+      "apps/watchlist/src/PortfolioCard.tsx",
+      "apps/watchlist/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.622,
+  "steps": 2,
+  "tokens": 1182,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4"
+    ],
+    "error": null,
+    "verify_seconds": 0.434
+  },
+  "total_seconds": 2.056
+}

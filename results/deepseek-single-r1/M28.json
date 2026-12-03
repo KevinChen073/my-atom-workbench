@@ -1,0 +1,70 @@
+{
+  "id": "M28",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "0040d35412cd969418c8305a3c604349aba6ed1d5f9ec700c5617a7e0ba201a5",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.441,
+      "tokens": 422,
+      "input_tokens": 416,
+      "output_tokens": 6,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.543,
+      "tokens": 1065,
+      "input_tokens": 752,
+      "output_tokens": 313,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default {\n  build: {\n    lib: {\n      entry: 'src/api.js',\n      name: 'SharedApi',\n      formats: ['es', 'umd'],\n      fileName: (format) => ({ es: 'shared.mjs', umd: 'shared.umd.js' })[format],\n    },\n    sourcemap: false,\n    emptyOutDir: false,\n  },\n};\n",
+    "package.json": "{\n  \"name\": \"shared-api\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"main\": \"dist/shared.umd.js\",\n  \"module\": \"dist/shared.mjs\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/shared.mjs\",\n      \"require\": \"./dist/shared.umd.js\"\n    }\n  },\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": false,
+    "file_recall": false,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": null,
+    "entity": null,
+    "read": null
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.984,
+  "steps": 2,
+  "tokens": 1487,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume es",
+      "consume umd"
+    ],
+    "error": null,
+    "verify_seconds": 0.086
+  },
+  "total_seconds": 2.07
+}

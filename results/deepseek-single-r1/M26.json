@@ -1,0 +1,73 @@
+{
+  "id": "M26",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "cc15057d27eb09c92fb6fb05449dcab60c97f1c0c2d446ae846d959092b0e9a2",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.901,
+      "tokens": 449,
+      "input_tokens": 402,
+      "output_tokens": 47,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.28,
+      "tokens": 1160,
+      "input_tokens": 923,
+      "output_tokens": 237,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default defineConfig({\n  build: {\n    outDir: 'dist',\n    emptyOutDir: true,\n    sourcemap: true,\n    lib: {\n      entry: 'src/api.js',\n      name: 'Counters',\n      formats: ['es'],\n      fileName: (format) => ({ es: 'counter.mjs' })[format],\n    },\n  },\n});\n",
+    "package.json": "{\n  \"name\": \"telemetry\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "telemetry",
+    "entity": "Counters",
+    "read": [
+      "apps/telemetry/src/api.js",
+      "apps/telemetry/rollup.config.mjs",
+      "apps/telemetry/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.182,
+  "steps": 2,
+  "tokens": 1609,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume es"
+    ],
+    "error": null,
+    "verify_seconds": 0.084
+  },
+  "total_seconds": 2.266
+}

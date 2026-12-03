@@ -1,0 +1,77 @@
+{
+  "id": "M35",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "b350dadf4485b3648e94df686a7083ade3be8fa3596a4e02445694508311a923",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.433,
+      "tokens": 329,
+      "input_tokens": 291,
+      "output_tokens": 38,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.15,
+      "tokens": 919,
+      "input_tokens": 675,
+      "output_tokens": 244,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/PolicyList.tsx": "import { useState } from \"react\";\n\nconst policies = [\"Energy tax\", \"School grant\"];\n\nexport default function PolicyList() {\n  const [query, setQuery] = useState(\"\");\n  const filtered = policies.filter((p) =>\n    p.toLowerCase().includes(query.toLowerCase())\n  );\n\n  return (\n    <>\n      <header>\n        <h1>Policies</h1>\n      </header>\n      <input\n        type=\"text\"\n        placeholder=\"Search policies\"\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n      />\n      {filtered.length === 0 ? (\n        <p>No matches</p>\n      ) : (\n        <ul>\n          {filtered.map((p) => (\n            <li key={p}>{p}</li>\n          ))}\n        </ul>\n      )}\n    </>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/policy",
+    "entity": "PolicyList",
+    "read": [
+      "apps/policy/src/PolicyList.tsx",
+      "apps/policy/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.583,
+  "steps": 2,
+  "tokens": 1248,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6",
+      "behavior 7"
+    ],
+    "error": null,
+    "verify_seconds": 0.42
+  },
+  "total_seconds": 2.003
+}

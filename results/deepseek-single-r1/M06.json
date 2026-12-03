@@ -1,0 +1,72 @@
+{
+  "id": "M06",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "7ea128e129311f4d5c394d9599a5d46a372883a3c45683dded55a70867ff9aee",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.494,
+      "tokens": 329,
+      "input_tokens": 295,
+      "output_tokens": 34,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.004,
+      "tokens": 957,
+      "input_tokens": 757,
+      "output_tokens": 200,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/Quote.tsx": "import {QueryClient,QueryClientProvider,useQuery} from \"@tanstack/react-query\";const c=new QueryClient();function Quote(){const q=useQuery({queryKey:[\"quote\"],queryFn:async()=>\"ETH 125\"});return <p>{q.data??\"Loading\"}</p>}export default function View(){return <QueryClientProvider client={c}><Quote/></QueryClientProvider>}",
+    "package.json": "{\n  \"name\": \"portfolio\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"@tanstack/react-query\": \"5.29.2\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "portfolio",
+    "entity": "@tanstack/react-query",
+    "read": [
+      "apps/portfolio/src/Quote.tsx",
+      "apps/portfolio/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.498,
+  "steps": 2,
+  "tokens": 1286,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1"
+    ],
+    "error": null,
+    "verify_seconds": 0.414
+  },
+  "total_seconds": 1.912
+}

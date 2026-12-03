@@ -1,0 +1,74 @@
+{
+  "id": "M02",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "485151010bc9e25476709434867a3ab8b52bf89ce7d1a42b2794a13a1eed7761",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.777,
+      "tokens": 338,
+      "input_tokens": 293,
+      "output_tokens": 45,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.026,
+      "tokens": 964,
+      "input_tokens": 762,
+      "output_tokens": 202,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/BackLink.tsx": "import {MemoryRouter,useNavigate,useLocation} from \"react-router-dom\"; function Panel(){const navigate=useNavigate(),p=useLocation();return p.pathname===\"/invoice\"?<button onClick={()=>navigate(-1)}>Back</button>:<button onClick={()=>navigate(\"/invoice\")}>Open invoice</button>}export default function BackLink(){return <MemoryRouter><Panel/></MemoryRouter>}",
+    "package.json": "{\n  \"name\": \"billing\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"react-router-dom\": \"6.22.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "billing",
+    "entity": "react-router-dom",
+    "read": [
+      "apps/billing/src/BackLink.tsx",
+      "apps/billing/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.804,
+  "steps": 2,
+  "tokens": 1302,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.536
+  },
+  "total_seconds": 2.34
+}

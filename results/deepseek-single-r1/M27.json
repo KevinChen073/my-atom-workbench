@@ -1,0 +1,73 @@
+{
+  "id": "M27",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "7ba92a02da0f19f56b7cf13125222efef8cb222177721e040ae24a228fd53211",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.974,
+      "tokens": 468,
+      "input_tokens": 415,
+      "output_tokens": 53,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.044,
+      "tokens": 1186,
+      "input_tokens": 949,
+      "output_tokens": 237,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default defineConfig({\n  build: {\n    outDir: 'dist',\n    emptyOutDir: true,\n    sourcemap: true,\n    lib: {\n      entry: 'src/api.js',\n      name: 'Meter',\n      formats: ['iife'],\n      fileName: (format) => ({ iife: 'meter.global.js' })[format],\n    },\n  },\n});\n",
+    "package.json": "{\n  \"name\": \"legacy-meter\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/legacy-meter",
+    "entity": "Meter",
+    "read": [
+      "apps/legacy-meter/src/api.js",
+      "apps/legacy-meter/rollup.config.mjs",
+      "apps/legacy-meter/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.018,
+  "steps": 2,
+  "tokens": 1654,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume iife"
+    ],
+    "error": null,
+    "verify_seconds": 0.082
+  },
+  "total_seconds": 2.1
+}

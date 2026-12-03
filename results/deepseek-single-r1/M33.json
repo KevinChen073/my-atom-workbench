@@ -1,0 +1,76 @@
+{
+  "id": "M33",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "53e2004557785bb78a2ecb31a1b625a914c6df3b0cceacf03380896e21c38598",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.768,
+      "tokens": 331,
+      "input_tokens": 292,
+      "output_tokens": 39,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.192,
+      "tokens": 853,
+      "input_tokens": 679,
+      "output_tokens": 174,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/Metrics.tsx": "import { useState } from \"react\";\n\nexport default function Metrics() {\n  const [showExpenses, setShowExpenses] = useState(true);\n\n  return (\n    <>\n      <header>\n        <h1>Finance</h1>\n      </header>\n      <label>\n        <input\n          type=\"checkbox\"\n          checked={showExpenses}\n          onChange={(e) => setShowExpenses(e.target.checked)}\n        />\n        Expenses\n      </label>\n      <p>Revenue 90</p>\n      {showExpenses && <p>Expenses 30</p>}\n    </>\n  );\n}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/finance",
+    "entity": "Metrics",
+    "read": [
+      "apps/finance/src/Metrics.tsx",
+      "apps/finance/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.96,
+  "steps": 2,
+  "tokens": 1184,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6"
+    ],
+    "error": null,
+    "verify_seconds": 0.45
+  },
+  "total_seconds": 2.41
+}

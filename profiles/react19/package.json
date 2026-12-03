@@ -1,0 +1,11 @@
+{
+  "name": "profile-react19",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "@types/react": "19.0.6",
+    "@types/react-dom": "19.0.3"
+  }
+}

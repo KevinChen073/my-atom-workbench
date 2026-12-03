@@ -1,0 +1,74 @@
+{
+  "id": "M09",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "157be12e1a16dcc6f4a2e4152eac808aef058f5ae7e0790ebef91e3ef529f737",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.819,
+      "tokens": 334,
+      "input_tokens": 303,
+      "output_tokens": 31,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.323,
+      "tokens": 958,
+      "input_tokens": 760,
+      "output_tokens": 198,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "package.json": "{\n  \"name\": \"embed\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"19.0.0\",\n    \"react-dom\": \"19.0.0\"\n  }\n}\n",
+    "src/CounterMount.tsx": "import {createRoot} from \"react-dom/client\";import {useState} from \"react\";function Count(){const [n,set]=useState(0);return <button onClick={()=>set(n+1)}>Count {n}</button>}export default function CounterMount(){return <><div id=\"target\"/><button onClick={()=>{const el=document.getElementById(\"target\");if(el)createRoot(el).render(<Count/>);}}>Mount</button></>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "embed",
+    "entity": "react-dom",
+    "read": [
+      "apps/embed/src/CounterMount.tsx",
+      "apps/embed/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.142,
+  "steps": 2,
+  "tokens": 1292,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.456
+  },
+  "total_seconds": 2.598
+}

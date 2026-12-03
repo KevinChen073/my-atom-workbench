@@ -1,0 +1,72 @@
+{
+  "id": "M19",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "4f096682bdd2451ad20bed4f6a0ba74e57a578cafe9d04788a6b361f31a20364",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.636,
+      "tokens": 349,
+      "input_tokens": 306,
+      "output_tokens": 43,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.306,
+      "tokens": 868,
+      "input_tokens": 716,
+      "output_tokens": 152,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "package.json": "{\n  \"name\": \"notes\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n",
+    "src/DefinedRows.ts": "export function compact(xs: (string | undefined)[]): string[] {\n  return xs.filter((x): x is string => x !== undefined)\n}\n\nexport function transform(xs: string[]): string {\n  return compact(xs).join(\"|\")\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "notes",
+    "entity": "TypeScript",
+    "read": [
+      "apps/notes/package.json",
+      "apps/notes/src/DefinedRows.ts"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.943,
+  "steps": 2,
+  "tokens": 1217,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.279
+  },
+  "total_seconds": 2.222
+}

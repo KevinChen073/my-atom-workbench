@@ -1,0 +1,75 @@
+{
+  "id": "M31",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "63e4a92112df053bf9dc57563157ca608d5b82b821a009e02c4513a2aa52f29e",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.588,
+      "tokens": 357,
+      "input_tokens": 312,
+      "output_tokens": 45,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.311,
+      "tokens": 1002,
+      "input_tokens": 719,
+      "output_tokens": 283,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/CompanyPanel.tsx": "import { useState } from \"react\";\n\nconst COMPANIES = [\n  { name: \"Atlas\", price: 21 },\n  { name: \"Cedar\", price: 34 },\n];\n\nexport default function CompanyPanel() {\n  const [selected, setSelected] = useState(COMPANIES[0].name);\n  const company = COMPANIES.find((c) => c.name === selected) ?? COMPANIES[0];\n\n  return (\n    <>\n      <header>\n        <h1>Stock Overview</h1>\n      </header>\n      <label>\n        Company\n        <select\n          value={selected}\n          onChange={(e) => setSelected(e.target.value)}\n        >\n          {COMPANIES.map((c) => (\n            <option key={c.name} value={c.name}>\n              {c.name}\n            </option>\n          ))}\n        </select>\n      </label>\n      <output style={{ fontVariantNumeric: \"tabular-nums\" }}>\n        {company.price}\n      </output>\n    </>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/research",
+    "entity": "CompanyPanel",
+    "read": [
+      "apps/research/src/CompanyPanel.tsx",
+      "apps/research/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.9,
+  "steps": 2,
+  "tokens": 1359,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5"
+    ],
+    "error": null,
+    "verify_seconds": 0.379
+  },
+  "total_seconds": 2.279
+}

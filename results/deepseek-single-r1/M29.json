@@ -1,0 +1,73 @@
+{
+  "id": "M29",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "3b9f0cfc74204000f7ec3898b8cd3bcaf6ac3472dca28525ccb0c63bc7ed32c7",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.746,
+      "tokens": 469,
+      "input_tokens": 416,
+      "output_tokens": 53,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.089,
+      "tokens": 1196,
+      "input_tokens": 958,
+      "output_tokens": 238,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default defineConfig({\n  build: {\n    outDir: 'dist',\n    emptyOutDir: true,\n    sourcemap: false,\n    lib: {\n      entry: 'src/api.js',\n      name: 'FormKit',\n      formats: ['es'],\n      fileName: (format) => ({ es: 'assets/sdk/forms.mjs' })[format],\n    },\n  },\n});\n",
+    "package.json": "{\n  \"name\": \"forms-kit\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/forms-kit",
+    "entity": "FormKit",
+    "read": [
+      "apps/forms-kit/src/api.js",
+      "apps/forms-kit/rollup.config.mjs",
+      "apps/forms-kit/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.836,
+  "steps": 2,
+  "tokens": 1665,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume es"
+    ],
+    "error": null,
+    "verify_seconds": 0.088
+  },
+  "total_seconds": 1.924
+}

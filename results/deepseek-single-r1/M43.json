@@ -1,0 +1,77 @@
+{
+  "id": "M43",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "d1dbb9fdcbb6ee9b3aaacf7cc9c5b155d1e6496c75d3122b11e9ac96f215a877",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.569,
+      "tokens": 336,
+      "input_tokens": 292,
+      "output_tokens": 44,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.941,
+      "tokens": 813,
+      "input_tokens": 711,
+      "output_tokens": 102,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/OpenCount.tsx": "import {useState} from \"react\";\nexport default function OpenCount(){const [on,set]=useState(false);const [count,setCount]=useState(0);const toggle=()=>{if(!on){setCount(count+1);}set(!on);};return <><button onClick={toggle}>Toggle</button>{on&&<textarea/>}<output>{count}</output></>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "compose",
+    "entity": "OpenCount",
+    "read": [
+      "apps/compose/src/OpenCount.tsx",
+      "apps/compose/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.51,
+  "steps": 2,
+  "tokens": 1149,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6",
+      "behavior 7"
+    ],
+    "error": null,
+    "verify_seconds": 0.456
+  },
+  "total_seconds": 1.966
+}

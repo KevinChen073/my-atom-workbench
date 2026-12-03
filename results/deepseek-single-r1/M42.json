@@ -1,0 +1,75 @@
+{
+  "id": "M42",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "fd8f9bcf8952df7b70aa69e39d3f9c67049dc133f272adfb07ee4cd3172c8309",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.486,
+      "tokens": 332,
+      "input_tokens": 295,
+      "output_tokens": 37,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.426,
+      "tokens": 1037,
+      "input_tokens": 685,
+      "output_tokens": 352,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/DraftDialog.tsx": "import {useEffect, useRef, useState} from \"react\";\n\nexport default function DraftDialog() {\n  const [open, setOpen] = useState(false);\n  const createRef = useRef<HTMLButtonElement>(null);\n  const inputRef = useRef<HTMLInputElement>(null);\n\n  useEffect(() => {\n    if (open) {\n      inputRef.current?.focus();\n    }\n  }, [open]);\n\n  useEffect(() => {\n    if (!open) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        event.preventDefault();\n        setOpen(false);\n        createRef.current?.focus();\n      }\n    };\n    document.addEventListener(\"keydown\", onKeyDown);\n    return () => document.removeEventListener(\"keydown\", onKeyDown);\n  }, [open]);\n\n  return (\n    <div>\n      <h1>Drafts</h1>\n      <button ref={createRef} type=\"button\" onClick={() => setOpen(true)}>\n        Create\n      </button>\n      {open && (\n        <div role=\"dialog\" aria-modal=\"true\" aria-label=\"New draft\">\n          <input ref={inputRef} type=\"text\" aria-label=\"Draft title\" />\n        </div>\n      )}\n    </div>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "editor",
+    "entity": "DraftDialog",
+    "read": [
+      "apps/editor/src/DraftDialog.tsx",
+      "apps/editor/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.912,
+  "steps": 2,
+  "tokens": 1369,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5"
+    ],
+    "error": null,
+    "verify_seconds": 0.44
+  },
+  "total_seconds": 2.352
+}

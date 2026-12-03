@@ -1,0 +1,72 @@
+{
+  "id": "M14",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "7523da0d9f38e0992853e4e9b4566533553d5cc0d2f5fd2677a108263bc7e941",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.581,
+      "tokens": 339,
+      "input_tokens": 304,
+      "output_tokens": 35,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.851,
+      "tokens": 807,
+      "input_tokens": 685,
+      "output_tokens": 122,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/UserLabel.ts": "export function transform(s: string): string {\n  const trimmed = s.trim();\n  if (trimmed === \"\") return \"Anonymous\";\n  return trimmed;\n}\n",
+    "package.json": "{\n  \"name\": \"settings\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "settings",
+    "entity": "TypeScript",
+    "read": [
+      "apps/settings/src/UserLabel.ts",
+      "apps/settings/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.432,
+  "steps": 2,
+  "tokens": 1146,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.259
+  },
+  "total_seconds": 1.691
+}

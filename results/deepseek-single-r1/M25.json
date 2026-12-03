@@ -1,0 +1,73 @@
+{
+  "id": "M25",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "c9354169be12298ab59f8b15458f130ac8ff073ac269e458eefbec9e825682ec",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.454,
+      "tokens": 468,
+      "input_tokens": 415,
+      "output_tokens": 53,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.343,
+      "tokens": 1235,
+      "input_tokens": 948,
+      "output_tokens": 287,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default defineConfig({\n  build: {\n    sourcemap: false,\n    lib: {\n      entry: 'src/api.js',\n      name: 'EmbedKit',\n      formats: ['umd'],\n      fileName: (format) => ({ umd: 'embed.umd.js' })[format],\n    },\n    rollupOptions: {\n      output: {\n        format: 'umd',\n        name: 'EmbedKit',\n        entryFileNames: 'embed.umd.js',\n        sourcemap: false,\n      },\n    },\n  },\n});\n",
+    "package.json": "{\n  \"name\": \"embed-kit\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/embed-kit",
+    "entity": "EmbedKit",
+    "read": [
+      "apps/embed-kit/src/api.js",
+      "apps/embed-kit/rollup.config.mjs",
+      "apps/embed-kit/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.797,
+  "steps": 2,
+  "tokens": 1703,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume umd"
+    ],
+    "error": null,
+    "verify_seconds": 0.081
+  },
+  "total_seconds": 1.878
+}

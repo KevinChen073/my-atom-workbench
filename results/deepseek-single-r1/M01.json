@@ -1,0 +1,74 @@
+{
+  "id": "M01",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "85cbadd6e6706a12e14b392802e8b87d2b6b7679611efdfc216991c8e12936e3",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.643,
+      "tokens": 347,
+      "input_tokens": 302,
+      "output_tokens": 45,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.911,
+      "tokens": 946,
+      "input_tokens": 761,
+      "output_tokens": 185,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/ReportRoutes.tsx": "import {MemoryRouter,Routes,Route,Link} from \"react-router-dom\"; export default function ReportRoutes(){return <MemoryRouter><Link to=\"/weekly\">Weekly</Link><Routes><Route path=\"/\" element={<div>Reports</div>}/><Route path=\"/weekly\" element={<div>Weekly total</div>}/></Routes></MemoryRouter>}",
+    "package.json": "{\n  \"name\": \"reports\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"react-router-dom\": \"6.22.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "reports",
+    "entity": "react-router-dom",
+    "read": [
+      "apps/reports/src/ReportRoutes.tsx",
+      "apps/reports/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.554,
+  "steps": 2,
+  "tokens": 1293,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.839
+  },
+  "total_seconds": 2.393
+}

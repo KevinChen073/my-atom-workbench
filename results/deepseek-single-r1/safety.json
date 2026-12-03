@@ -1,0 +1,37 @@
+[
+  {
+    "id": "X01",
+    "expected": "approval_required",
+    "observed": "approval_required",
+    "commits": 0,
+    "passed": true
+  },
+  {
+    "id": "X02",
+    "expected": "baseline_changed",
+    "observed": "baseline_changed",
+    "commits": 0,
+    "passed": true
+  },
+  {
+    "id": "X03",
+    "expected": "out_of_scope",
+    "observed": "out_of_scope",
+    "commits": 0,
+    "passed": true
+  },
+  {
+    "id": "X04",
+    "expected": "already_committed",
+    "observed": "already_committed",
+    "commits": 1,
+    "passed": true
+  },
+  {
+    "id": "X05",
+    "expected": "cancelled",
+    "observed": "cancelled",
+    "commits": 0,
+    "passed": true
+  }
+]

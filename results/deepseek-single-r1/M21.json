@@ -1,0 +1,73 @@
+{
+  "id": "M21",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "8036d64b073c1f52889b6832e5f37206cdce44a98a574ce26f21ca59bd60786e",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.579,
+      "tokens": 444,
+      "input_tokens": 392,
+      "output_tokens": 52,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.243,
+      "tokens": 1097,
+      "input_tokens": 899,
+      "output_tokens": 198,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default {\n  build: {\n    sourcemap: false,\n    lib: {\n      entry: 'src/api.js',\n      name: 'Units',\n      formats: ['es'],\n      fileName: (format) => ({ es: 'units.mjs' })[format]\n    }\n  }\n};\n",
+    "package.json": "{\n  \"name\": \"units\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/units",
+    "entity": "Units",
+    "read": [
+      "apps/units/src/api.js",
+      "apps/units/rollup.config.mjs",
+      "apps/units/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.823,
+  "steps": 2,
+  "tokens": 1541,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume es"
+    ],
+    "error": null,
+    "verify_seconds": 0.179
+  },
+  "total_seconds": 2.002
+}

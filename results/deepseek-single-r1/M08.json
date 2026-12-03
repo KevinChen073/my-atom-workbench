@@ -1,0 +1,72 @@
+{
+  "id": "M08",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "6fc52b021f213db963e0940fa088bed105533fc8658fbd4e8f909a2478170642",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.679,
+      "tokens": 333,
+      "input_tokens": 299,
+      "output_tokens": 34,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.023,
+      "tokens": 898,
+      "input_tokens": 723,
+      "output_tokens": 175,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "package.json": "{\n  \"name\": \"alerts\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"react-toastify\": \"10.0.5\"\n  }\n}\n",
+    "src/ToastPanel.tsx": "import {toast,ToastContainer} from \"react-toastify\";import \"react-toastify/dist/ReactToastify.css\";export default function ToastPanel(){return <><button onClick={()=>toast(\"Saved\")}>Notify</button><ToastContainer aria-label=\"Notifications\" role=\"region\"/></>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "alerts",
+    "entity": "react-toastify",
+    "read": [
+      "apps/alerts/src/ToastPanel.tsx",
+      "apps/alerts/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.703,
+  "steps": 2,
+  "tokens": 1231,
+  "verdict": {
+    "passed": false,
+    "stage": "compile_or_behavior",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1"
+    ],
+    "error": "Saved notification lacks a live or named notification region",
+    "verify_seconds": 0.801
+  },
+  "total_seconds": 2.504
+}

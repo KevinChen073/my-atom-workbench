@@ -1,0 +1,58 @@
+{
+  "id": "M34",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "2a79b1ce6d2339297a095901cfc5978111f4c5d7edb4c84bbdee2fc9d25b9589",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.537,
+      "tokens": 311,
+      "input_tokens": 305,
+      "output_tokens": 6,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.421,
+      "tokens": 565,
+      "input_tokens": 558,
+      "output_tokens": 7,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {},
+  "status": "request_or_format_error",
+  "entity_metrics": {
+    "app": false,
+    "entity": false,
+    "file_recall": false,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": null,
+    "entity": null,
+    "read": null
+  },
+  "error": "ValueError",
+  "agent_seconds": 0.958,
+  "steps": 2,
+  "tokens": 876,
+  "verdict": {
+    "passed": false,
+    "stage": "candidate",
+    "checks": [],
+    "error": "no approved code candidate\n+ actual - expected\n\n+ 'request_or_format_error'\n- 'candidate'\n",
+    "verify_seconds": 0.001
+  },
+  "total_seconds": 0.959
+}

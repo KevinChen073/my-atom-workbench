@@ -1,0 +1,73 @@
+{
+  "id": "M22",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "3cc97a5acd21f9a4fd3c2ef6a0965026b462ee941a03368b260de64fc278c659",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.604,
+      "tokens": 462,
+      "input_tokens": 410,
+      "output_tokens": 52,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.587,
+      "tokens": 1197,
+      "input_tokens": 944,
+      "output_tokens": 253,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default {\n  build: {\n    sourcemap: false,\n    lib: {\n      entry: 'src/api.js',\n      name: 'InvoiceMath',\n      formats: ['cjs'],\n      fileName: (format) => ({ cjs: 'invoice.cjs' })[format],\n    },\n    rollupOptions: {\n      output: {\n        exports: 'named',\n      },\n    },\n  },\n};\n",
+    "package.json": "{\n  \"name\": \"billing-math\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "billing-math",
+    "entity": "InvoiceMath",
+    "read": [
+      "apps/billing-math/src/api.js",
+      "apps/billing-math/rollup.config.mjs",
+      "apps/billing-math/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.191,
+  "steps": 2,
+  "tokens": 1659,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume cjs"
+    ],
+    "error": null,
+    "verify_seconds": 0.087
+  },
+  "total_seconds": 2.278
+}

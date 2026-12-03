@@ -1,0 +1,76 @@
+{
+  "id": "M38",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "a061b8ccb310001f49695585485fc35bf4b8493dda259efcc3abff92df005798",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.665,
+      "tokens": 348,
+      "input_tokens": 300,
+      "output_tokens": 48,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.108,
+      "tokens": 974,
+      "input_tokens": 695,
+      "output_tokens": 279,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/CategoryGrid.tsx": "import { useState } from \"react\";\n\ntype Filter = \"All\" | \"Arts\" | \"Science\";\n\nexport default function CategoryGrid() {\n  const [filter, setFilter] = useState<Filter>(\"All\");\n\n  const showOpera = filter === \"All\" || filter === \"Arts\";\n  const showGravity = filter === \"All\" || filter === \"Science\";\n\n  return (\n    <>\n      <header>\n        <h1>Trivia</h1>\n      </header>\n      <div>\n        <button type=\"button\" onClick={() => setFilter(\"All\")}>All</button>\n        <button type=\"button\" onClick={() => setFilter(\"Arts\")}>Arts</button>\n        <button type=\"button\" onClick={() => setFilter(\"Science\")}>Science</button>\n      </div>\n      <ul>\n        {showOpera && <li>Opera</li>}\n        {showGravity && <li>Gravity</li>}\n      </ul>\n    </>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/trivia",
+    "entity": "CategoryGrid",
+    "read": [
+      "apps/trivia/src/CategoryGrid.tsx",
+      "apps/trivia/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.773,
+  "steps": 2,
+  "tokens": 1322,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6"
+    ],
+    "error": null,
+    "verify_seconds": 0.481
+  },
+  "total_seconds": 2.254
+}

@@ -1,0 +1,73 @@
+{
+  "id": "M20",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "2f0ecfb4e24f8fcc12bd797b9d8a53ded91392b407bee0145e2af337a1ec82be",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.478,
+      "tokens": 349,
+      "input_tokens": 313,
+      "output_tokens": 36,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.745,
+      "tokens": 838,
+      "input_tokens": 709,
+      "output_tokens": 129,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/ScoreStream.ts": "export function transform(xs: number[]): number {\n  const item = xs.values().next().value;\n  if (item === undefined) {\n    return -1;\n  }\n  return Math.round(item);\n}\n",
+    "package.json": "{\n  \"name\": \"scores\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "scores",
+    "entity": "TypeScript",
+    "read": [
+      "apps/scores/src/ScoreStream.ts",
+      "apps/scores/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.223,
+  "steps": 2,
+  "tokens": 1187,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.235
+  },
+  "total_seconds": 1.458
+}

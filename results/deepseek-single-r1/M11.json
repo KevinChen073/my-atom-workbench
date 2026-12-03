@@ -1,0 +1,72 @@
+{
+  "id": "M11",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "65521bd230b113d3714c9fe07b036bdac8611ae60586d28bffa206ed0186a408",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.408,
+      "tokens": 335,
+      "input_tokens": 294,
+      "output_tokens": 41,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.691,
+      "tokens": 760,
+      "input_tokens": 657,
+      "output_tokens": 103,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/MatchTitle.ts": "export function transform(s: string): boolean {\n  return /^blog:/.test(s);\n}\n",
+    "package.json": "{\n  \"name\": \"search\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/search",
+    "entity": "typescript",
+    "read": [
+      "apps/search/src/MatchTitle.ts",
+      "apps/search/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.099,
+  "steps": 2,
+  "tokens": 1095,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.263
+  },
+  "total_seconds": 1.362
+}

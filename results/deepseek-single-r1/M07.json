@@ -1,0 +1,68 @@
+{
+  "id": "M07",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "84a002ac8fe1df89ae4a020c13cfe54b74cceca30b611e1cd848685bf6683d38",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.798,
+      "tokens": 340,
+      "input_tokens": 300,
+      "output_tokens": 40,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.467,
+      "tokens": 1037,
+      "input_tokens": 803,
+      "output_tokens": 234,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/RefreshOrder.tsx": "import {QueryClient,QueryClientProvider,useQuery,useQueryClient} from \"@tanstack/react-query\";const c=new QueryClient();function Card(){const q=useQuery({queryKey:[\"order\"],queryFn:async()=>\"Draft\"}),cache=useQueryClient();return <><p>{q.data}</p><button onClick={()=>cache.setQueryData([\"order\"],\"Paid\")}>Update</button></>}export default function View(){return <QueryClientProvider client={c}><Card/></QueryClientProvider>}",
+    "package.json": "{\n  \"name\": \"orders\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"@tanstack/react-query\": \"5.29.2\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "orders",
+    "entity": "@tanstack/react-query",
+    "read": [
+      "apps/orders/src/RefreshOrder.tsx",
+      "apps/orders/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.265,
+  "steps": 2,
+  "tokens": 1377,
+  "verdict": {
+    "passed": false,
+    "stage": "compile_or_behavior",
+    "checks": [
+      "manifest"
+    ],
+    "error": "TS2345 Argument of type '\"Paid\"' is not assignable to parameter of type 'Updater<void | undefined, void | undefined>'.",
+    "verify_seconds": 0.292
+  },
+  "total_seconds": 2.557
+}

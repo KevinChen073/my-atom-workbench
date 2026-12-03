@@ -1,0 +1,74 @@
+{
+  "id": "M50",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "7286253cd9bec4806b12839cd52e70b912508ae7d41fe08b8526c1a766f71748",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.64,
+      "tokens": 331,
+      "input_tokens": 295,
+      "output_tokens": 36,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.901,
+      "tokens": 848,
+      "input_tokens": 683,
+      "output_tokens": 165,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/Hint.tsx": "import {useState} from \"react\";\nimport {createPortal} from \"react-dom\";\n\nexport default function Hint(){\n  const [show, setShow] = useState(false);\n  return (\n    <div>\n      <h1>Publisher</h1>\n      <button\n        onMouseEnter={() => setShow(true)}\n        onMouseLeave={() => setShow(false)}\n      >\n        Compose\n      </button>\n      {show && createPortal(\n        <div role=\"tooltip\">Write a story</div>,\n        document.body\n      )}\n    </div>\n  );\n}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/publisher",
+    "entity": "Hint",
+    "read": [
+      "apps/publisher/src/Hint.tsx",
+      "apps/publisher/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.542,
+  "steps": 2,
+  "tokens": 1179,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4"
+    ],
+    "error": null,
+    "verify_seconds": 0.463
+  },
+  "total_seconds": 2.005
+}

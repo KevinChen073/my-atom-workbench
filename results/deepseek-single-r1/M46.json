@@ -1,0 +1,75 @@
+{
+  "id": "M46",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "beac40aee7b32142458d5910a24f1b8bae6adcf86b49b3eda0d378fa92dfc045",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.746,
+      "tokens": 340,
+      "input_tokens": 296,
+      "output_tokens": 44,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.559,
+      "tokens": 887,
+      "input_tokens": 728,
+      "output_tokens": 159,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/RemoveStory.tsx": "import {useState} from \"react\";\nexport default function RemoveStory(){const [xs,set]=useState(['A','B']);const [sel,setSel]=useState(0);const del=()=>{const next=xs.filter((_,i)=>i!==sel);set(next);setSel(0);};return <><article>{xs.length?xs[sel]:'Empty'}</article><ul>{xs.map((x,i)=><li key={x} onClick={()=>setSel(i)} style={{fontWeight:i===sel?'bold':'normal'}}>{x}</li>)}</ul><button onClick={del}>Delete</button></>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "stories",
+    "entity": "RemoveStory",
+    "read": [
+      "apps/stories/src/RemoveStory.tsx",
+      "apps/stories/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.305,
+  "steps": 2,
+  "tokens": 1227,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5"
+    ],
+    "error": null,
+    "verify_seconds": 0.431
+  },
+  "total_seconds": 2.736
+}

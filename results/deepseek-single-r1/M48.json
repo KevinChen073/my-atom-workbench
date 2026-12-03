@@ -1,0 +1,76 @@
+{
+  "id": "M48",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "f0f50b7a50609aab2df29501f282637633275b595a0725009dbb89bbc8bfdfe3",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.534,
+      "tokens": 329,
+      "input_tokens": 288,
+      "output_tokens": 41,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.132,
+      "tokens": 891,
+      "input_tokens": 684,
+      "output_tokens": 207,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/SearchBox.tsx": "import {useState} from \"react\";\n\nconst articles = [\"Morning\", \"Travel\", \"Morning tea\"];\n\nexport default function SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  const filtered = articles.filter((article) =>\n    article.toLowerCase().includes(query.toLowerCase())\n  );\n\n  return (\n    <div>\n      <input\n        type=\"text\"\n        placeholder=\"Search blogs\"\n        aria-label=\"Search blogs\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {filtered.map((article) => (\n          <li key={article}>{article}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "articles",
+    "entity": "SearchBox",
+    "read": [
+      "apps/articles/src/SearchBox.tsx",
+      "apps/articles/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.666,
+  "steps": 2,
+  "tokens": 1220,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6"
+    ],
+    "error": null,
+    "verify_seconds": 0.432
+  },
+  "total_seconds": 2.098
+}

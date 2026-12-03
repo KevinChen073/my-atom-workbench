@@ -1,0 +1,77 @@
+{
+  "id": "M49",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "cf75633e22fda19bd89a097d2978d14e82553a6dffbeeeac717f5e4e3d3fc67d",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.454,
+      "tokens": 337,
+      "input_tokens": 300,
+      "output_tokens": 37,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.755,
+      "tokens": 1050,
+      "input_tokens": 737,
+      "output_tokens": 313,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/Thread.tsx": "import {useState} from \"react\";\n\ntype Doc = \"A\" | \"B\";\n\nexport default function Thread(){\n  const [doc,setDoc]=useState<Doc>(\"A\");\n  const [draft,setDraft]=useState(\"\");\n  const [comments,setComments]=useState<Record<Doc,string[]>>({A:[],B:[]});\n\n  const post=()=>{\n    const text=draft.trim();\n    if(!text) return;\n    setComments(prev=>({...prev,[doc]:[...prev[doc],text]}));\n    setDraft(\"\");\n  };\n\n  return (\n    <>\n      <button onClick={()=>setDoc(\"A\")}>A</button>\n      <button onClick={()=>setDoc(\"B\")}>B</button>\n      <article>{doc}</article>\n      <textarea value={draft} onChange={e=>setDraft(e.target.value)} />\n      <button onClick={post}>Post</button>\n      <ul>\n        {comments[doc].map((c,i)=><li key={i}>{c}</li>)}\n      </ul>\n    </>\n  );\n}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "discussion",
+    "entity": "Thread",
+    "read": [
+      "apps/discussion/src/Thread.tsx",
+      "apps/discussion/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 2.21,
+  "steps": 2,
+  "tokens": 1387,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6",
+      "behavior 7"
+    ],
+    "error": null,
+    "verify_seconds": 0.528
+  },
+  "total_seconds": 2.738
+}

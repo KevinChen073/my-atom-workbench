@@ -1,0 +1,72 @@
+{
+  "id": "M15",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "4ace64343003cb5c5a7dcf1f58ff51670eed6581e2adf93561361fe47f32a4bb",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.526,
+      "tokens": 350,
+      "input_tokens": 310,
+      "output_tokens": 40,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.265,
+      "tokens": 854,
+      "input_tokens": 705,
+      "output_tokens": 149,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/FirstTag.ts": "export function transform(xs: string[]): string {\n  const item = new Set(xs).values().next().value;\n  if (item === undefined) {\n    return \"NONE\";\n  }\n  return item.toUpperCase();\n}\n",
+    "package.json": "{\n  \"name\": \"topics\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/topics",
+    "entity": "TypeScript",
+    "read": [
+      "apps/topics/src/FirstTag.ts",
+      "apps/topics/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.791,
+  "steps": 2,
+  "tokens": 1204,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.265
+  },
+  "total_seconds": 2.056
+}

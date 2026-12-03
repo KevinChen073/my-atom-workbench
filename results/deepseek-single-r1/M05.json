@@ -1,0 +1,73 @@
+{
+  "id": "M05",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "5972603bf166bad5cc0c2d412ba3700365b8a6dfe8f01307e67c49c44e7e82f1",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 1.071,
+      "tokens": 333,
+      "input_tokens": 300,
+      "output_tokens": 33,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.842,
+      "tokens": 952,
+      "input_tokens": 751,
+      "output_tokens": 201,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/CodeBlock.tsx": "import hljs from \"highlight.js/lib/core\";\nimport javascript from \"highlight.js/lib/languages/javascript\";\n\nhljs.registerLanguage(\"javascript\", javascript);\n\nexport default function CodeBlock() {\n  const html = hljs.highlight(\"const size = 42\", { language: \"javascript\" }).value;\n  return <code dangerouslySetInnerHTML={{ __html: html }} />;\n}\n",
+    "package.json": "{\n  \"name\": \"knowledge\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"react\": \"18.3.1\",\n    \"react-dom\": \"18.3.1\",\n    \"highlight.js\": \"11.9.0\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "knowledge",
+    "entity": "hljs",
+    "read": [
+      "apps/knowledge/src/CodeBlock.tsx",
+      "apps/knowledge/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.913,
+  "steps": 2,
+  "tokens": 1285,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2"
+    ],
+    "error": null,
+    "verify_seconds": 0.369
+  },
+  "total_seconds": 2.282
+}

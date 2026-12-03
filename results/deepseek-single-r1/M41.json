@@ -1,0 +1,75 @@
+{
+  "id": "M41",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "1eea4c51281f61bf03391fa46c274acc11f0e1aeda0cd804d49bb27e53c2920e",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.714,
+      "tokens": 319,
+      "input_tokens": 285,
+      "output_tokens": 34,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.931,
+      "tokens": 798,
+      "input_tokens": 688,
+      "output_tokens": 110,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/ArticleReader.tsx": "import {useState} from \"react\";\nexport default function ArticleReader(){const [sel,set]=useState('Morning');return <><button aria-pressed={sel==='Morning'} onClick={()=>set('Morning')}>Morning</button><button aria-pressed={sel==='Notes'} onClick={()=>set('Notes')}>Notes</button><article>{sel==='Notes'?'Note detail':'Morning detail'}</article></>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "journal",
+    "entity": "ArticleReader",
+    "read": [
+      "apps/journal/src/ArticleReader.tsx",
+      "apps/journal/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.645,
+  "steps": 2,
+  "tokens": 1117,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5"
+    ],
+    "error": null,
+    "verify_seconds": 0.448
+  },
+  "total_seconds": 2.093
+}

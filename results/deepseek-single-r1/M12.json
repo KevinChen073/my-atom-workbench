@@ -1,0 +1,73 @@
+{
+  "id": "M12",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "d7aa46adeae85f3108ffbfe31774c7427aa03a905ae987719f094e8c15d48cfb",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.583,
+      "tokens": 343,
+      "input_tokens": 307,
+      "output_tokens": 36,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.033,
+      "tokens": 826,
+      "input_tokens": 698,
+      "output_tokens": 128,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/LimitCheck.ts": "export function transform(x: { value: number; limit?: number }): boolean {\n  const limit = x.limit ?? 10;\n  return x.value < limit;\n}\n",
+    "package.json": "{\n  \"name\": \"catalog\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "catalog",
+    "entity": "typescript",
+    "read": [
+      "apps/catalog/src/LimitCheck.ts",
+      "apps/catalog/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.616,
+  "steps": 2,
+  "tokens": 1169,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.245
+  },
+  "total_seconds": 1.861
+}

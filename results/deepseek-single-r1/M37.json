@@ -1,0 +1,77 @@
+{
+  "id": "M37",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "483dc24d1a6fe68704b9c9414409f44ca710b027a6121dfa12ca1ca0b0c1afb1",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.528,
+      "tokens": 334,
+      "input_tokens": 291,
+      "output_tokens": 43,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.119,
+      "tokens": 919,
+      "input_tokens": 673,
+      "output_tokens": 246,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/ChatCard.tsx": "import { useState } from \"react\";\n\nexport default function ChatCard() {\n  const [messages, setMessages] = useState<string[]>([]);\n  const [text, setText] = useState(\"\");\n\n  function handleSend() {\n    const trimmed = text.trim();\n    if (!trimmed) return;\n    setMessages((prev) => [...prev, trimmed]);\n    setText(\"\");\n  }\n\n  return (\n    <>\n      <h2>Room chat</h2>\n      <ul>\n        {messages.map((message, index) => (\n          <li key={index}>{message}</li>\n        ))}\n      </ul>\n      <input\n        type=\"text\"\n        value={text}\n        onChange={(event) => setText(event.target.value)}\n      />\n      <button type=\"button\" onClick={handleSend}>\n        Send\n      </button>\n    </>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "rooms",
+    "entity": "ChatCard",
+    "read": [
+      "apps/rooms/src/ChatCard.tsx",
+      "apps/rooms/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.646,
+  "steps": 2,
+  "tokens": 1253,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6",
+      "behavior 7"
+    ],
+    "error": null,
+    "verify_seconds": 0.48
+  },
+  "total_seconds": 2.126
+}

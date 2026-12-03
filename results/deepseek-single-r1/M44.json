@@ -1,0 +1,67 @@
+{
+  "id": "M44",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "1fb76e49ddbb7d08826820c114c92961d4937d22b15c042a1cd59d52635004a5",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.62,
+      "tokens": 338,
+      "input_tokens": 293,
+      "output_tokens": 45,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.813,
+      "tokens": 858,
+      "input_tokens": 706,
+      "output_tokens": 152,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/StoryForm.tsx": "import {useState} from \"react\";\nexport default function StoryForm(){const [items,set]=useState(['First']);const [title,setTitle]=useState('');function save(e){e.preventDefault();const t=title.trim();if(!t)return;set(prev=>[...prev,t]);setTitle('');}return <div><form onSubmit={save}><input value={title} onChange={e=>setTitle(e.target.value)} /><button type=\"submit\">Save</button></form><ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/press",
+    "entity": "StoryForm",
+    "read": [
+      "apps/press/src/StoryForm.tsx",
+      "apps/press/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.433,
+  "steps": 2,
+  "tokens": 1196,
+  "verdict": {
+    "passed": false,
+    "stage": "compile_or_behavior",
+    "checks": [
+      "manifest"
+    ],
+    "error": "TS7006 Parameter 'e' implicitly has an 'any' type.",
+    "verify_seconds": 0.284
+  },
+  "total_seconds": 1.717
+}

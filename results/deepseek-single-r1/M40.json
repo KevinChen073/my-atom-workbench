@@ -1,0 +1,72 @@
+{
+  "id": "M40",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "0ce0b2d44387841c3c8e83babf74c0da44284518808b10a61afc9a888b6e7f46",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.587,
+      "tokens": 332,
+      "input_tokens": 293,
+      "output_tokens": 39,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 2.719,
+      "tokens": 1460,
+      "input_tokens": 679,
+      "output_tokens": 781,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/PrizeHistory.tsx": "import { useState } from \"react\";\n\ntype Prize = {\n  id: string;\n  name: string;\n};\n\ntype ClaimedRecord = {\n  id: string;\n  prizeId: string;\n  prizeName: string;\n  coupon: string;\n};\n\nconst PRIZES: Prize[] = [\n  { id: \"p1\", name: \"Grand Prize\" },\n  { id: \"p2\", name: \"Second Prize\" },\n  { id: \"p3\", name: \"Third Prize\" },\n];\n\nlet couponCounter = 0;\n\nfunction createCoupon(): string {\n  couponCounter += 1;\n  return `COUPON-${String(couponCounter).padStart(4, \"0\")}`;\n}\n\nexport default function PrizeHistory() {\n  const [records, setRecords] = useState<ClaimedRecord[]>([]);\n  const [claimedIds, setClaimedIds] = useState<string[]>([]);\n  const [historyVisible, setHistoryVisible] = useState(true);\n\n  function handleClaim(prize: Prize) {\n    if (claimedIds.includes(prize.id)) {\n      return;\n    }\n    const record: ClaimedRecord = {\n      id: `${prize.id}-${Date.now()}-${records.length}`,\n      prizeId: prize.id,\n      prizeName: prize.name,\n      coupon: createCoupon(),\n    };\n    setRecords((prev) => [...prev, record]);\n    setClaimedIds((prev) => [...prev, prize.id]);\n  }\n\n  function toggleHistory() {\n    setHistoryVisible((prev) => !prev);\n  }\n\n  return (\n    <section>\n      <header>\n        <h1>Rewards</h1>\n      </header>\n      <div>\n        <h2>Prizes</h2>\n        <ul>\n          {PRIZES.map((prize) => {\n            const claimed = claimedIds.includes(prize.id);\n            return (\n              <li key={prize.id}>\n                <span>{prize.name}</span>\n                <button\n                  type=\"button\"\n                  onClick={() => handleClaim(prize)}\n                  disabled={claimed}\n                >\n                  Claim\n                </button>\n              </li>\n            );\n          })}\n        </ul>\n      </div>\n      <div>\n        <button type=\"button\" onClick={toggleHistory}>\n          History\n        </button>\n        {historyVisible ? (\n          <div>\n            <h2>Claimed Records</h2>\n            {records.length === 0 ? (\n              <p>No records yet.</p>\n            ) : (\n              <ul>\n                {records.map((record) => (\n                  <li key={record.id}>\n                    <span>{record.prizeName}</span>\n                    <span> - Coupon: {record.coupon}</span>\n                  </li>\n                ))}\n              </ul>\n            )}\n          </div>\n        ) : null}\n      </div>\n    </section>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "rewards",
+    "entity": "PrizeHistory",
+    "read": [
+      "apps/rewards/src/PrizeHistory.tsx",
+      "apps/rewards/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 3.306,
+  "steps": 2,
+  "tokens": 1792,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "award idempotent",
+      "history toggle"
+    ],
+    "error": null,
+    "verify_seconds": 0.496
+  },
+  "total_seconds": 3.802
+}

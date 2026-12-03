@@ -1,0 +1,75 @@
+{
+  "id": "M36",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "fd86b6f99748794ea8c38e09c5bbfd193585a68eb163fa778bf5b0b75ed9dfa6",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.564,
+      "tokens": 357,
+      "input_tokens": 308,
+      "output_tokens": 49,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.28,
+      "tokens": 962,
+      "input_tokens": 708,
+      "output_tokens": 254,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/PeriodSwitcher.tsx": "import { useState } from 'react';\n\ntype Period = 'day' | 'week';\n\nexport default function PeriodSwitcher() {\n  const [period, setPeriod] = useState<Period>('day');\n  const output = period === 'week' ? '28 kWh' : '4 kWh';\n\n  return (\n    <section>\n      <header>\n        <h2>Solar</h2>\n      </header>\n      <output>{output}</output>\n      <div>\n        <button\n          type=\"button\"\n          aria-pressed={period === 'day'}\n          onClick={() => setPeriod('day')}\n        >\n          Day\n        </button>\n        <button\n          type=\"button\"\n          aria-pressed={period === 'week'}\n          onClick={() => setPeriod('week')}\n        >\n          Week\n        </button>\n      </div>\n    </section>\n  );\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/solar",
+    "entity": "PeriodSwitcher",
+    "read": [
+      "apps/solar/src/PeriodSwitcher.tsx",
+      "apps/solar/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.844,
+  "steps": 2,
+  "tokens": 1319,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5"
+    ],
+    "error": null,
+    "verify_seconds": 0.489
+  },
+  "total_seconds": 2.333
+}

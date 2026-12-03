@@ -1,0 +1,10 @@
+{
+  "model": "deepseek-chat",
+  "mode": "single",
+  "round": 1,
+  "split": "main",
+  "budget_calls": 2,
+  "max_output_tokens": 2300,
+  "temperature": 0,
+  "dataset_sha256": "043c3f3601fffe7ae179248bc06fe6d6587f91610811ee7968b9df6f49a63d40"
+}

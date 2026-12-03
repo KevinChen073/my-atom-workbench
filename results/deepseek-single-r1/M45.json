@@ -1,0 +1,77 @@
+{
+  "id": "M45",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "82078f004856382b21f4e3b87e4512e55a28448cd808a57312766dcb305ec30f",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.799,
+      "tokens": 345,
+      "input_tokens": 300,
+      "output_tokens": 45,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.011,
+      "tokens": 955,
+      "input_tokens": 760,
+      "output_tokens": 195,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/UniqueTitle.tsx": "import {useState} from \"react\";\nexport default function UniqueTitle(){const [xs,set]=useState(['Notes']),[s,edit]=useState(''),[dup,setDup]=useState(false);const norm=(v:string)=>v.trim().toLowerCase();const add=()=>{const n=norm(s);if(xs.some(x=>norm(x)===n)){setDup(true);return;}setDup(false);set([...xs,s]);edit('');};return <><input value={s} onChange={e=>{edit(e.target.value);setDup(false);}}/><button onClick={add}>Add</button>{dup&&<p role=\"alert\">Duplicate</p>}<ul>{xs.map((x,i)=><li key={i}>{x}</li>)}</ul></>}"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/archive",
+    "entity": "UniqueTitle",
+    "read": [
+      "apps/archive/src/UniqueTitle.tsx",
+      "apps/archive/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.81,
+  "steps": 2,
+  "tokens": 1300,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "legacy interaction",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3",
+      "behavior 4",
+      "behavior 5",
+      "behavior 6",
+      "behavior 7"
+    ],
+    "error": null,
+    "verify_seconds": 0.465
+  },
+  "total_seconds": 2.275
+}

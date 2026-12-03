@@ -1,0 +1,73 @@
+{
+  "id": "M13",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "2b589fa58fcd0993347ff03010f9b0593b6ce3ec490c2e1de48cc692adab7f12",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.565,
+      "tokens": 355,
+      "input_tokens": 310,
+      "output_tokens": 45,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 0.721,
+      "tokens": 816,
+      "input_tokens": 702,
+      "output_tokens": 114,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "src/IsPositive.ts": "export function transform(n: number): string {\n  if (n >= 0) return \"ok\";\n  return \"negative\";\n}\n",
+    "package.json": "{\n  \"name\": \"attendance\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"devDependencies\": {\n    \"typescript\": \"5.6.3\"\n  }\n}\n"
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": true,
+    "entity": false,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "attendance",
+    "entity": "typescript",
+    "read": [
+      "apps/attendance/src/IsPositive.ts",
+      "apps/attendance/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.286,
+  "steps": 2,
+  "tokens": 1171,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "typecheck",
+      "bundle",
+      "behavior 1",
+      "behavior 2",
+      "behavior 3"
+    ],
+    "error": null,
+    "verify_seconds": 0.247
+  },
+  "total_seconds": 1.533
+}

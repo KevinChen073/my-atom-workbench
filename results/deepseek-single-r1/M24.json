@@ -1,0 +1,74 @@
+{
+  "id": "M24",
+  "split": "main",
+  "round": 1,
+  "architecture": "single",
+  "requested_model": "deepseek-chat",
+  "base_sha256": "022ce6ed86cf278cfcad4f8a87400d03dc6c624af7c985c9539097ed3106f3fc",
+  "events": [
+    "locate",
+    "read",
+    "plan_approved",
+    "scope_checked"
+  ],
+  "calls": [
+    {
+      "actor": "single",
+      "seconds": 0.606,
+      "tokens": 457,
+      "input_tokens": 404,
+      "output_tokens": 53,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    },
+    {
+      "actor": "single",
+      "seconds": 1.358,
+      "tokens": 1226,
+      "input_tokens": 923,
+      "output_tokens": 303,
+      "served_model": "deepseek-flash",
+      "finish": "stop"
+    }
+  ],
+  "candidate": {
+    "vite.config.mjs": "import { defineConfig } from 'vite';\n\nexport default defineConfig({\n  build: {\n    lib: {\n      entry: 'src/api.js',\n      name: 'Rates',\n      formats: ['es', 'cjs'],\n      fileName: (format) => ({ es: 'rates.mjs', cjs: 'rates.cjs' })[format],\n    },\n    sourcemap: false,\n    emptyOutDir: false,\n  },\n});\n",
+    "package.json": "{\n  \"name\": \"rates\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"main\": \"./dist/rates.cjs\",\n  \"module\": \"./dist/rates.mjs\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/rates.mjs\",\n      \"require\": \"./dist/rates.cjs\"\n    }\n  },\n  \"scripts\": {\n    \"build\": \"vite build\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"5.4.21\"\n  }\n}\n",
+    "rollup.config.mjs": null
+  },
+  "status": "candidate",
+  "entity_metrics": {
+    "app": false,
+    "entity": true,
+    "file_recall": true,
+    "sibling_selected": false
+  },
+  "location": {
+    "app": "apps/rates",
+    "entity": "Rates",
+    "read": [
+      "apps/rates/src/api.js",
+      "apps/rates/rollup.config.mjs",
+      "apps/rates/package.json"
+    ]
+  },
+  "gate": "accepted",
+  "changed": true,
+  "agent_seconds": 1.964,
+  "steps": 2,
+  "tokens": 1683,
+  "verdict": {
+    "passed": true,
+    "stage": "passed",
+    "checks": [
+      "manifest",
+      "build config",
+      "vite build",
+      "consume es",
+      "consume cjs"
+    ],
+    "error": null,
+    "verify_seconds": 0.084
+  },
+  "total_seconds": 2.048
+}
