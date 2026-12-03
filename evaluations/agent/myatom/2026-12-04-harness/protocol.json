@@ -1,0 +1,45 @@
+{
+  "frozen_at": "2026-12-03T16:25:51.455Z",
+  "model": "deepseek-chat",
+  "native_parent": "a68cb6de0d808c695300db11621d84a7553bfb50",
+  "workbench_parent": "4e3511ea41a368fa421e31d5b829e2d54e0b1bd4",
+  "upstream_sha256": {
+    "backend/workflow.py": "46759601118d9bf46942ff48e79585f8d03288e9dc57380b70bf314442991040",
+    "backend/store.py": "bad30cfbebdecc8b5b2726129c508850d7849a2add14b598ab2ddaceea220523",
+    "backend/model.py": "c82eae0acb31a6986c2235fd1f551fb5581713b94ce894f1d4ae6ea2f545b906",
+    "backend/api.py": "76f4714ad77dbba7b8c4b9ab6ff9875f4661123cda7426197bd869d1e4f409ce",
+    "templates/react-vite/package-lock.json": "ef3cad59875ff457f5e83e86a1dd01a42776a9e4864ef1ba9a1f934a295b52b5"
+  },
+  "components_sha256": {
+    "preview.mjs": "715d945fd1862d80390e2d9b6d642f4c45d09da9f04d5782962360816fdc386c",
+    "calibrate.py": "aaf827e8c17c14b4bb68ba1ee77d988d43e051e87561d672c2591a4a2ac35406",
+    "harness.py": "4aab5b07f718e244e89279ece511b499e25b96965dac9b5506985e1add8ad01f",
+    "plan_replay.py": "ba385f19dc3e33683024f5101c30e692fdadc385eec526348276b7f28117c4c4",
+    "clarity.py": "49fdfe6ed9bd7af2b8dde4078bd60b6f6ce37a0117cbe25a139d75165baee1e2",
+    "faults.py": "3e53d0a6a1a07e55f9d334d4ad0810c709a294643002bbe7e846212ff6acf83a",
+    "matrix_native.py": "43eb10569f1e1c5f68dbe71b8e5c0bf94432492c2bcc9ce368faf51d3653ba54"
+  },
+  "arms": [
+    "single",
+    "multi"
+  ],
+  "tasks": "N01–N20 each 3 times per arm",
+  "seed_N02": "same frozen historic N01 across all six runs",
+  "selected": [
+    "bounded map-to-list normalization",
+    "noun-list negation limited to a single clause",
+    "one read-only transient retry",
+    "constrained clarity gate"
+  ],
+  "review": "first code candidate, at most one pre-build revision in both arms; same native repairs and approvals",
+  "budget": {
+    "tokens": 100000,
+    "calls": 80,
+    "seconds": 900,
+    "fix_rounds": 60
+  },
+  "primary": "first online browser pass / all scheduled slots; paired by case and rep",
+  "selection": "Select H12 if control positives improve with zero illegal controls accepted and no historical pass regressions. Select read retry if all six scripted cases pass. Select clarity if more correct-with-topic decisions with no new false releases.",
+  "gold": "engineer-designed contrast fixtures and replayed historical data; no independent human adjudication",
+  "providerComparison": false
+}

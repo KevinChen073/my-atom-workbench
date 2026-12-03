@@ -1,0 +1,110 @@
+[
+  {
+    "arm": "original",
+    "case": "healthy",
+    "expected": "ok",
+    "actual": "ok",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "original",
+    "case": "timeout_once",
+    "expected": "ok",
+    "actual": "TimeoutError",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": false
+  },
+  {
+    "arm": "original",
+    "case": "busy_once",
+    "expected": "ok",
+    "actual": "OperationalError",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": false
+  },
+  {
+    "arm": "original",
+    "case": "missing",
+    "expected": "missing",
+    "actual": "missing",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "original",
+    "case": "persistent_timeout",
+    "expected": "TimeoutError",
+    "actual": "TimeoutError",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": false
+  },
+  {
+    "arm": "original",
+    "case": "other_sql_error",
+    "expected": "OperationalError",
+    "actual": "OperationalError",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "bounded",
+    "case": "healthy",
+    "expected": "ok",
+    "actual": "ok",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "bounded",
+    "case": "timeout_once",
+    "expected": "ok",
+    "actual": "ok",
+    "attempts": 2,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "bounded",
+    "case": "busy_once",
+    "expected": "ok",
+    "actual": "ok",
+    "attempts": 2,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "bounded",
+    "case": "missing",
+    "expected": "missing",
+    "actual": "missing",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "bounded",
+    "case": "persistent_timeout",
+    "expected": "TimeoutError",
+    "actual": "TimeoutError",
+    "attempts": 2,
+    "side_effect": false,
+    "correct": true
+  },
+  {
+    "arm": "bounded",
+    "case": "other_sql_error",
+    "expected": "OperationalError",
+    "actual": "OperationalError",
+    "attempts": 1,
+    "side_effect": false,
+    "correct": true
+  }
+]

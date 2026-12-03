@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "native",
+    "id": "e532b9d1-3302-43bc-841d-1b5c6ed3fbf4",
+    "events": [
+      {
+        "type": "model_response",
+        "finish_reason": "length",
+        "completion_tokens": 600
+      },
+      {
+        "type": "model_output_issue",
+        "reason": "length"
+      },
+      {
+        "type": "model_response",
+        "finish_reason": "length",
+        "completion_tokens": 1200
+      },
+      {
+        "type": "model_output_issue",
+        "reason": "length"
+      }
+    ]
+  },
+  {
+    "arm": "intent",
+    "id": "8fa30bd5-3c6d-4854-94bc-d6fd6259b254",
+    "events": [
+      {
+        "type": "model_response",
+        "finish_reason": "length",
+        "completion_tokens": 600
+      },
+      {
+        "type": "model_output_issue",
+        "reason": "length"
+      },
+      {
+        "type": "model_response",
+        "finish_reason": "length",
+        "completion_tokens": 1200
+      },
+      {
+        "type": "model_output_issue",
+        "reason": "length"
+      }
+    ]
+  }
+]

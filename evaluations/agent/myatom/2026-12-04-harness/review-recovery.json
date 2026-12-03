@@ -1,0 +1,86 @@
+[
+  {
+    "lane": "multi-r1-g0",
+    "case_id": "N01",
+    "original_run": "5b2e9336-9cb9-43b3-9d6d-b97e5349ec2d",
+    "additional_model_calls": 0,
+    "source_sha256": "9915f4f7a2a46fcc25bd04d5a1c65200576f502de3048165d3206974161ea7ca",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "multi-r1-g1",
+    "case_id": "N03",
+    "original_run": "4dec24fa-54e1-4fd7-9013-4fea9302834e",
+    "additional_model_calls": 0,
+    "source_sha256": "4d2320128755d12fd94be4a605778d4fbb6a5790ba9777df6e0295df6251d665",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "multi-r1-g2",
+    "case_id": "N04",
+    "original_run": "799fd381-dd7d-415c-a88c-7596187637ce",
+    "additional_model_calls": 0,
+    "source_sha256": "79f13d136d288ca4a2aaed5a73e25babc6299b395458fa72b23899b37f1653d1",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "check_incomplete",
+    "stop": "start round"
+  },
+  {
+    "lane": "multi-r1-g2",
+    "case_id": "N05",
+    "original_run": "62e367ab-1363-4bb5-b63c-9c59ce640f13",
+    "additional_model_calls": 0,
+    "source_sha256": "6a288104d21763ee296c736a29558d61d828f59e36b94f11fa4625ecd1265d0a",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "single-r1-g1",
+    "case_id": "N03",
+    "original_run": "47f9476d-1e8a-4c3a-a5db-213fea44a195",
+    "additional_model_calls": 0,
+    "source_sha256": "4977cf94bde55bd1b5d9bd6397b81c572c220c08bbd3bf41e13b110c8bcedb83",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "single-r1-g2",
+    "case_id": "N04",
+    "original_run": "4bec02d1-7bd9-4daf-b46c-99dc928c6818",
+    "additional_model_calls": 0,
+    "source_sha256": "74b010c760afed1d672bfd9cb0850e804190d9c2929858e2c9436d3f7f6eee2d",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "single-r1-g2",
+    "case_id": "N05",
+    "original_run": "9276fb64-ac72-4fc6-9e91-4def80f8814e",
+    "additional_model_calls": 0,
+    "source_sha256": "1dbb64d370de746d6be0d0fed497f895b34272da0965863d3ed88d6a2f73c972",
+    "stage": "browser",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  }
+]

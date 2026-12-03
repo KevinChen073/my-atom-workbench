@@ -1,0 +1,454 @@
+{
+  "arms": {
+    "single": {
+      "n": 60,
+      "passed": 21,
+      "built": 24,
+      "tokens": 1765203,
+      "calls": 382,
+      "responses": 382,
+      "input_tokens": 1157881,
+      "output_tokens": 607322,
+      "fix_rounds": 4,
+      "reviewed": 24,
+      "review_rework": 9,
+      "cost_per_pass": 84057.3,
+      "outcomes": {
+        "passed": 21,
+        "failed:review": 30,
+        "failed:clarity_gate": 1,
+        "failed:plan": 5,
+        "browser": 3
+      },
+      "stages": {
+        "clarify": 66493,
+        "clarity_gate": 86924,
+        "plan": 153439,
+        "code_loop": 600620,
+        "review": 857727
+      },
+      "timing": {
+        "wall_seconds": {
+          "mean": 104.86,
+          "median": 91.67,
+          "p95": 139.99
+        },
+        "native_seconds": {
+          "mean": 103.64,
+          "median": 88.84,
+          "p95": 139.98
+        },
+        "model_seconds": {
+          "mean": 81.14,
+          "median": 68.51,
+          "p95": 113.05
+        },
+        "calls": {
+          "mean": 6.37,
+          "median": 6.0,
+          "p95": 9
+        },
+        "tokens": {
+          "mean": 29420.05,
+          "median": 26003.5,
+          "p95": 47726
+        }
+      }
+    },
+    "multi": {
+      "n": 60,
+      "passed": 23,
+      "built": 27,
+      "tokens": 1531665,
+      "calls": 379,
+      "responses": 379,
+      "input_tokens": 963652,
+      "output_tokens": 568013,
+      "fix_rounds": 9,
+      "reviewed": 28,
+      "review_rework": 11,
+      "cost_per_pass": 66594.1,
+      "outcomes": {
+        "failed:review": 30,
+        "passed": 23,
+        "browser": 4,
+        "awaiting_budget": 1,
+        "failed:plan": 2
+      },
+      "stages": {
+        "clarify": 61605,
+        "clarity_gate": 74179,
+        "plan": 136469,
+        "code_loop": 511027,
+        "review": 748385
+      },
+      "timing": {
+        "wall_seconds": {
+          "mean": 93.29,
+          "median": 88.52,
+          "p95": 130.4
+        },
+        "native_seconds": {
+          "mean": 91.99,
+          "median": 87.3,
+          "p95": 130.39
+        },
+        "model_seconds": {
+          "mean": 69.86,
+          "median": 63.88,
+          "p95": 103.5
+        },
+        "calls": {
+          "mean": 6.32,
+          "median": 6.0,
+          "p95": 8
+        },
+        "tokens": {
+          "mean": 25527.75,
+          "median": 23276.5,
+          "p95": 42582
+        }
+      }
+    }
+  },
+  "rounds": {
+    "single": {
+      "1": {
+        "n": 20,
+        "passed": 10,
+        "built": 10,
+        "tokens": 556668,
+        "calls": 122,
+        "responses": 122,
+        "input_tokens": 371696,
+        "output_tokens": 184972,
+        "fix_rounds": 0,
+        "reviewed": 10,
+        "review_rework": 3,
+        "cost_per_pass": 55666.8,
+        "outcomes": {
+          "passed": 10,
+          "failed:review": 8,
+          "failed:clarity_gate": 1,
+          "failed:plan": 1
+        },
+        "stages": {
+          "clarify": 22153,
+          "clarity_gate": 28759,
+          "plan": 51570,
+          "code_loop": 176092,
+          "review": 278094
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 92.46,
+            "median": 93.81,
+            "p95": 123.82
+          },
+          "native_seconds": {
+            "mean": 91.37,
+            "median": 93.62,
+            "p95": 121.25
+          },
+          "model_seconds": {
+            "mean": 66.79,
+            "median": 69.0,
+            "p95": 95.8
+          },
+          "calls": {
+            "mean": 6.1,
+            "median": 6.0,
+            "p95": 8
+          },
+          "tokens": {
+            "mean": 27833.4,
+            "median": 25839.5,
+            "p95": 47726
+          }
+        }
+      },
+      "2": {
+        "n": 20,
+        "passed": 7,
+        "built": 8,
+        "tokens": 580632,
+        "calls": 131,
+        "responses": 131,
+        "input_tokens": 375422,
+        "output_tokens": 205210,
+        "fix_rounds": 3,
+        "reviewed": 8,
+        "review_rework": 2,
+        "cost_per_pass": 82947.4,
+        "outcomes": {
+          "failed:review": 9,
+          "passed": 7,
+          "failed:plan": 3,
+          "browser": 1
+        },
+        "stages": {
+          "clarify": 23332,
+          "clarity_gate": 30982,
+          "plan": 55727,
+          "code_loop": 202048,
+          "review": 268543
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 129.52,
+            "median": 94.1,
+            "p95": 307.37
+          },
+          "native_seconds": {
+            "mean": 127.98,
+            "median": 93.3,
+            "p95": 299.81
+          },
+          "model_seconds": {
+            "mean": 104.87,
+            "median": 70.15,
+            "p95": 272.62
+          },
+          "calls": {
+            "mean": 6.55,
+            "median": 6.5,
+            "p95": 9
+          },
+          "tokens": {
+            "mean": 29031.6,
+            "median": 25845.5,
+            "p95": 47583
+          }
+        }
+      },
+      "3": {
+        "n": 20,
+        "passed": 4,
+        "built": 6,
+        "tokens": 627903,
+        "calls": 129,
+        "responses": 129,
+        "input_tokens": 410763,
+        "output_tokens": 217140,
+        "fix_rounds": 1,
+        "reviewed": 6,
+        "review_rework": 4,
+        "cost_per_pass": 156975.8,
+        "outcomes": {
+          "passed": 4,
+          "failed:review": 13,
+          "failed:plan": 1,
+          "browser": 2
+        },
+        "stages": {
+          "clarify": 21008,
+          "clarity_gate": 27183,
+          "plan": 46142,
+          "code_loop": 222480,
+          "review": 311090
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 92.58,
+            "median": 87.78,
+            "p95": 139.05
+          },
+          "native_seconds": {
+            "mean": 91.57,
+            "median": 86.12,
+            "p95": 139.04
+          },
+          "model_seconds": {
+            "mean": 71.77,
+            "median": 65.83,
+            "p95": 111.89
+          },
+          "calls": {
+            "mean": 6.45,
+            "median": 6.0,
+            "p95": 9
+          },
+          "tokens": {
+            "mean": 31395.15,
+            "median": 27193.0,
+            "p95": 45495
+          }
+        }
+      }
+    },
+    "multi": {
+      "1": {
+        "n": 20,
+        "passed": 7,
+        "built": 8,
+        "tokens": 519553,
+        "calls": 130,
+        "responses": 130,
+        "input_tokens": 326221,
+        "output_tokens": 193332,
+        "fix_rounds": 1,
+        "reviewed": 8,
+        "review_rework": 4,
+        "cost_per_pass": 74221.9,
+        "outcomes": {
+          "failed:review": 12,
+          "passed": 7,
+          "browser": 1
+        },
+        "stages": {
+          "clarify": 22061,
+          "clarity_gate": 27724,
+          "plan": 46125,
+          "code_loop": 158563,
+          "review": 265080
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 98.72,
+            "median": 96.09,
+            "p95": 130.4
+          },
+          "native_seconds": {
+            "mean": 97.51,
+            "median": 93.05,
+            "p95": 130.39
+          },
+          "model_seconds": {
+            "mean": 72.39,
+            "median": 68.53,
+            "p95": 103.5
+          },
+          "calls": {
+            "mean": 6.5,
+            "median": 6.0,
+            "p95": 8
+          },
+          "tokens": {
+            "mean": 25977.65,
+            "median": 23991.0,
+            "p95": 40267
+          }
+        }
+      },
+      "2": {
+        "n": 20,
+        "passed": 11,
+        "built": 14,
+        "tokens": 527615,
+        "calls": 127,
+        "responses": 127,
+        "input_tokens": 329107,
+        "output_tokens": 198508,
+        "fix_rounds": 3,
+        "reviewed": 15,
+        "review_rework": 5,
+        "cost_per_pass": 47965.0,
+        "outcomes": {
+          "passed": 11,
+          "browser": 3,
+          "failed:review": 5,
+          "awaiting_budget": 1
+        },
+        "stages": {
+          "clarify": 18496,
+          "clarity_gate": 23853,
+          "plan": 42722,
+          "code_loop": 196526,
+          "review": 246018
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 97.05,
+            "median": 88.52,
+            "p95": 124.02
+          },
+          "native_seconds": {
+            "mean": 94.77,
+            "median": 86.67,
+            "p95": 121.76
+          },
+          "model_seconds": {
+            "mean": 71.79,
+            "median": 63.6,
+            "p95": 100.13
+          },
+          "calls": {
+            "mean": 6.35,
+            "median": 6.0,
+            "p95": 8
+          },
+          "tokens": {
+            "mean": 26380.75,
+            "median": 21961.0,
+            "p95": 40299
+          }
+        }
+      },
+      "3": {
+        "n": 20,
+        "passed": 5,
+        "built": 5,
+        "tokens": 484497,
+        "calls": 122,
+        "responses": 122,
+        "input_tokens": 308324,
+        "output_tokens": 176173,
+        "fix_rounds": 5,
+        "reviewed": 5,
+        "review_rework": 2,
+        "cost_per_pass": 96899.4,
+        "outcomes": {
+          "passed": 5,
+          "failed:review": 13,
+          "failed:plan": 2
+        },
+        "stages": {
+          "clarify": 21048,
+          "clarity_gate": 22602,
+          "plan": 47622,
+          "code_loop": 155938,
+          "review": 237287
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 84.1,
+            "median": 79.0,
+            "p95": 103.85
+          },
+          "native_seconds": {
+            "mean": 83.69,
+            "median": 79.0,
+            "p95": 102.74
+          },
+          "model_seconds": {
+            "mean": 65.39,
+            "median": 61.62,
+            "p95": 87.76
+          },
+          "calls": {
+            "mean": 6.1,
+            "median": 6.0,
+            "p95": 8
+          },
+          "tokens": {
+            "mean": 24224.85,
+            "median": 23115.0,
+            "p95": 42582
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "single_only": 11,
+    "multi_only": 13,
+    "both": 10,
+    "neither": 26
+  },
+  "multi_minus_single_pp": 3.33,
+  "paired_case_bootstrap_95_pp": [
+    -11.67,
+    18.33
+  ],
+  "native_batch_span_seconds": 1703.54
+}

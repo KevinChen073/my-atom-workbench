@@ -1,0 +1,44 @@
+[
+  {
+    "run_id": "a41e9598-4bb1-4204-96c2-1612383ad42f",
+    "lane": "multi-r3-g1",
+    "case_id": "N06",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  },
+  {
+    "run_id": "83734fb9-f87c-4118-9761-fbce803aed53",
+    "lane": "multi-r3-g2",
+    "case_id": "N15",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  },
+  {
+    "run_id": "3e466c16-ad9b-4b80-aefb-032b08e15c7a",
+    "lane": "single-r1-g1",
+    "case_id": "N16",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  },
+  {
+    "run_id": "1d9532e4-fab0-42f5-91eb-7a1d5afe3870",
+    "lane": "single-r2-g0",
+    "case_id": "N14",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  },
+  {
+    "run_id": "5d9fe403-d329-4069-89c4-60846d1a4171",
+    "lane": "single-r2-g1",
+    "case_id": "N06",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  },
+  {
+    "run_id": "3d19d00d-6d91-47d3-891f-3d60521367f7",
+    "lane": "single-r2-g1",
+    "case_id": "N11",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  },
+  {
+    "run_id": "d6e35b47-9505-4d4f-bb08-411d0a35684c",
+    "lane": "single-r3-g0",
+    "case_id": "N17",
+    "reason": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据"
+  }
+]

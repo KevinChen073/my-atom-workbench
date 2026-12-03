@@ -18,7 +18,7 @@ FALLBACK = "做一个中文太阳能仪表页，显示发电量，点「日」�
 def save(file, value):
     file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
-def run(a, cfg, http, number, name, request, plan_check, project=None):
+def run(a, cfg, http, number, name, request, plan_check, project=None, *, preview_script=None):
     start=time.monotonic()
     result={"trial":number,"task":name,"mode":"iterate" if project else "create","decisions":[],"calls":[]}
     rid=None
@@ -69,7 +69,7 @@ def run(a, cfg, http, number, name, request, plan_check, project=None):
             result["version_id"]=version["id"];result["build_ok"]=version["manifest"]["build"]["ok"]
             url=get(f"/api/versions/{version['id']}/preview")["url"]
             assert urlsplit(url).netloc==urlsplit(a.base).netloc
-            proc=subprocess.run(["node",str(ROOT/"native_preview.mjs")],input=json.dumps({"url":url,"task":name}),text=True,
+            proc=subprocess.run(["node",str(preview_script or ROOT/"native_preview.mjs")],input=json.dumps({"url":url,"task":name}),text=True,
                                 encoding="utf8",capture_output=True,timeout=80)
             result["browser"]=json.loads(proc.stdout) if proc.stdout.strip() else {"status":"harness_error"}
     except Exception as exc:

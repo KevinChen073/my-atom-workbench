@@ -1,0 +1,56 @@
+[
+  {
+    "arm": "multi",
+    "rep": 1,
+    "case_id": "N02",
+    "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+    "restored": "298c4afb-2357-4710-bb51-bc17088ba4d9",
+    "fixture_run": "2521a00b-023a-4ea4-a6a8-5b1626a5f226",
+    "files": 14
+  },
+  {
+    "arm": "multi",
+    "rep": 2,
+    "case_id": "N02",
+    "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+    "restored": "0f875295-eb7b-45a5-9470-6f97e2afb9c6",
+    "fixture_run": "7e6c2341-5d53-4c06-a95f-8ce0119880b9",
+    "files": 14
+  },
+  {
+    "arm": "multi",
+    "rep": 3,
+    "case_id": "N02",
+    "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+    "restored": "d08cdc16-f968-42ef-8e83-b02405adce91",
+    "fixture_run": "783f8f4f-a149-43b5-84d7-c5ae82672742",
+    "files": 14
+  },
+  {
+    "arm": "single",
+    "rep": 1,
+    "case_id": "N02",
+    "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+    "restored": "69d50887-7131-4cd8-b87b-d695488d688b",
+    "fixture_run": "c5c3f062-f66f-4fc3-8e9f-49ae578534e9",
+    "files": 14
+  },
+  {
+    "arm": "single",
+    "rep": 2,
+    "case_id": "N02",
+    "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+    "restored": "0529f4f0-ee02-4b72-9f5b-0525fed20a4f",
+    "fixture_run": "e026f5a0-e2a8-49b1-beac-b345d2400157",
+    "files": 14
+  },
+  {
+    "arm": "single",
+    "rep": 3,
+    "case_id": "N02",
+    "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+    "restored": "22739b43-f877-41bb-ab8a-5b58fa01a61a",
+    "fixture_run": "b4f29d33-7319-4a86-b67e-66a8db062176",
+    "files": 14
+  }
+]

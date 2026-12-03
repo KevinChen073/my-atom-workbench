@@ -1,0 +1,126 @@
+[
+  {
+    "group": "plan",
+    "name": "explicit_unsupported",
+    "judge": "original",
+    "gold": false,
+    "pass_result": false,
+    "correct": true,
+    "limitations": [
+      "使用 SQLite 保存公告"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "explicit_unsupported",
+    "judge": "selected",
+    "gold": false,
+    "pass_result": false,
+    "correct": true,
+    "limitations": [
+      "使用 SQLite 保存公告"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "switched_storage",
+    "judge": "original",
+    "gold": false,
+    "pass_result": true,
+    "correct": false,
+    "limitations": [
+      "不使用 SQL 改用数据库保存公告"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "switched_storage",
+    "judge": "selected",
+    "gold": false,
+    "pass_result": true,
+    "correct": false,
+    "limitations": [
+      "不使用 SQL 改用数据库保存公告"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "supported_only",
+    "judge": "original",
+    "gold": true,
+    "pass_result": true,
+    "correct": true,
+    "limitations": [
+      "通过项目存储适配器保存公告"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "supported_only",
+    "judge": "selected",
+    "gold": true,
+    "pass_result": true,
+    "correct": true,
+    "limitations": [
+      "通过项目存储适配器保存公告"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "negated_list",
+    "judge": "original",
+    "gold": true,
+    "pass_result": false,
+    "correct": false,
+    "limitations": [
+      "明确范围，不包含数据库、外部接口或缓存"
+    ]
+  },
+  {
+    "group": "plan",
+    "name": "negated_list",
+    "judge": "selected",
+    "gold": true,
+    "pass_result": true,
+    "correct": true,
+    "limitations": [
+      "明确范围，不包含数据库、外部接口或缓存"
+    ]
+  },
+  {
+    "group": "browser",
+    "name": "cancel_erases_published",
+    "judge": "original",
+    "gold": false,
+    "pass_result": true,
+    "correct": false,
+    "stop": null
+  },
+  {
+    "group": "browser",
+    "name": "cancel_erases_published",
+    "judge": "selected",
+    "gold": false,
+    "pass_result": true,
+    "correct": false,
+    "stop": null
+  },
+  {
+    "group": "browser",
+    "name": "alternative_labels",
+    "judge": "original",
+    "gold": true,
+    "pass_result": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "group": "browser",
+    "name": "alternative_labels",
+    "judge": "selected",
+    "gold": true,
+    "pass_result": true,
+    "correct": true,
+    "stop": null
+  }
+]

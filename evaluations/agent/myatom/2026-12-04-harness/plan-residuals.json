@@ -1,0 +1,17 @@
+[
+  {
+    "run_id": "1bbcd125-8d05-4294-a205-2d808d68d301",
+    "reason": "data_model 应为最多 32 项的字符串数组，每项不超过 300 字；请展开字段并重试",
+    "shape": "dict"
+  },
+  {
+    "run_id": "4ecf0422-ca9a-42c3-bdb7-eef02c961b8d",
+    "reason": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+    "shape": "list"
+  },
+  {
+    "run_id": "6897cb87-4281-43c8-90fc-3872127c6acf",
+    "reason": "data_model 应为最多 32 项的字符串数组，每项不超过 300 字；请展开字段并重试",
+    "shape": "dict"
+  }
+]

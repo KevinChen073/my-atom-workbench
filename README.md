@@ -23,6 +23,7 @@
 
 当前题库共 165 个评测用例，包含 65 个仓库修改与流程用例、50 个 MYATOM 原生冒烟用例和 50 个研发 Skill 用例。复用同一业务需求的不同交付分别计数。
 
+- MYATOM Harness 校准与原生架构对照完成 120 次真实运行。单 Agent 21/60、多 Agent 23/60 首验通过，共 3,296,868 token。[调整报告](evaluations/agent/myatom/2026-12-04-harness/report.md)
 - MYATOM 原生 N01–N20 各测三次，同轮依赖下 40/60 生成版本、30/60 首验通过，4 道三轮全过。补齐一次 N02 后，60 次实际运行共 757,114 token。[20 题三轮结果与归因](evaluations/agent/myatom/2026-12-03-first20x3/report.md)
 - 新版 MYATOM 原生题实跑 10 道，7 个版本交付，6 道通过首次浏览器验收，共 83,612 token。[10 题结果与失败归因](evaluations/agent/myatom/2026-12-03-r2/report.md)
 - 首轮 MYATOM 原生试跑完成 5 次，共 123,195 token。5 个版本均构建成功并打开预览，首次在线抽检通过 3 个，另 2 个经同版复验通过。[原生报告](evaluations/agent/myatom/2026-12-03-r1/report.md)
