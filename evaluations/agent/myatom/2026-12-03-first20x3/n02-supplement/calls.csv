@@ -1,0 +1,8 @@
+﻿trial,call,node,attempt,prompt_tokens,completion_tokens,finish_reason,total,model_seconds
+2,1,clarify,1,366,315,stop,681,7.289
+2,2,clarity_gate,1,1247,304,stop,1551,7.521
+2,3,plan,1,1577,992,stop,2569,8.417
+2,4,code_loop,1,4683,855,stop,5538,6.865
+2,5,code_loop,1,4781,633,stop,5414,8.452
+2,6,code_loop,1,5007,440,stop,5447,6.01
+2,7,code_loop,1,4814,585,stop,5399,6.074

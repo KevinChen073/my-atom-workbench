@@ -1,0 +1,120 @@
+{
+  "workbench_commit": "785831bfbd7c8faf6339025f6fca26a036bbc71f",
+  "source_head": "a68cb6de0d808c695300db11621d84a7553bfb50",
+  "source_file_sha256": {
+    "backend/api.py": "76f4714ad77dbba7b8c4b9ab6ff9875f4661123cda7426197bd869d1e4f409ce",
+    "backend/store.py": "bad30cfbebdecc8b5b2726129c508850d7849a2add14b598ab2ddaceea220523",
+    "backend/workflow.py": "46759601118d9bf46942ff48e79585f8d03288e9dc57380b70bf314442991040",
+    "backend/model.py": "c82eae0acb31a6986c2235fd1f551fb5581713b94ce894f1d4ae6ea2f545b906",
+    "templates/react-vite/package-lock.json": "ef3cad59875ff457f5e83e86a1dd01a42776a9e4864ef1ba9a1f934a295b52b5"
+  },
+  "tracked_local_modifications": [
+    "backend/api.py",
+    "backend/store.py",
+    "docs/ARCHITECTURE.md",
+    "web/src/App.tsx"
+  ],
+  "model_request_name": "deepseek-chat",
+  "reasoning_effort": "high",
+  "code_reasoning_effort": "none",
+  "native_limits": {
+    "tokens": 100000,
+    "calls": 80,
+    "seconds": 900,
+    "fix_rounds": 60
+  },
+  "pack_sha256": "1e7a5e2359a62b0fb84fa801ada66dd386f7c296d031fff76545d54b61588c64",
+  "python": "3.14.3",
+  "packages": {
+    "langgraph": "1.0.8",
+    "fastapi": "0.136.1",
+    "openai": "2.17.0",
+    "langgraph-checkpoint-sqlite": "3.0.3",
+    "httpx": "0.28.1"
+  },
+  "workers": "9 isolated loopback MYATOM services, three per repetition, one native worker per service. Each lane runs its assigned cases sequentially.",
+  "lanes": {
+    "r1-lane0": [
+      "N01",
+      "N02",
+      "N07",
+      "N10",
+      "N14",
+      "N17",
+      "N20"
+    ],
+    "r1-lane1": [
+      "N03",
+      "N06",
+      "N08",
+      "N11",
+      "N13",
+      "N16",
+      "N19"
+    ],
+    "r1-lane2": [
+      "N04",
+      "N05",
+      "N09",
+      "N12",
+      "N15",
+      "N18"
+    ],
+    "r2-lane0": [
+      "N01",
+      "N02",
+      "N07",
+      "N10",
+      "N14",
+      "N17",
+      "N20"
+    ],
+    "r2-lane1": [
+      "N03",
+      "N06",
+      "N08",
+      "N11",
+      "N13",
+      "N16",
+      "N19"
+    ],
+    "r2-lane2": [
+      "N04",
+      "N05",
+      "N09",
+      "N12",
+      "N15",
+      "N18"
+    ],
+    "r3-lane0": [
+      "N01",
+      "N02",
+      "N07",
+      "N10",
+      "N14",
+      "N17",
+      "N20"
+    ],
+    "r3-lane1": [
+      "N03",
+      "N06",
+      "N08",
+      "N11",
+      "N13",
+      "N16",
+      "N19"
+    ],
+    "r3-lane2": [
+      "N04",
+      "N05",
+      "N09",
+      "N12",
+      "N15",
+      "N18"
+    ]
+  },
+  "approval": "default clarification answers; original per-case keyword gate, one revision; no budget extensions",
+  "browser": "Playwright Chromium headless shell-1181; Windows host isolation; preview origin only",
+  "primary_metric": "first online sample_checks_passed / 60 assigned",
+  "source": "new requests only; no historical reuse; N02 depends on the same repetition N01 version"
+}

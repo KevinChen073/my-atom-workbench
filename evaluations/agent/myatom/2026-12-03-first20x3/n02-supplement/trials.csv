@@ -1,0 +1,2 @@
+﻿trial,task,mode,status,calls,responses,fix_rounds,tokens,clarify,clarity_gate,plan,code_loop,other_nodes,unattributed,to_native_status_seconds,with_browser_seconds,build_ok,browser,saved_version_recheck,model_seconds
+2,counter_undo,iterate,completed,7,7,3,26599,681,1551,2569,21798,0,0,87.77,89.53,True,sample_checks_passed,,50.63

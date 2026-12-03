@@ -1,0 +1,344 @@
+[
+  {
+    "lane": "r1-lane0",
+    "id": "N17",
+    "run_id": "e97ea4bd-a8b6-45d5-8549-6da62f982834",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r1-lane1",
+    "id": "N13",
+    "run_id": "f92f6936-647a-4fd0-bb98-c6c0ccad7d99",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r1-lane2",
+    "id": "N09",
+    "run_id": "9f32f1fd-0391-4ab7-814f-373833198f3c",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据",
+        "matched_clause": "不引入服务端业务 CRUD、SQL、缓存、外部接口或第三方库",
+        "matched_word": "SQL",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r1-lane2",
+    "id": "N12",
+    "run_id": "1bbcd125-8d05-4294-a205-2d808d68d301",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r1-lane2",
+    "id": "N18",
+    "run_id": "2b1628e7-812f-4515-b42d-0c9b2572535c",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r2-lane0",
+    "id": "N01",
+    "run_id": "08efd406-fdc3-4ab1-a46d-15ec9799161d",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "list",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": false
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r2-lane0",
+    "id": "N10",
+    "run_id": "33044b14-2f1d-47a0-b453-5f8dd44231fc",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "list",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": null,
+        "raw_data_model_mentions_localStorage": false
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r2-lane1",
+    "id": "N16",
+    "run_id": "43b3294a-b15d-435c-a7d0-4dfc25816bf9",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r2-lane2",
+    "id": "N09",
+    "run_id": "8ea040f6-80e6-4b52-83bd-8ecab40f2359",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r2-lane2",
+    "id": "N15",
+    "run_id": "68dcf814-ca5e-4465-a61b-632736a531ac",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": null,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "list",
+        "validation_error": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据",
+        "matched_clause": "不设计服务端业务 CRUD、SQL、缓存、外部接口或第三方库",
+        "matched_word": "SQL",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r2-lane2",
+    "id": "N18",
+    "run_id": "c772b86e-5b80-4b2f-a019-6cda73b06995",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "生成应用只能通过项目存储适配器在 localStorage 保存业务数据",
+        "matched_clause": "不包含服务端业务 CRUD、SQL、缓存、外部接口或第三方库",
+        "matched_word": "SQL",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r3-lane0",
+    "id": "N10",
+    "run_id": "4ecf0422-ca9a-42c3-bdb7-eef02c961b8d",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "list",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": false,
+        "raw_data_model_mentions_localStorage": false
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "list",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": false,
+        "raw_data_model_mentions_localStorage": false
+      }
+    ]
+  },
+  {
+    "lane": "r3-lane1",
+    "id": "N11",
+    "run_id": "af47aaa7-167f-44c8-93c6-805b4d33cc79",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r3-lane1",
+    "id": "N13",
+    "run_id": "a4cadd50-7335-4536-909c-5671a0689205",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "业务数据保存说明要求持久化，但数据模型未列出 localStorage 字段",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r3-lane1",
+    "id": "N19",
+    "run_id": "ccd49328-29f8-44c5-b7ff-bf96868691bb",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  },
+  {
+    "lane": "r3-lane2",
+    "id": "N12",
+    "run_id": "6897cb87-4281-43c8-90fc-3872127c6acf",
+    "checks": [
+      {
+        "cache_key": "v0-s1-c0",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": false,
+        "raw_data_model_mentions_localStorage": false
+      },
+      {
+        "cache_key": "v0-s1-c1",
+        "data_model_type": "dict",
+        "validation_error": "需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage",
+        "business_data_required": true,
+        "raw_data_model_mentions_localStorage": true
+      }
+    ]
+  }
+]

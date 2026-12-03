@@ -1,0 +1,26 @@
+{
+  "method": "native store snapshot restore to newly created isolated test project",
+  "source_rep": 1,
+  "source_case": "N01",
+  "source_run": "19ed7476-a609-439f-9a1a-7abbadce2af3",
+  "source_version": "ea29b86b-c3d3-41ae-ae0f-ee9471143802",
+  "fixture_run_id": "8641a6d8-4e41-48e5-b620-437e0a562f64",
+  "restored_version": "195b6e63-bcb8-4e47-b0ed-dfdd8571b559",
+  "files": {
+    "dist/assets/index-BNT34UmO.js": "668562650875fff4dc42019e70db28921f90d73d4508cfb22dfe0cee76d28e49",
+    "dist/assets/index-CS3_Vqqt.css": "aca41939169b7eb2b52b5201cae53fbd4cdbb99a23e424577f23a7072d22dcd2",
+    "dist/index.html": "cb55b6809f4c617b4acf5e01dbe6adcccd0dc0a716c6265f7872bde65b250fc1",
+    "index.html": "b04eb99972f38b62bc5d0d58ca1ea8d064d1be6a40556ee21dbc198951d9b2c2",
+    "package-lock.json": "ef3cad59875ff457f5e83e86a1dd01a42776a9e4864ef1ba9a1f934a295b52b5",
+    "package.json": "f9c01cf50ae6fe6ef2849f8a01aef25c071a69c46f15fa05be0c8b4799e8a50c",
+    "readme.md": "203a955b8cb29bfdf4d68cbbf0f73486f1bfd134e5fbe5af7570c971a91607a6",
+    "src/App.tsx": "57aa3c6b40ae0dd9ac35547cb5250b54dd5ec5790f230f1308dd0fa1b8b90afe",
+    "src/app.css": "1c5c69a8f695d127bfed9b140e7e1a6c84ae1017dec65b45c5a771e03bd80f1b",
+    "src/components/CounterPanel.tsx": "1a877ac403319dc7bc4131f88b859265429b51f12189d3f529de9a153a6b0e8e",
+    "src/hooks/generatedAppStorage.ts": "c8456294a861d7fb6e72ee18c297bb87f97c6f491aba6d6d506a5de686c4f40a",
+    "src/hooks/useCounter.ts": "9af64affc83a486e6b9ed0f4472f62289285d28bfa249f575e225b7e3db0eef1",
+    "src/main.tsx": "1732c23277012a63617dc66d5ad84d4727a7ebc8443e570b0582959a1557d74e",
+    "tsconfig.json": "506b0417d73947d0563f068d22948f9f1a5939e076fb1c6cbb539d4237b12f36"
+  },
+  "fixture_model_calls": 0
+}
