@@ -38,6 +38,17 @@ python -c "import sys; sys.path.append('D:/projects/my-atom-demo/.venv/Lib/site-
 
 首题创建计数器并验证加减、归零、刷新读回；第二题用同一个访客会话和已生成版本做一步撤销迭代。首题未交付时，第二题回退成独立的太阳能仪表创建题。其余三题读取[已冻结的 MYATOM 原生示例输入](../../../dataset/myatom/v1/cases.jsonl)。整个批次最多创建五个模型运行。客户端可同时提交不同项目，当前原生服务的工作线程数为 1，各次从提交起计算的时长可能包含排队。
 
+## 扩充后的 50 题
+
+历史五题仍是默认命令。选新版需显式传入 `--pack v2`，给 `--ids` 可只跑指定编号。省略 `--ids` 时串行跑 N01–N50，向本地 MYATOM 发起真实模型调用。N02 应与 N01 一起选择。v2 在前置题失败时记录依赖失败，保留原题分母。
+
+```powershell
+python native_smoke.py --myatom D:\projects\my-atom-demo --base http://127.0.0.1:18403 --pack v2 --ids N06 N36 N46 --out .work/native-v2-sample
+python native_summary.py .work/native-v2-sample
+```
+
+N06–N50 使用固定 React 模板和本地数据，每题独立创建项目。逐题输入、来源行号、计划检查关键词和浏览器验收动作都在 [v2 题包](../../../dataset/myatom/v2/cases.jsonl)。提交给模型的需求仅使用 prompt。浏览器按用户动作检查文字、输入值、导航、持久化、SVG 属性或实际布局。原生工作流终态、构建和浏览器抽检分别记分。
+
 ## 审批与停止
 
 澄清卡按建议值作答。计划通过该任务的关键词和必要功能检查才自动批准；发现缺项时要求修订一次。仍有缺项就记录退回原因。每次提交使用原生 card_id、spec_version 与幂等键。模型、源码校验及构建由原生工作流决定是否重试。对于需要额外预算或人工决定修复策略的状态，本脚本立即记录等待状态，不代替用户扩额。

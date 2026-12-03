@@ -82,14 +82,17 @@ def run(a, cfg, http, number, name, request, plan_check, project=None):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--myatom",type=Path,required=True);p.add_argument("--base",required=True)
     p.add_argument("--out",type=Path,required=True);p.add_argument("--timeout",type=int,default=940)
+    p.add_argument("--pack",choices=["v1","v2"],default="v1",help="v1 preserves the historical five-case batch")
+    p.add_argument("--ids",nargs="+",help="v2 case IDs; select N01 together with its dependent N02")
     a=p.parse_args()
+    if a.ids and a.pack!="v2":p.error("--ids requires --pack v2")
     if urlsplit(a.base).hostname not in {"127.0.0.1","localhost","::1"}:p.error("Use a loopback MYATOM server.")
     a.out.mkdir(parents=True,exist_ok=True)
     if list(a.out.glob("[0-9][0-9].json")):p.error("Use a new results directory.")
     cfg=dotenv_values(a.myatom/".env")
     sys.path.insert(0,str(a.myatom))
     from tests.live_examples_smoke import plan_gaps
-    rows = (ROOT/"dataset/myatom/v1/cases.jsonl").read_text("utf8").splitlines()
+    rows = (ROOT/"dataset/myatom"/a.pack/"cases.jsonl").read_text("utf8").splitlines()
     cases = {item["task"]: item for item in map(json.loads, rows)}
     examples = [cases[name] for name in ("pomodoro_todo", "elder_clicker", "mobile_ordering")]
     client=lambda:httpx.Client(base_url=a.base,trust_env=False,timeout=30)
@@ -98,6 +101,34 @@ def main():
     def example(n,item):
         with client() as http:
             return run(a,cfg,http,n,item["task"],item["prompt"],lambda plan:plan_gaps(item["task"],plan))
+    if a.pack=="v2":
+        selected=set(a.ids or [case["id"] for case in cases.values()])
+        known={case["id"] for case in cases.values()}
+        if selected-known:p.error("Unknown case IDs: "+", ".join(sorted(selected-known)))
+        if "N02" in selected and "N01" not in selected:p.error("N02 needs N01 in this batch.")
+        ordered=[case for case in cases.values() if case["id"] in selected]
+        save(a.out/"batch.json",{"pack":"myatom/v2","ids":[case["id"] for case in ordered]})
+        with client() as http:
+            http.get("/api/health").raise_for_status()
+            first=None
+            for case in ordered:
+                task=case["task"]
+                number=int(case["id"][1:])
+                project=None
+                if case.get("requires"):
+                    if not first or first.get("native_status")!="completed":
+                        save(a.out/f"{number:02d}.json",{"trial":number,"task":task,"mode":"iterate","calls":[],
+                             "stop_reason":"dependency_failed","wall_seconds":0})
+                        continue
+                    project=first["project_id"]
+                if task in ("pomodoro_todo","elder_clicker","mobile_ordering"):
+                    gate=lambda plan:plan_gaps(task,plan)
+                else:
+                    terms=case.get("plan_terms") or (["撤销"] if task=="counter_undo" else ["计数"])
+                    gate=check(terms)
+                record=run(a,cfg,http,number,task,case["prompt"],gate,project)
+                if number==1:first=record
+        return
     with client() as http:
         health=http.get("/api/health");health.raise_for_status()
         first=run(a,cfg,http,1,"counter",cases["counter"]["prompt"],check(["计数","加一","归零"]))

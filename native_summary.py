@@ -31,13 +31,15 @@ def call_seconds(database, run_id):
 
 def summarize(folder, database=None):
     trials = [json.loads(f.read_text("utf-8")) for f in sorted(folder.glob("[0-9][0-9].json"))]
-    if len(trials) != 5:
-        raise ValueError(f"Expected five completed trial records, found {len(trials)}.")
+    manifest=folder/"batch.json"
+    expected=json.loads(manifest.read_text("utf-8"))["ids"] if manifest.exists() else [f"N{i:02d}" for i in range(1,6)]
+    if [f"N{row['trial']:02d}" for row in trials] != expected:
+        raise ValueError("Trial records do not match the expected batch IDs.")
     calls = []
     rows = []
     for trial in trials:
         stages = Counter()
-        durations = call_seconds(database, trial["run_id"]) if database else None
+        durations = call_seconds(database, trial["run_id"]) if database and trial.get("run_id") else None
         if durations is not None and len(durations) != len(trial["calls"]):
             raise ValueError(f"Call count mismatch in trial {trial['trial']}")
         recheck_path = folder / f"{trial['trial']:02d}.recheck.json"

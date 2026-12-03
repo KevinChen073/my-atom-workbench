@@ -27,13 +27,19 @@ for r in rows:
     entries.append([r["id"],r["split"],r["category"],r["app"],r["entity"],r["prompt"],check,
                     "\n".join(ref["url"]+" # "+ref["anchor"] for ref in r["references"]),r["adaptation"],
                     "Agent","repo-change/v1",topic(r["category"])])
-for line in (ROOT/"dataset/myatom/v1/cases.jsonl").read_text("utf8").splitlines():
+for line in (ROOT/"dataset/myatom/v2/cases.jsonl").read_text("utf8").splitlines():
     r=json.loads(line)
     entries.append([r["id"],r["split"],r["category"],r["task"],"",r["prompt"],"原生版本与浏览器抽检",
-                    r["source"],"原生场景快照","Agent","myatom/v1",topic(r["category"])])
+                    r["source"]+(" "+r["upstream_id"] if "upstream_id" in r else ""),r.get("adaptation","原生场景快照"),"Agent","myatom/v2",topic(r["category"])])
 for r in load_cases():
     entries.append([r["id"],r["split"],r["category"],"","",packet(r)["request"],"两份文档及独立评分",
-                    r["source"],"复用基线或自建流程题","Skill","design-skill/v1",topic(r["category"])])
+                    r["source"],"复用基线或自建流程题","Skill","design-skill/v2",topic(r["category"])])
+native_ids = [r[0] for r in entries if r[10]=="myatom/v2"]
+skill_ids = [r[0] for r in entries if r[10]=="design-skill/v2"]
+if native_ids != [f"N{i:02d}" for i in range(1,51)] or skill_ids != [f"S{i:02d}" for i in range(1,51)]:
+    raise ValueError("v2 requires N01–N50 and S01–S50")
+if Counter(c["split"] for c in load_cases()) != {"main":35,"holdout":10,"exceptions":5}:
+    raise ValueError("Unexpected design-skill/v2 splits")
 ids=[r[0] for r in entries]
 if len(set(ids))!=len(ids):
     raise ValueError("Duplicate case IDs")

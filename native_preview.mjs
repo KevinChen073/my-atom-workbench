@@ -1,4 +1,6 @@
 // A fresh browser per trial. A one-use preview URL is read only from stdin.
+import { readFileSync } from 'node:fs'
+import { checkStep } from './native_checks.mjs'
 import { chromium, expect } from '@playwright/test'
 const chunks=[]
 for await (const chunk of process.stdin) chunks.push(chunk)
@@ -74,6 +76,11 @@ try {
       await btn(/我的订单/).click()
       await expect(text(/试跑顾客/)).toBeVisible()
     })
+  }else{
+    const catalog=readFileSync(new URL('./dataset/myatom/v2/cases.jsonl',import.meta.url),'utf8')
+    const item=catalog.trim().split(/\r?\n/).map(line=>JSON.parse(line)).find(row=>row.task===task)
+    if(!item?.checks?.length)throw Error('No browser acceptance defined')
+    for(const rule of item.checks)await mark(rule.join(' '),()=>checkStep(page,rule))
   }
   result.status='sample_checks_passed'
 } catch(e) {

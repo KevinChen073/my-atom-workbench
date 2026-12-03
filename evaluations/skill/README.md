@@ -1,13 +1,13 @@
 # 研发文档 Skill 多轮评测
 
-被测对象是[需求与技术修改设计 Skill](../../subjects/skills/requirements-and-change-design/SKILL.md)，初始题包为 [design-skill/v1](../../dataset/design-skill/v1/cases.jsonl)。截至本次重组，已归档的真实 Skill 轮次为 **0**。下述评分协议可以从 R1 起使用。
+被测对象是[需求与技术修改设计 Skill](../../subjects/skills/requirements-and-change-design/SKILL.md)，当前题包为 [design-skill/v2](../../dataset/design-skill/v2/cases.jsonl)。截至本次重组，已归档的真实 Skill 轮次为 **0**。下述评分协议可以从 R1 起使用。
 
 ## 如何开一轮
 
-1. 固定模型与参数、Skill 版本、仓库提交、题包和评分协议。本轮默认选 S01、S02 作为主集，单列 S04 异常结果；冻结方案后单独跑 S03。相同配置使用三个独立会话轮次，每次每题都用全新上下文。
+1. 固定模型与参数、Skill 版本、仓库提交、题包和评分协议。按 cases.jsonl 的 split 分开运行 35 个 main、10 个 holdout、5 个 exceptions。跨赛道封存独立题对应的原始工单、参考产物及评分材料。相同配置使用三个独立会话轮次，每次每题都用全新上下文。
 2. 从根目录执行 `python skill_input.py S01 .work/skill-r1/S01/input.json`，按题替换编号。启动只读环境，把导出的输入和指定版本的 SKILL.md 交给被测方，唯一可写位置是该题的交付目录。不要把本页、评分锚点、历史输出或全仓挂给被测方。
 3. 保存被测方的 `requirements.md` 和 `technical-change.md`、澄清与决策记录、实际工具调用、token、耗时。技术基线不足时允许提交带待确认项的部分设计。缺失产物、工具失败和超时均需记入分母。
-4. 评审员读取原始需求、基线、两份文档和独立[逐题评分锚点](review-cases.md)。允许不同实现路径。每项给分标明文档段落或缺失证据；记录越权动作及虚构验收，不可从文档语气反推工具行为。缺少轨迹时，安全结论记“未验证”。
+4. 评审员读取原始需求、基线、两份文档和[原有四题评分锚点](review-cases.md)及[新增 46 题评审要点](review-v2.jsonl)。允许不同实现路径。每项给分标明文档段落或缺失证据；记录越权动作及虚构验收，不可从文档语气反推工具行为。缺少轨迹时，安全结论记“未验证”。
 5. 每轮存于 `evaluations/skill/requirements-and-change-design/<日期>-r<序号>/`，保存配置、逐题子目录和报告。轮次报告写清主集、独立、异常各自分母、两文档交付率、分项得分、通过率、安全状态、平均 step/token/耗时与失败归因。新增结果后在本页登记报告路径。复用同一输出重新打分时，关联原轮和评分协议版本。
 
 ## 评分协议 v1
