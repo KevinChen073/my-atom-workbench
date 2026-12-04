@@ -31,6 +31,12 @@ for line in (ROOT/"dataset/myatom/v2/cases.jsonl").read_text("utf8").splitlines(
     r=json.loads(line)
     entries.append([r["id"],r["split"],r["category"],r["task"],"",r["prompt"],"原生版本与浏览器抽检",
                     r["source"]+(" "+r["upstream_id"] if "upstream_id" in r else ""),r.get("adaptation","原生场景快照"),"Agent","myatom/v2",topic(r["category"])])
+for line in (ROOT/"dataset/myatom/v3/extra.jsonl").read_text("utf8").splitlines():
+    r=json.loads(line)
+    category="process-safety" if r["split"]=="exception" else "app-generation"
+    check=r.get("expect") or f'{len(r["checks"])} 个浏览器操作或断言'
+    entries.append(["MYATOM-"+r["id"],r["split"],category,r["task"],"",r["prompt"],check,
+                    r["source"],"原生独立需求或决策接口异常","Agent","myatom/v3",topic(category)])
 for r in load_cases():
     entries.append([r["id"],r["split"],r["category"],"","",packet(r)["request"],"两份文档及独立评分",
                     r["source"],"复用基线或自建流程题","Skill","design-skill/v2",topic(r["category"])])

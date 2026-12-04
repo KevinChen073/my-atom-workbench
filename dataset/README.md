@@ -6,9 +6,10 @@
 |---|---|---|---|
 | repo-change/v1 | 50 主集 + 10 独立 + 5 异常 | 基于小型源码基线交付仓库修改，或对审批等异常作出正确处理 | [来源、适配与各类题量](repo-change/v1/design.md) |
 | myatom/v2 | 50 个冒烟场景 | 原生项目创建、已有版本迭代、持久化与可操作预览。N02 依赖 N01 | [冻结的请求与来源](myatom/v2/cases.jsonl) |
+| myatom/v3 | 复用 N01–N50，新增 H01–H10 和 E01–E05 | 60 个需求由浏览器验收，5 个异常按 HTTP 决策和状态副作用验收。全局索引给新增题加 MYATOM 前缀 | [15 个新增场景](myatom/v3/extra.jsonl) |
 | design-skill/v2 | 35 主集 + 10 独立 + 5 异常 | 编写可验收的需求文档和可实施的技术修改文档 | [场景与基线引用](design-skill/v2/cases.jsonl) |
 
-165 是按交付口径计算的用例数。N06–N50 各自对应 Web-Bench 一个独立的上游任务锚点，9 个项目各取 5 题，保留提交 SHA、文件行号和任务 ID。Skill 题共取 25 道仓库修改、24 道原生场景及 1 道历史自建异常题。独立集使用时同步封存对应上游原题与原生产物，以免跨赛道泄漏。冻结的 [原生 v1](myatom/v1/cases.jsonl) 和 [Skill v1](design-skill/v1/cases.jsonl) 仍用于历史轮次。S01、S02、S03 分别派生自 N02、M21、H01。S01 使用 N01 实际交付版本的 [源码快照](design-skill/v1/counter-baseline.json)。S04 专门测试范围冲突与缺少基线。分析独立业务需求数量时，应按来源家族去重。
+当前按交付口径有 180 道题。N06–N50 各自对应 Web-Bench 一个独立的上游任务锚点，9 个项目各取 5 题，保留提交 SHA、文件行号和任务 ID。Skill 题共取 25 道仓库修改、24 道原生场景及 1 道历史自建异常题。独立集使用时同步封存对应上游原题与原生产物，以免跨赛道泄漏。冻结的 [原生 v1](myatom/v1/cases.jsonl) 和 [Skill v1](design-skill/v1/cases.jsonl) 仍用于历史轮次。S01、S02、S03 分别派生自 N02、M21、H01。S01 使用 N01 实际交付版本的 [源码快照](design-skill/v1/counter-baseline.json)。S04 专门测试范围冲突与缺少基线。分析独立业务需求数量时，应按来源家族去重。
 
 ## 新题从哪里进入
 

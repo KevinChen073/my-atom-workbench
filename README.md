@@ -21,7 +21,9 @@
 
 ## 当前基线
 
-当前题库共 165 个评测用例，包含 65 个仓库修改与流程用例、50 个 MYATOM 原生冒烟用例和 50 个研发 Skill 用例。复用同一业务需求的不同交付分别计数。
+[65 题 DeepSeek 冻结协议](evaluations/agent/myatom/65-deepseek/protocol.md) · [模型选型口径](evaluations/agent/myatom/65-deepseek/model-selection.md)
+
+当前题库共 180 个用例，包含 65 个仓库修改与流程用例、65 个 MYATOM 原生用例和 50 个研发 Skill 用例。复用同一业务需求的不同交付分别计数。
 
 - MYATOM Harness 校准与原生架构对照完成 120 次真实运行。单 Agent 21/60、多 Agent 23/60 首验通过，共 3,296,868 token。[调整报告](evaluations/agent/myatom/2026-12-04-harness/report.md)
 - MYATOM 原生 N01–N20 各测三次，同轮依赖下 40/60 生成版本、30/60 首验通过，4 道三轮全过。补齐一次 N02 后，60 次实际运行共 757,114 token。[20 题三轮结果与归因](evaluations/agent/myatom/2026-12-03-first20x3/report.md)

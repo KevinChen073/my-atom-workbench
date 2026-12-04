@@ -1,0 +1,38 @@
+--- a/backend/workflow.py
++++ b/backend/workflow.py
+@@ -173,6 +173,21 @@
+             "latest_error": attempts[-1]["error"] if attempts else "源码校验未通过",
+             "attempts": attempts[-5:], "total_attempts": len(attempts),
+             "automatic_repairs": fix_rounds, "command": attempts[-1]["command"] if attempts else "源码校验", "evidence_ref": ""}
++
++
++def requests_persistence(text: str) -> bool:
++    # Remove explicit negative mentions individually so another positive clause still counts.
++    excluded = re.compile(
++        r"(?:不需要|无需|不必|不要求|不做|不作|不进行|不支持|不使用|不用|禁止|不得|不依赖|不写入|不存入|不保存到|不)"
++        r"\s*(?:做|进行|数据|业务数据|业务记录|使用|写入|到|至|浏览器端|浏览器|本地|任何|永久|跨刷新|的|\s)*"
++        r"(?:localStorage|持久化?|保存到)|刷新(?:页面)?后(?:数据|输入|状态|结果)?(?:不会|不再|不|无需)(?:保留|读回|恢复|存在)",
++        re.IGNORECASE,
++    )
++    for clause in re.split(r"[，,。；;？?！!\n]|但是|但|而是|改为|改用", text):
++        positive = excluded.sub("", clause)
++        if re.search(r"localStorage|持久|保存到|刷新.{0,12}(?:保留|读回|恢复|仍|存在)", positive, re.I):
++            return True
++    return False
+ 
+ 
+ def normalize_plan(raw: dict[str, Any]) -> dict[str, Any]:
+@@ -467,12 +482,7 @@
+             try:
+                 plan = merge_iteration_plan(raw, base_spec) if base_spec else normalize_plan(raw)
+                 answered_text = "；".join(str(item.get("answer", "")) for item in state.get("clarification_history", []) if isinstance(item, dict))
+-                persistence_pattern = re.compile(r"localStorage|持久|保存到|刷新.{0,12}(?:保留|读回|恢复|仍|存在)", re.IGNORECASE)
+-                persistence_requested = any(
+-                    not negation.search(clause[:match.start()].rstrip())
+-                    for clause in re.split(r"[，,。；;\n]", state["request_text"] + "；" + answered_text)
+-                    for match in persistence_pattern.finditer(clause)
+-                )
++                persistence_requested = requests_persistence(state["request_text"] + "；" + answered_text)
+                 if persistence_requested:
+                     if not any(re.search(r"\blocalStorage\b", item, re.IGNORECASE) for item in plan["data_model"]):
+                         raise ValueError("需要持久化的计划必须在数据模型中明确使用项目存储适配器与 localStorage")

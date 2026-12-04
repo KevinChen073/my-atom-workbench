@@ -1,0 +1,98 @@
+[
+  {
+    "task": "bulletin",
+    "control": "valid",
+    "expected": true,
+    "passed": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "task": "bulletin",
+    "control": "mutation",
+    "expected": false,
+    "passed": false,
+    "correct": true,
+    "stop": "VALUE 标题 "
+  },
+  {
+    "task": "elder_clicker",
+    "control": "valid",
+    "expected": true,
+    "passed": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "task": "elder_clicker",
+    "control": "mutation",
+    "expected": false,
+    "passed": false,
+    "correct": true,
+    "stop": "click scores"
+  },
+  {
+    "task": "insert-row",
+    "control": "valid",
+    "expected": true,
+    "passed": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "task": "insert-row",
+    "control": "mutation",
+    "expected": false,
+    "passed": false,
+    "correct": true,
+    "stop": "shift names by table row"
+  },
+  {
+    "task": "mobile_ordering",
+    "control": "valid",
+    "expected": true,
+    "passed": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "task": "mobile_ordering",
+    "control": "mutation",
+    "expected": false,
+    "passed": false,
+    "correct": true,
+    "stop": "reload retains order"
+  },
+  {
+    "task": "memory-total",
+    "control": "alternative_DOM",
+    "expected": true,
+    "passed": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "task": "insert-column",
+    "control": "alternative_DOM",
+    "expected": true,
+    "passed": true,
+    "correct": true,
+    "stop": null
+  },
+  {
+    "task": "memory-total",
+    "control": "wrong_value",
+    "expected": false,
+    "passed": false,
+    "correct": true,
+    "stop": "T 记忆 5"
+  },
+  {
+    "task": "insert-column",
+    "control": "wrong_value",
+    "expected": false,
+    "passed": false,
+    "correct": true,
+    "stop": "ORDER tbody td 铅笔,支,8"
+  }
+]

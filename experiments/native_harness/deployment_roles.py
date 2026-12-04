@@ -88,7 +88,33 @@ def recent_outputs(store, rid):
     return [json.loads(row[0]) for row in reversed(rows)]
 
 
-def install(arm):
+def review_candidate(store, rid, act, context, files):
+    instruction = ("逐项核对候选和验收。已有模板文件无需重复提交。输出 action=accept 或 repair。"
+                   "repair 应指出 candidate_files 中的责任文件及具体可复验问题。")
+    for attempt in range(2):
+        try:
+            result = act("verification", "review", "first" if attempt == 0 else "resume-contract",
+                         instruction, context, 1200)
+        except RuntimeError as exc:
+            from backend.model import ModelOutputError
+            if not isinstance(exc.__cause__, ModelOutputError):
+                raise
+            reason = exc.__cause__.reason_code
+        else:
+            if result.get("action") == "accept":
+                return result
+            if (result.get("action") == "repair" and isinstance(result.get("file"), str)
+                    and result["file"] in files and isinstance(result.get("issue"), str)
+                    and result["issue"].strip()):
+                return result
+            reason = "invalid_review_contract"
+        store.operation_set(rid, f"review_checkpoint:{attempt}", {"draft_key":"candidate-1-draft","reason":reason})
+        instruction += " 上次输出无法执行，请用候选文件的完整相对路径，重新核对；仅输出所需字段。"
+    # The deterministic pipeline and external judge still have to verify the same draft.
+    return {"action":"pending_native_checks"}
+
+
+def install(arm, *, repair_review=False, repair_source=False):
     from backend.model import ModelGateway
     original = ModelGateway.generate
 
@@ -132,6 +158,13 @@ def install(arm):
         loc = act("location", "locate", key, "指出待改文件或建议新文件、对应验收点。输出 JSON，字段 targets 和 reason。",
                   encode({"request": run["request_text"], "plan": run["plan"], "source_paths_under_src": names,
                           "repair_context": user if key != "candidate-1" else None}), 900)
+        if repair_source:
+            from backend.runner import REQUIRED_FILES, TEMPLATE_STORAGE_FILE, MAX_COMPONENTS, MAX_HOOKS
+            user += ("\n生成文件契约：" + encode({"required_full_candidate":sorted(REQUIRED_FILES),
+                     "template_owned_do_not_emit": TEMPLATE_STORAGE_FILE, "max_components":MAX_COMPONENTS,
+                     "max_hooks":MAX_HOOKS}) +
+                     "。全量输出须包含必需文件；局部修复仅返回本轮指定目标。"
+                     "App.tsx 须导入 ./app.css。对照源码校验明细逐项修复，保留已有功能。")
         implement = user + "\n定位建议：" + encode(loc)
         if key != "candidate-1":
             return act("coding", node, key, system, implement, max_tokens)
@@ -141,8 +174,13 @@ def install(arm):
             raise ValueError("candidate has no reviewable files")
         review_input = encode({"request": run["request_text"], "acceptance": run["plan"].get("acceptance", []),
                                "files": files})
-        decision = act("verification", "review", "first", "核对源码与验收条件。返回 action=accept 或 repair。"
-                       "repair 必须含实际文件路径 file 和具体问题 issue。", review_input, 1200)
+        if repair_review:
+            review_input = encode({"request":run["request_text"],"acceptance":run["plan"].get("acceptance",[]),
+                                   "existing_src_paths":["src/"+name for name in names], "candidate_files":files})
+            decision = review_candidate(store, rid, act, review_input, files)
+        else:
+            decision = act("verification", "review", "first", "核对源码与验收条件。返回 action=accept 或 repair。"
+                           "repair 必须含实际文件路径 file 和具体问题 issue。", review_input, 1200)
         action = decision.get("action")
         if action == "repair":
             target, issue = decision.get("file"), decision.get("issue")
@@ -150,7 +188,7 @@ def install(arm):
                 raise ValueError("invalid review repair")
             draft = act("coding", node, key + "-revision", system,
                         implement + "\n前稿：" + encode(files) + "\n评审意见：" + encode(decision), max_tokens)
-        elif action != "accept":
+        elif action not in (("accept", "pending_native_checks") if repair_review else ("accept",)):
             raise ValueError("invalid review decision")
         store.update_run(rid, event_type="experiment_review", event_payload={"arm": arm, "decision": action,
                                                                             "repair": action == "repair"})
