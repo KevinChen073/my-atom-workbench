@@ -21,3 +21,5 @@ MYATOM 有两次小样本试跑、一次前 20 题的三轮复测和一次 120 �
 MYATOM 新增 50 主集、10 独立、5 异常的 DeepSeek 单／多 Agent 三轮矩阵。[协议与数据入口](myatom/65-deepseek/protocol.md)
 
 [余额中断时的 132 个有效结果、完整配对与待补清单](myatom/65-deepseek/checkpoint-report.md)
+
+[65 题首轮完整配对、原有 80 次复测与类比估算](myatom/65-deepseek/first-round-report.md)

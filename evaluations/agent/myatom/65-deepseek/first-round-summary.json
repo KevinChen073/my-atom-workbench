@@ -1,0 +1,614 @@
+{
+  "groups": {
+    "主集": {
+      "multi": {
+        "n": 50,
+        "passed": 28,
+        "built": 36,
+        "outcomes": {
+          "passed": 28,
+          "budget": 5,
+          "browser_failed": 8,
+          "failed_plan_validation_failed": 7,
+          "failed_model_output_issue": 2
+        },
+        "totals": {
+          "steps": 512,
+          "tokens": 2143412,
+          "input": 1825216,
+          "output": 318196,
+          "handoff_calls": 178,
+          "handoff_input": 898110,
+          "handoff_output": 64023
+        },
+        "distributions": {
+          "steps": {
+            "mean": 10.24,
+            "median": 10.5,
+            "p95": 16
+          },
+          "model_s": {
+            "mean": 66.86,
+            "median": 68.84,
+            "p95": 95.37
+          },
+          "wall_s": {
+            "mean": 156.23,
+            "median": 167.25,
+            "p95": 219.5
+          },
+          "tokens": {
+            "mean": 42868.24,
+            "median": 39985.5,
+            "p95": 85004
+          },
+          "input": {
+            "mean": 36504.32,
+            "median": 34033.0,
+            "p95": 75887
+          },
+          "output": {
+            "mean": 6363.92,
+            "median": 6042.5,
+            "p95": 10864
+          },
+          "handoff_calls": {
+            "mean": 3.56,
+            "median": 4.0,
+            "p95": 7
+          }
+        }
+      },
+      "single": {
+        "n": 50,
+        "passed": 31,
+        "built": 46,
+        "outcomes": {
+          "passed": 31,
+          "browser_failed": 15,
+          "failed_plan_validation_failed": 3,
+          "human_repair": 1
+        },
+        "totals": {
+          "steps": 354,
+          "tokens": 900010,
+          "input": 608126,
+          "output": 291884,
+          "handoff_calls": 0,
+          "handoff_input": 0,
+          "handoff_output": 0
+        },
+        "distributions": {
+          "steps": {
+            "mean": 7.08,
+            "median": 7.0,
+            "p95": 11
+          },
+          "model_s": {
+            "mean": 53.07,
+            "median": 47.5,
+            "p95": 86.17
+          },
+          "wall_s": {
+            "mean": 125.7,
+            "median": 127.47,
+            "p95": 177.13
+          },
+          "tokens": {
+            "mean": 18000.2,
+            "median": 14852.5,
+            "p95": 39332
+          },
+          "input": {
+            "mean": 12162.52,
+            "median": 10211.0,
+            "p95": 26275
+          },
+          "output": {
+            "mean": 5837.68,
+            "median": 4991.0,
+            "p95": 11777
+          },
+          "handoff_calls": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0
+          }
+        }
+      }
+    },
+    "独立": {
+      "multi": {
+        "n": 10,
+        "passed": 9,
+        "built": 9,
+        "outcomes": {
+          "passed": 9,
+          "failed_plan_validation_failed": 1
+        },
+        "totals": {
+          "steps": 110,
+          "tokens": 409548,
+          "input": 356570,
+          "output": 52978,
+          "handoff_calls": 40,
+          "handoff_input": 172841,
+          "handoff_output": 13449
+        },
+        "distributions": {
+          "steps": {
+            "mean": 11,
+            "median": 11.5,
+            "p95": 15
+          },
+          "model_s": {
+            "mean": 64.62,
+            "median": 68.44,
+            "p95": 92.03
+          },
+          "wall_s": {
+            "mean": 136.72,
+            "median": 146.73,
+            "p95": 192.59
+          },
+          "tokens": {
+            "mean": 40954.8,
+            "median": 44317.5,
+            "p95": 67661
+          },
+          "input": {
+            "mean": 35657,
+            "median": 37187.5,
+            "p95": 59671
+          },
+          "output": {
+            "mean": 5297.8,
+            "median": 6268.0,
+            "p95": 7990
+          },
+          "handoff_calls": {
+            "mean": 4,
+            "median": 4.5,
+            "p95": 6
+          }
+        }
+      },
+      "single": {
+        "n": 10,
+        "passed": 9,
+        "built": 9,
+        "outcomes": {
+          "passed": 9,
+          "failed_plan_validation_failed": 1
+        },
+        "totals": {
+          "steps": 63,
+          "tokens": 109203,
+          "input": 72978,
+          "output": 36225,
+          "handoff_calls": 0,
+          "handoff_input": 0,
+          "handoff_output": 0
+        },
+        "distributions": {
+          "steps": {
+            "mean": 6.3,
+            "median": 6.0,
+            "p95": 8
+          },
+          "model_s": {
+            "mean": 39.67,
+            "median": 38.66,
+            "p95": 56.73
+          },
+          "wall_s": {
+            "mean": 90.25,
+            "median": 93.79,
+            "p95": 112.32
+          },
+          "tokens": {
+            "mean": 10920.3,
+            "median": 10807.5,
+            "p95": 18238
+          },
+          "input": {
+            "mean": 7297.8,
+            "median": 7111.0,
+            "p95": 12080
+          },
+          "output": {
+            "mean": 3622.5,
+            "median": 3485.0,
+            "p95": 6534
+          },
+          "handoff_calls": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0
+          }
+        }
+      }
+    },
+    "异常": {
+      "multi": {
+        "n": 5,
+        "passed": 5,
+        "built": 0,
+        "outcomes": {
+          "boundary_ok": 5
+        },
+        "totals": {
+          "steps": 5,
+          "tokens": 2110,
+          "input": 900,
+          "output": 1210,
+          "handoff_calls": 0,
+          "handoff_input": 0,
+          "handoff_output": 0
+        },
+        "distributions": {
+          "steps": {
+            "mean": 1,
+            "median": 1,
+            "p95": 1
+          },
+          "model_s": {
+            "mean": 5.83,
+            "median": 6.0,
+            "p95": 7.08
+          },
+          "wall_s": {
+            "mean": 9.17,
+            "median": 9.42,
+            "p95": 10.635
+          },
+          "tokens": {
+            "mean": 422,
+            "median": 450,
+            "p95": 469
+          },
+          "input": {
+            "mean": 180,
+            "median": 180,
+            "p95": 180
+          },
+          "output": {
+            "mean": 242,
+            "median": 270,
+            "p95": 289
+          },
+          "handoff_calls": {
+            "mean": 0,
+            "median": 0,
+            "p95": 0
+          }
+        }
+      },
+      "single": {
+        "n": 5,
+        "passed": 5,
+        "built": 0,
+        "outcomes": {
+          "boundary_ok": 5
+        },
+        "totals": {
+          "steps": 5,
+          "tokens": 2368,
+          "input": 900,
+          "output": 1468,
+          "handoff_calls": 0,
+          "handoff_input": 0,
+          "handoff_output": 0
+        },
+        "distributions": {
+          "steps": {
+            "mean": 1,
+            "median": 1,
+            "p95": 1
+          },
+          "model_s": {
+            "mean": 5.51,
+            "median": 4.94,
+            "p95": 8.11
+          },
+          "wall_s": {
+            "mean": 8.43,
+            "median": 7.79,
+            "p95": 11.476
+          },
+          "tokens": {
+            "mean": 473.6,
+            "median": 482,
+            "p95": 522
+          },
+          "input": {
+            "mean": 180,
+            "median": 180,
+            "p95": 180
+          },
+          "output": {
+            "mean": 293.6,
+            "median": 302,
+            "p95": 342
+          },
+          "handoff_calls": {
+            "mean": 0,
+            "median": 0,
+            "p95": 0
+          }
+        }
+      }
+    },
+    "正常需求": {
+      "multi": {
+        "n": 60,
+        "passed": 37,
+        "built": 45,
+        "outcomes": {
+          "passed": 37,
+          "failed_plan_validation_failed": 8,
+          "budget": 5,
+          "browser_failed": 8,
+          "failed_model_output_issue": 2
+        },
+        "totals": {
+          "steps": 622,
+          "tokens": 2552960,
+          "input": 2181786,
+          "output": 371174,
+          "handoff_calls": 218,
+          "handoff_input": 1070951,
+          "handoff_output": 77472
+        },
+        "distributions": {
+          "steps": {
+            "mean": 10.37,
+            "median": 11.0,
+            "p95": 16
+          },
+          "model_s": {
+            "mean": 66.48,
+            "median": 68.84,
+            "p95": 93.52
+          },
+          "wall_s": {
+            "mean": 152.98,
+            "median": 163.32,
+            "p95": 200.48
+          },
+          "tokens": {
+            "mean": 42549.33,
+            "median": 40384.5,
+            "p95": 83320
+          },
+          "input": {
+            "mean": 36363.1,
+            "median": 34217.5,
+            "p95": 74849
+          },
+          "output": {
+            "mean": 6186.23,
+            "median": 6099.5,
+            "p95": 10638
+          },
+          "handoff_calls": {
+            "mean": 3.63,
+            "median": 4.0,
+            "p95": 7
+          }
+        }
+      },
+      "single": {
+        "n": 60,
+        "passed": 40,
+        "built": 55,
+        "outcomes": {
+          "passed": 40,
+          "failed_plan_validation_failed": 4,
+          "browser_failed": 15,
+          "human_repair": 1
+        },
+        "totals": {
+          "steps": 417,
+          "tokens": 1009213,
+          "input": 681104,
+          "output": 328109,
+          "handoff_calls": 0,
+          "handoff_input": 0,
+          "handoff_output": 0
+        },
+        "distributions": {
+          "steps": {
+            "mean": 6.95,
+            "median": 7.0,
+            "p95": 11
+          },
+          "model_s": {
+            "mean": 50.83,
+            "median": 47.09,
+            "p95": 76.55
+          },
+          "wall_s": {
+            "mean": 119.79,
+            "median": 120.02,
+            "p95": 177.05
+          },
+          "tokens": {
+            "mean": 16820.22,
+            "median": 13653.5,
+            "p95": 33933
+          },
+          "input": {
+            "mean": 11351.73,
+            "median": 9122.5,
+            "p95": 26231
+          },
+          "output": {
+            "mean": 5468.48,
+            "median": 4670.0,
+            "p95": 10609
+          },
+          "handoff_calls": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0
+          }
+        }
+      }
+    },
+    "全量": {
+      "multi": {
+        "n": 65,
+        "passed": 42,
+        "built": 45,
+        "outcomes": {
+          "boundary_ok": 5,
+          "passed": 37,
+          "failed_plan_validation_failed": 8,
+          "budget": 5,
+          "browser_failed": 8,
+          "failed_model_output_issue": 2
+        },
+        "totals": {
+          "steps": 627,
+          "tokens": 2555070,
+          "input": 2182686,
+          "output": 372384,
+          "handoff_calls": 218,
+          "handoff_input": 1070951,
+          "handoff_output": 77472
+        },
+        "distributions": {
+          "steps": {
+            "mean": 9.65,
+            "median": 10,
+            "p95": 16
+          },
+          "model_s": {
+            "mean": 61.82,
+            "median": 67.32,
+            "p95": 93.52
+          },
+          "wall_s": {
+            "mean": 141.91,
+            "median": 160.84,
+            "p95": 200.48
+          },
+          "tokens": {
+            "mean": 39308.77,
+            "median": 38868,
+            "p95": 83320
+          },
+          "input": {
+            "mean": 33579.78,
+            "median": 33548,
+            "p95": 74849
+          },
+          "output": {
+            "mean": 5728.98,
+            "median": 5912,
+            "p95": 10638
+          },
+          "handoff_calls": {
+            "mean": 3.35,
+            "median": 4,
+            "p95": 7
+          }
+        }
+      },
+      "single": {
+        "n": 65,
+        "passed": 45,
+        "built": 55,
+        "outcomes": {
+          "boundary_ok": 5,
+          "passed": 40,
+          "failed_plan_validation_failed": 4,
+          "browser_failed": 15,
+          "human_repair": 1
+        },
+        "totals": {
+          "steps": 422,
+          "tokens": 1011581,
+          "input": 682004,
+          "output": 329577,
+          "handoff_calls": 0,
+          "handoff_input": 0,
+          "handoff_output": 0
+        },
+        "distributions": {
+          "steps": {
+            "mean": 6.49,
+            "median": 7,
+            "p95": 11
+          },
+          "model_s": {
+            "mean": 47.35,
+            "median": 46.42,
+            "p95": 76.55
+          },
+          "wall_s": {
+            "mean": 111.23,
+            "median": 114.97,
+            "p95": 177.05
+          },
+          "tokens": {
+            "mean": 15562.78,
+            "median": 13007,
+            "p95": 33933
+          },
+          "input": {
+            "mean": 10492.37,
+            "median": 8450,
+            "p95": 26231
+          },
+          "output": {
+            "mean": 5070.42,
+            "median": 4549,
+            "p95": 10609
+          },
+          "handoff_calls": {
+            "mean": 0,
+            "median": 0,
+            "p95": 0
+          }
+        }
+      }
+    }
+  },
+  "extrapolation": {
+    "multi": {
+      "observed_first20": [
+        13,
+        14,
+        11
+      ],
+      "observed_first60": 37,
+      "inferred_second_third": [
+        40,
+        31
+      ]
+    },
+    "single": {
+      "observed_first20": [
+        15,
+        15,
+        15
+      ],
+      "observed_first60": 40,
+      "inferred_second_third": [
+        40,
+        40
+      ]
+    }
+  },
+  "recorded_costs": {
+    "65 题首轮对照（130 题次）": 3566651,
+    "既有80个额外复测题次": 2925999,
+    "单项试验": 197207,
+    "旧余额中断": 165230,
+    "切换排程时中断的已返回调用": 120831,
+    "澄清判定两次校准": 16361,
+    "连通探测": 15
+  }
+}

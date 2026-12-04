@@ -189,6 +189,7 @@ def main():
     p.add_argument("--serve",choices=["single","multi"])
     p.add_argument("--profile",default="all",choices=["base","plan","plan2","review","source","all"])
     p.add_argument("--ablation",action="store_true")
+    p.add_argument("--rounds",type=int,choices=(1,3),default=1,help="First round only by default; already archived case/arm keys are skipped")
     p.add_argument("--resume",action="store_true",help="Check DeepSeek access before resuming a paused matrix")
     p.add_argument("--out",type=Path,default=DEFAULT_OUT)
     p.add_argument("--tmp",type=Path,default=Path(tempfile.gettempdir())/"myatom-65-v3")
@@ -222,7 +223,7 @@ def main():
     else:
         jobs=[]
         for group in (range(1,21),range(21,66)):
-            for rep in (1,2,3):
+            for rep in range(1,a.rounds+1):
                 for i in group:
                     for arm in (("single","multi") if (i+rep)%2 else ("multi","single")):
                         jobs.append((arm,rep,i,cases[i-1],"all"))

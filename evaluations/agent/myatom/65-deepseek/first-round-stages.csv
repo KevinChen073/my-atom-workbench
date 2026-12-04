@@ -1,0 +1,14 @@
+﻿arm,node,responses,input,output,model_seconds
+multi,clarify,66,16699,19449,468.99
+multi,clarity_gate,61,30306,586,256.59
+multi,code_loop,62,298731,182809,790.3
+multi,handoff,218,1070951,77472,1088.73
+multi,locate,62,215446,14889,318.03
+multi,plan,80,53523,53472,648.91
+multi,review,78,497030,23707,446.7
+single,clarify,66,16848,19322,466.96
+single,clarity_gate,61,29481,610,251.88
+single,code_loop,70,167981,218489,911.45
+single,locate,67,102448,14482,349.36
+single,plan,71,46185,48996,613.38
+single,review,87,319061,27678,484.51

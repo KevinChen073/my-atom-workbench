@@ -10,6 +10,10 @@
 
 同题同轮配对。N01–N20 的 120 题次是 390 题次的子集。N02 六次都从同一计数器源码快照恢复。其余正常题从同一固定模板开始。主集 45 题保留 ByteDance Web-Bench 锚点，其余为 MYATOM 需求。独立题为新增业务场景，公开仓库内封存断言，仅将需求交给 Agent。它们衡量同类任务泛化，未检验真实应用全量覆盖。
 
+## 排程修订
+
+用户在续跑期间将剩余题改为一轮。当前交付分母为全部 65 题 × 2 架构 × 1 轮，共 130 次，并保留 N01–N20 已完成的第 2、3 轮 80 次。因此本轮共有 210 个有效计分题次。本文开头三轮表为原冻结设计。首轮报告对 60 道正常需求和 5 道异常分别计算，已有额外复测用于比较采样波动。旧三轮队列已停止。
+
 ## 顺序与控制
 
 1. 用浏览器正反控件校准局部值、实际行序、可编辑单元格、点击计分、刷新与取消。原验收器冻结在 preview.mjs；本轮使用 preview_v3.mjs。澄清/需求可执行性由原生 clarity_gate 调用真实 LLM，抽查已标注的四组对照。浏览器得分由 Chromium 断言决定。
@@ -25,8 +29,8 @@
 ```powershell
 python experiments/native_harness/calibrate_v3.py evaluations/agent/myatom/65-deepseek/browser-controls.json
 python experiments/native_harness/run65.py D:/projects/my-atom-demo --ablation --jobs 6
-python experiments/native_harness/run65.py D:/projects/my-atom-demo --jobs 16
-python experiments/native_harness/report65.py
+python experiments/native_harness/run65.py D:/projects/my-atom-demo --rounds 1 --jobs 16
+python experiments/native_harness/report_first_round.py
 ```
 
 7% 定义为已构建且严格首验失败的题次除以全部正常题次，另报成功进入浏览器的条件失败率。约 3% 为需要额外人工介入，其他状态独立计数。分母选择可使目标结果清楚但不能保证达到。80%→90%、少 10–20 步、token 降至旧方案 40% 均为对照目标。技术治理覆盖率与 300+ 应用复用需独立生产分母。
