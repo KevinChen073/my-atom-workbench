@@ -1,0 +1,208 @@
+{
+  "model": "deepseek-chat",
+  "effort": "none",
+  "arms": {
+    "direct": {
+      "n": 84,
+      "ready": 72,
+      "amb": 12,
+      "route": null,
+      "top1": 51,
+      "top2": 63,
+      "abstain_ok": 0,
+      "actions": 51,
+      "calls": 0,
+      "tokens": 0
+    },
+    "rule": {
+      "n": 84,
+      "ready": 72,
+      "amb": 12,
+      "route": 72,
+      "top1": 63,
+      "top2": 69,
+      "abstain_ok": 12,
+      "actions": 75,
+      "calls": 0,
+      "tokens": 0
+    },
+    "model": {
+      "n": 84,
+      "ready": 72,
+      "amb": 12,
+      "route": 83,
+      "top1": 66,
+      "top2": 72,
+      "abstain_ok": 12,
+      "actions": 78,
+      "calls": 84,
+      "tokens": 18985
+    },
+    "hybrid": {
+      "n": 84,
+      "ready": 72,
+      "amb": 12,
+      "route": 83,
+      "top1": 66,
+      "top2": 72,
+      "abstain_ok": 12,
+      "actions": 78,
+      "calls": 21,
+      "tokens": 4787
+    }
+  },
+  "reps": {
+    "1": {
+      "direct": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": null,
+        "top1": 17,
+        "top2": 21,
+        "abstain_ok": 0,
+        "actions": 17,
+        "calls": 0,
+        "tokens": 0
+      },
+      "rule": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 24,
+        "top1": 21,
+        "top2": 23,
+        "abstain_ok": 4,
+        "actions": 25,
+        "calls": 0,
+        "tokens": 0
+      },
+      "model": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 27,
+        "top1": 22,
+        "top2": 24,
+        "abstain_ok": 4,
+        "actions": 26,
+        "calls": 28,
+        "tokens": 6333
+      },
+      "hybrid": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 27,
+        "top1": 22,
+        "top2": 24,
+        "abstain_ok": 4,
+        "actions": 26,
+        "calls": 7,
+        "tokens": 1597
+      }
+    },
+    "2": {
+      "direct": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": null,
+        "top1": 17,
+        "top2": 21,
+        "abstain_ok": 0,
+        "actions": 17,
+        "calls": 0,
+        "tokens": 0
+      },
+      "rule": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 24,
+        "top1": 21,
+        "top2": 23,
+        "abstain_ok": 4,
+        "actions": 25,
+        "calls": 0,
+        "tokens": 0
+      },
+      "model": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 28,
+        "top1": 22,
+        "top2": 24,
+        "abstain_ok": 4,
+        "actions": 26,
+        "calls": 28,
+        "tokens": 6311
+      },
+      "hybrid": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 28,
+        "top1": 22,
+        "top2": 24,
+        "abstain_ok": 4,
+        "actions": 26,
+        "calls": 7,
+        "tokens": 1585
+      }
+    },
+    "3": {
+      "direct": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": null,
+        "top1": 17,
+        "top2": 21,
+        "abstain_ok": 0,
+        "actions": 17,
+        "calls": 0,
+        "tokens": 0
+      },
+      "rule": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 24,
+        "top1": 21,
+        "top2": 23,
+        "abstain_ok": 4,
+        "actions": 25,
+        "calls": 0,
+        "tokens": 0
+      },
+      "model": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 28,
+        "top1": 22,
+        "top2": 24,
+        "abstain_ok": 4,
+        "actions": 26,
+        "calls": 28,
+        "tokens": 6341
+      },
+      "hybrid": {
+        "n": 28,
+        "ready": 24,
+        "amb": 4,
+        "route": 28,
+        "top1": 22,
+        "top2": 24,
+        "abstain_ok": 4,
+        "actions": 26,
+        "calls": 7,
+        "tokens": 1605
+      }
+    }
+  },
+  "model_errors": 0,
+  "actual_billed_tokens": 18985
+}

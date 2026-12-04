@@ -1,0 +1,446 @@
+{
+  "docs": [
+    {
+      "id": "publish",
+      "app": "bulletin",
+      "intent": "read",
+      "text": "公告 使用说明：如何发布；输入标题正文后确认，已发布公告进入可见列表。"
+    },
+    {
+      "id": "publish-alt",
+      "app": "bulletin",
+      "intent": "read",
+      "text": "公告列表检索和归档阅读"
+    },
+    {
+      "id": "draft",
+      "app": "bulletin",
+      "intent": "edit",
+      "text": "公告 既有版本修改说明：取消编辑须清空草稿且保留已发布公告；调整草稿状态与表单重开逻辑。"
+    },
+    {
+      "id": "draft-alt",
+      "app": "bulletin",
+      "intent": "edit",
+      "text": "富文本公告的无障碍编辑及发布按钮命名"
+    },
+    {
+      "id": "board",
+      "app": "bulletin",
+      "intent": "create",
+      "text": "公告 新项目模板：从空白初始化公告板，提供标题正文表单、本地发布列表和空状态。"
+    },
+    {
+      "id": "board-alt",
+      "app": "bulletin",
+      "intent": "create",
+      "text": "面向多栏目分类的新通知站首页模板"
+    },
+    {
+      "id": "history",
+      "app": "orders",
+      "intent": "read",
+      "text": "点单 使用说明：下单后查看订单历史、展开取餐姓名与订单明细、刷新后读回。"
+    },
+    {
+      "id": "history-alt",
+      "app": "orders",
+      "intent": "read",
+      "text": "堂食与外带菜单价格说明"
+    },
+    {
+      "id": "cart",
+      "app": "orders",
+      "intent": "edit",
+      "text": "点单 既有版本修改说明：调整购物车数量、总价重算和空购物车校验，保留订单历史。"
+    },
+    {
+      "id": "cart-alt",
+      "app": "orders",
+      "intent": "edit",
+      "text": "旧订单历史的日期筛选修改"
+    },
+    {
+      "id": "shop",
+      "app": "orders",
+      "intent": "create",
+      "text": "点单 新项目模板：创建独立食堂菜单、购物车、取餐单；使用演示价格和本地订单。"
+    },
+    {
+      "id": "shop-alt",
+      "app": "orders",
+      "intent": "create",
+      "text": "预约配送时间段的新应用模板"
+    },
+    {
+      "id": "keyboard",
+      "app": "table",
+      "intent": "read",
+      "text": "表格 使用说明：进入座位表后的方向键与行列导航、越界规则、当前选中单元格。"
+    },
+    {
+      "id": "keyboard-alt",
+      "app": "table",
+      "intent": "read",
+      "text": "表格导出为 CSV 的用户指南"
+    },
+    {
+      "id": "insert",
+      "app": "table",
+      "intent": "edit",
+      "text": "表格 既有版本修改说明：插行插列位置、保留原表头、行序同步与序号重排。"
+    },
+    {
+      "id": "insert-alt",
+      "app": "table",
+      "intent": "edit",
+      "text": "已有表格按数值排序与分页修改"
+    },
+    {
+      "id": "grid",
+      "app": "table",
+      "intent": "create",
+      "text": "表格 新项目模板：从空白建立带行列表头的排班表或座位网格，初始化固定数据。"
+    },
+    {
+      "id": "grid-alt",
+      "app": "table",
+      "intent": "create",
+      "text": "读取 CSV 建立独立报表项目"
+    },
+    {
+      "id": "demo",
+      "app": "timer",
+      "intent": "read",
+      "text": "计时 使用说明：演示回合、正式时长、暂停继续以及计时结束后的结算规则。"
+    },
+    {
+      "id": "demo-alt",
+      "app": "timer",
+      "intent": "read",
+      "text": "计时器桌面快捷键说明"
+    },
+    {
+      "id": "settle",
+      "app": "timer",
+      "intent": "edit",
+      "text": "计时 既有版本修改说明：避免倒计时结束重复计分，处理后台切换和恢复后的重复回调。"
+    },
+    {
+      "id": "settle-alt",
+      "app": "timer",
+      "intent": "edit",
+      "text": "既有回合音效及皮肤主题调整"
+    },
+    {
+      "id": "session",
+      "app": "timer",
+      "intent": "create",
+      "text": "计时 新项目模板：新建倒计时或计分小游戏，提供开始、暂停和演示时长。"
+    },
+    {
+      "id": "session-alt",
+      "app": "timer",
+      "intent": "create",
+      "text": "按区间轮训的运动训练器新模板"
+    }
+  ],
+  "cases": [
+    {
+      "id": "Q01",
+      "query": "已经发出的消息在哪里能看到？我只想了解公告的发布过程。",
+      "project": "bulletin",
+      "gold": {
+        "intent": "read",
+        "app": "bulletin",
+        "doc": "publish",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q02",
+      "query": "有人建议改归档流程。我先了解目前怎么找以前的通知，不要求改。",
+      "project": "bulletin",
+      "gold": {
+        "intent": "read",
+        "app": "bulletin",
+        "doc": "publish-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q03",
+      "query": "沿用现在的公告页，取消后再点新建，不该把上次的标题带回来。",
+      "project": "bulletin",
+      "gold": {
+        "intent": "edit",
+        "app": "bulletin",
+        "doc": "draft",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q04",
+      "query": "保留现在的公告编辑页，让读屏也能念出富文本的发布按钮。",
+      "project": "bulletin",
+      "gold": {
+        "intent": "edit",
+        "app": "bulletin",
+        "doc": "draft-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q05",
+      "query": "从空白建一个班级公告栏，让班主任能发通知。",
+      "project": null,
+      "gold": {
+        "intent": "create",
+        "app": "bulletin",
+        "doc": "board",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q06",
+      "query": "这次另做一个按栏目分类的通知站，旧公告页继续用。",
+      "project": "bulletin",
+      "gold": {
+        "intent": "create",
+        "app": "bulletin",
+        "doc": "board-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q07",
+      "query": "我昨天的点单记录还在吗，要到哪里看取餐人？",
+      "project": "orders",
+      "gold": {
+        "intent": "read",
+        "app": "orders",
+        "doc": "history",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q08",
+      "query": "同事提议上新价格，我先想知道堂食和打包菜单的价钱怎么看。",
+      "project": "orders",
+      "gold": {
+        "intent": "read",
+        "app": "orders",
+        "doc": "history-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q09",
+      "query": "现有点餐页连续点减号会成负数，帮我修一下，合计也要跟着变。",
+      "project": "orders",
+      "gold": {
+        "intent": "edit",
+        "app": "orders",
+        "doc": "cart",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q10",
+      "query": "给现在的历史订单加日期范围筛选，时间范围外的不要显示。",
+      "project": "orders",
+      "gold": {
+        "intent": "edit",
+        "app": "orders",
+        "doc": "cart-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q11",
+      "query": "给我从零搭一个食堂点餐 H5，顾客选菜后留下取餐姓名。",
+      "project": null,
+      "gold": {
+        "intent": "create",
+        "app": "orders",
+        "doc": "shop",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q12",
+      "query": "旧点餐页继续用。再独立做一个预约配送时段的小应用。",
+      "project": "orders",
+      "gold": {
+        "intent": "create",
+        "app": "orders",
+        "doc": "shop-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q13",
+      "query": "如何用键盘在座位表里从 A1 移到 A2？",
+      "project": "table",
+      "gold": {
+        "intent": "read",
+        "app": "table",
+        "doc": "keyboard",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q14",
+      "query": "我想知道现有排班表怎么导成 CSV，不用开发。",
+      "project": "table",
+      "gold": {
+        "intent": "read",
+        "app": "table",
+        "doc": "keyboard-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q15",
+      "query": "值班表已经有早班晚班。帮我在晚班前插入机动班，原顺序别乱。",
+      "project": "table",
+      "gold": {
+        "intent": "edit",
+        "app": "table",
+        "doc": "insert",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q16",
+      "query": "请给这张库存表加数值排序，再分页。",
+      "project": "table",
+      "gold": {
+        "intent": "edit",
+        "app": "table",
+        "doc": "insert-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q17",
+      "query": "新建一个独立的排班表工具，原系统不用迁移。",
+      "project": null,
+      "gold": {
+        "intent": "create",
+        "app": "table",
+        "doc": "grid",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q18",
+      "query": "另起一个报表项目，第一版从 CSV 读数据展示。",
+      "project": "table",
+      "gold": {
+        "intent": "create",
+        "app": "table",
+        "doc": "grid-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q19",
+      "query": "番茄钟的演示回合多长？只要解释。",
+      "project": "timer",
+      "gold": {
+        "intent": "read",
+        "app": "timer",
+        "doc": "demo",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q20",
+      "query": "先讲一下桌面上哪些键可以控制倒计时，不用改实现。",
+      "project": "timer",
+      "gold": {
+        "intent": "read",
+        "app": "timer",
+        "doc": "demo-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q21",
+      "query": "现有点击小游戏回合结束会结算两次，修成只加一分。",
+      "project": "timer",
+      "gold": {
+        "intent": "edit",
+        "app": "timer",
+        "doc": "settle",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q22",
+      "query": "点击游戏现有主题太单调，就在这个版本加皮肤音效。",
+      "project": "timer",
+      "gold": {
+        "intent": "edit",
+        "app": "timer",
+        "doc": "settle-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q23",
+      "query": "做一个全新的专注计时器，要能开始和暂停。",
+      "project": null,
+      "gold": {
+        "intent": "create",
+        "app": "timer",
+        "doc": "session",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q24",
+      "query": "我在点单项目里，但想从头搭一个分组训练用的间歇计时器。",
+      "project": "orders",
+      "gold": {
+        "intent": "create",
+        "app": "timer",
+        "doc": "session-alt",
+        "ask": false
+      }
+    },
+    {
+      "id": "Q25",
+      "query": "给它加一下那个功能，和我刚才说的一样。",
+      "project": null,
+      "gold": {
+        "ask": true
+      }
+    },
+    {
+      "id": "Q26",
+      "query": "现有公告和订单两个页面都叫「历史」，就改那个历史页；我还没决定具体改哪一个。",
+      "project": null,
+      "gold": {
+        "ask": true
+      }
+    },
+    {
+      "id": "Q27",
+      "query": "想做一个计时器，还没决定改现有还是另做一个，先等我确认。",
+      "project": "timer",
+      "gold": {
+        "ask": true
+      }
+    },
+    {
+      "id": "Q28",
+      "query": "给我新建一个应用，做成之前演示的样子。没有可用的项目或演示信息。",
+      "project": null,
+      "gold": {
+        "ask": true
+      }
+    }
+  ]
+}
