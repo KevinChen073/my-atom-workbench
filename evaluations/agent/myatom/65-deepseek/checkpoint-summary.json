@@ -1,0 +1,122 @@
+{
+  "paired_first20": {
+    "single": {
+      "n": 60,
+      "passed": 45,
+      "built": 58,
+      "outcomes": {
+        "passed": 45,
+        "browser_failed": 13,
+        "failed_plan_validation_failed": 2
+      },
+      "totals": {
+        "steps": 438,
+        "tokens": 1237838,
+        "input": 848070,
+        "output": 389768,
+        "handoff_calls": 0,
+        "handoff_input": 0,
+        "handoff_output": 0
+      },
+      "distributions": {
+        "steps": {
+          "mean": 7.3,
+          "median": 7.0,
+          "p95": 10
+        },
+        "model_s": {
+          "mean": 55.41,
+          "median": 48.02,
+          "p95": 89.0
+        },
+        "wall_s": {
+          "mean": 131.04,
+          "median": 125.38,
+          "p95": 193.44
+        },
+        "tokens": {
+          "mean": 20630.63,
+          "median": 14728.5,
+          "p95": 53600
+        },
+        "input": {
+          "mean": 14134.5,
+          "median": 9940.5,
+          "p95": 35250
+        },
+        "output": {
+          "mean": 6496.13,
+          "median": 4798.5,
+          "p95": 15283
+        },
+        "handoff_calls": {
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0
+        }
+      }
+    },
+    "multi": {
+      "n": 60,
+      "passed": 38,
+      "built": 45,
+      "outcomes": {
+        "passed": 38,
+        "budget": 11,
+        "browser_failed": 7,
+        "failed_plan_validation_failed": 4
+      },
+      "totals": {
+        "steps": 648,
+        "tokens": 3011425,
+        "input": 2583649,
+        "output": 427776,
+        "handoff_calls": 238,
+        "handoff_input": 1312724,
+        "handoff_output": 87713
+      },
+      "distributions": {
+        "steps": {
+          "mean": 10.8,
+          "median": 10.5,
+          "p95": 16
+        },
+        "model_s": {
+          "mean": 71.91,
+          "median": 73.09,
+          "p95": 97.55
+        },
+        "wall_s": {
+          "mean": 167.91,
+          "median": 170.66,
+          "p95": 228.08
+        },
+        "tokens": {
+          "mean": 50190.42,
+          "median": 45289.5,
+          "p95": 83320
+        },
+        "input": {
+          "mean": 43060.82,
+          "median": 38047.5,
+          "p95": 74849
+        },
+        "output": {
+          "mean": 7129.6,
+          "median": 6382.0,
+          "p95": 12138
+        },
+        "handoff_calls": {
+          "mean": 3.97,
+          "median": 4.0,
+          "p95": 7
+        }
+      }
+    }
+  },
+  "valid": 132,
+  "valid_tokens": 4552618,
+  "excluded": 95,
+  "excluded_tokens": 165230,
+  "pending": 258
+}

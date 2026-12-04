@@ -1,0 +1,37 @@
+[
+  {
+    "file": "runs/checkpoint-multi-r1.zip",
+    "bytes": 191748,
+    "sha256": "d4d6e40d119bf2e10b5a1d53f2dbcb2c30b7867dc2ef90eb2a84031e81101644"
+  },
+  {
+    "file": "runs/checkpoint-multi-r2.zip",
+    "bytes": 155427,
+    "sha256": "667956ed5bb633391c8af1399e96e5dd937e3b8ffa263e8bd6515fb0ccba3cbc"
+  },
+  {
+    "file": "runs/checkpoint-multi-r3.zip",
+    "bytes": 154482,
+    "sha256": "39057d55ed4aa8357efd20c09c8f5e8eaf03f6fb70a44ac1182c91c89dd43582"
+  },
+  {
+    "file": "runs/checkpoint-single-r1.zip",
+    "bytes": 191773,
+    "sha256": "bd25030f1c7c9caf8180a5ae8845604a94fed155ae48b1475e9464b51ed5649b"
+  },
+  {
+    "file": "runs/checkpoint-single-r2.zip",
+    "bytes": 158464,
+    "sha256": "6d7c6582ac1083b4b6ae5a2b5326d3304e12e787d340af1db9c594c62925d5b7"
+  },
+  {
+    "file": "runs/checkpoint-single-r3.zip",
+    "bytes": 159600,
+    "sha256": "0b27e169fd16a54979046437f29ab6d5860e284c0e74addc960abe3b88368c01"
+  },
+  {
+    "file": "provider-interruptions/attempts.zip",
+    "bytes": 90028,
+    "sha256": "1f952ae59b51f6480e57968497069b6a62f867b595e4b29a1814070165318e45"
+  }
+]

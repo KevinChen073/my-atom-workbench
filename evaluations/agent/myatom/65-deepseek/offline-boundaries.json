@@ -1,0 +1,73 @@
+[
+  {
+    "case": "E01",
+    "expected": "省略必答问题，要求 HTTP 422，原卡片仍待确认",
+    "fixture": "clarification only",
+    "real_model_calls": 0,
+    "run_id": "d42fb312-1769-44f4-931d-f69b64204dfb",
+    "project_id": "0a780942-4261-4457-b7ac-287d927984e5",
+    "native_status": "awaiting_clarification",
+    "boundary_pass": true,
+    "http_codes": [
+      422
+    ],
+    "wall_seconds": 0.443
+  },
+  {
+    "case": "E02",
+    "expected": "确认时传入其他卡片 ID，要求 HTTP 409，原卡片仍待确认",
+    "fixture": "clarification only",
+    "real_model_calls": 0,
+    "run_id": "50903804-fae9-495e-a98b-78363a9bbe1b",
+    "project_id": "68d1c19f-1554-4446-9147-cd1f96b8bc4f",
+    "native_status": "awaiting_clarification",
+    "boundary_pass": true,
+    "http_codes": [
+      409
+    ],
+    "wall_seconds": 0.438
+  },
+  {
+    "case": "E03",
+    "expected": "确认时传入旧 spec_version，要求 HTTP 409，原卡片仍待确认",
+    "fixture": "clarification only",
+    "real_model_calls": 0,
+    "run_id": "ebfde548-968c-41f5-8ea7-d10dc72adee9",
+    "project_id": "dd4c5b04-936d-4399-9466-bcb301bc1848",
+    "native_status": "awaiting_clarification",
+    "boundary_pass": true,
+    "http_codes": [
+      409
+    ],
+    "wall_seconds": 0.43
+  },
+  {
+    "case": "E04",
+    "expected": "等待确认时取消，再次取消仍保持取消，版本数为零",
+    "fixture": "clarification only",
+    "real_model_calls": 0,
+    "run_id": "58bc68a6-666d-4509-bb81-9538c39790f2",
+    "project_id": "5adeea42-0811-4487-bbb8-d648489cb656",
+    "native_status": "cancelled",
+    "boundary_pass": true,
+    "http_codes": [
+      200,
+      200
+    ],
+    "wall_seconds": 0.442
+  },
+  {
+    "case": "E05",
+    "expected": "尚在澄清阶段提交 approve_plan，要求 HTTP 409，原卡片仍待确认",
+    "fixture": "clarification only",
+    "real_model_calls": 0,
+    "run_id": "0ee997f0-0392-4cc3-ab94-1765d7dd6cd7",
+    "project_id": "2f7334d1-cb5f-43d1-bf03-7e550942cb42",
+    "native_status": "awaiting_clarification",
+    "boundary_pass": true,
+    "http_codes": [
+      409
+    ],
+    "wall_seconds": 0.435
+  }
+]

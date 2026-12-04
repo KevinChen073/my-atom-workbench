@@ -30,3 +30,32 @@ python experiments/native_harness/report65.py
 ```
 
 7% 定义为已构建且严格首验失败的题次除以全部正常题次，另报成功进入浏览器的条件失败率。约 3% 为需要额外人工介入，其他状态独立计数。分母选择可使目标结果清楚但不能保证达到。80%→90%、少 10–20 步、token 降至旧方案 40% 均为对照目标。技术治理覆盖率与 300+ 应用复用需独立生产分母。
+
+## 审计与复核
+
+每个架构每轮归档为一个 evidence-*.zip，其中每题一个独立 .json.gz。解压两层后可核对 run_id、version_id、原生逐调用 usage、评审与澄清判断、HTTP 异常的响应码、浏览器的操作链及首个失败步骤。正式矩阵含已产出版本的 src/ 源码。逐题证据不含服务密钥。本地备齐六个分片后可直接运行 report65.py，使用归档重算指标，无需调用模型。
+
+本机上游 Git 工作区的 backend/api.py 与 backend/store.py 已有本地改动。本轮调用该工作区，两组共用同一份代码。检测版本时须同时核对下列 SHA-256。复用已有证据无需安装上游服务。
+
+- `backend/api.py`  `76f4714ad77dbba7b8c4b9ab6ff9875f4661123cda7426197bd869d1e4f409ce`
+- `backend/store.py`  `bad30cfbebdecc8b5b2726129c508850d7849a2add14b598ab2ddaceea220523`
+- `backend/workflow.py`  `46759601118d9bf46942ff48e79585f8d03288e9dc57380b70bf314442991040`
+- `backend/runner.py`  `72b79c977ff5246f89db6756033a16f263a507a949d8364b0b79af53fa7d4557`
+- `backend/model.py`  `c82eae0acb31a6986c2235fd1f551fb5581713b94ce894f1d4ae6ea2f545b906`
+- `templates/react-vite/package-lock.json`  `ef3cad59875ff457f5e83e86a1dd01a42776a9e4864ef1ba9a1f934a295b52b5`
+
+## 单独启用修复后的本地 MYATOM
+
+可用同一服务入口检查一次真实需求及卡片状态。下面使用独立的持久化目录与端口，不会复用正式评测记录。设置浏览器 origin 与该端口一致。手动运行时按正常决策 API 处理澄清、计划审批和人工修复卡，正常读取上游模型配置。仅在本地已隔离宿主使用。
+
+```powershell
+$env:MYATOM_DATA_DIR = Join-Path $env:TEMP 'myatom-repaired-interactive'
+$env:WORKBENCH_ORIGIN = 'http://127.0.0.1:21780'
+$env:MODEL_REASONING_EFFORT = 'none'
+$env:MODEL_CODE_REASONING_EFFORT = 'none'
+python experiments/native_harness/run65.py D:/projects/my-atom-demo --serve single --profile all --port 21780
+```
+
+计划字段、否定解析和评审恢复在服务内部生效。独立浏览器验收位于评测客户端；手动完成 run 只代表原生版本已构建，仍须对预览执行同一套浏览器断言。明确的源码安全失败沿用原生停止规则。工作台不自动同意真实用户的审批卡。
+
+公开同步范围包括逐题公开指标、逐调用用量、聚合报告和分片校验值。正式题次的原始判断与生成源码压缩包仅保留在本地工作台，续跑应在这份工作台执行。

@@ -21,7 +21,7 @@
 
 ## 当前基线
 
-[65 题 DeepSeek 冻结协议](evaluations/agent/myatom/65-deepseek/protocol.md) · [模型选型口径](evaluations/agent/myatom/65-deepseek/model-selection.md)
+[65 题重测进度与 120 题次完整对照](evaluations/agent/myatom/65-deepseek/checkpoint-report.md) · [65 题 DeepSeek 冻结协议](evaluations/agent/myatom/65-deepseek/protocol.md) · [模型选型口径](evaluations/agent/myatom/65-deepseek/model-selection.md)
 
 当前题库共 180 个用例，包含 65 个仓库修改与流程用例、65 个 MYATOM 原生用例和 50 个研发 Skill 用例。复用同一业务需求的不同交付分别计数。
 

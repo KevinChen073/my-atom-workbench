@@ -1,6 +1,7 @@
 """Run one isolated native MYATOM service per trial and export its evidence before cleanup."""
 import argparse
 import gzip
+from functools import wraps
 import json
 import os
 import shutil
@@ -143,6 +144,8 @@ def trial(args,job,index):
                     if not result.get("run_id"):raise RuntimeError("no native run: "+str(result.get("driver_error")))
                     result.update(evidence(data/"myatom.sqlite3",result["run_id"]))
                     result.update(case_id=case["id"],split=case["split"],arm=arm,rep=rep,profile=profile)
+                    if any(e["event"]=="provider_unavailable" for e in result["trace"]):
+                        record=args.out/"provider-interruptions"/(result["run_id"]+".json.gz")
                     record.parent.mkdir(parents=True,exist_ok=True)
                     pending=record.with_suffix(".tmp")
                     with gzip.open(pending,"wt",encoding="utf8") as stream:json.dump(result,stream,ensure_ascii=False)
@@ -152,12 +155,41 @@ def trial(args,job,index):
                 server.terminate()
                 server.wait(timeout=30)
 
+def provider_guard(pause):
+    from backend.model import ModelGateway
+    inner=ModelGateway.generate
+    @wraps(inner)
+    def generate(self,rid,node,key,system,user,**options):
+        try:
+            return inner(self,rid,node,key,system,user,**options)
+        except Exception as exc:
+            cause=exc
+            while cause is not None:
+                if getattr(cause,"status_code",None)==402:
+                    pause.write_text("DeepSeek HTTP 402","utf8")
+                    self.store.update_run(rid,event_type="provider_unavailable",event_payload={"code":"HTTP_402"})
+                    break
+                cause=cause.__cause__
+            raise
+    ModelGateway.generate=generate
+
+def resume_provider(args):
+    from dotenv import dotenv_values
+    from openai import OpenAI
+    c=dotenv_values(args.source/".env")
+    client=OpenAI(api_key=c["MODEL_API_KEY"],base_url=c["MODEL_BASE_URL"],max_retries=0,timeout=30)
+    response=client.chat.completions.create(model=c["MODEL_NAME"],messages=[{"role":"user","content":"Return OK"}],
+                                           max_tokens=16,extra_body={"thinking":{"type":"disabled"}})
+    print("resume preflight tokens",response.usage.total_tokens,flush=True)
+    (args.tmp/"paused").unlink(missing_ok=True)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("source",type=Path)
     p.add_argument("--serve",choices=["single","multi"])
     p.add_argument("--profile",default="all",choices=["base","plan","plan2","review","source","all"])
     p.add_argument("--ablation",action="store_true")
+    p.add_argument("--resume",action="store_true",help="Check DeepSeek access before resuming a paused matrix")
     p.add_argument("--out",type=Path,default=DEFAULT_OUT)
     p.add_argument("--tmp",type=Path,default=Path(tempfile.gettempdir())/"myatom-65-v3")
     p.add_argument("--cache",type=Path,default=Path(tempfile.gettempdir())/"myatom-native-batch-dec03-v1/npm-cache/_cacache")
@@ -168,11 +200,20 @@ def main():
     sys.path[:0]=[str(a.source.resolve()),str(ROOT)]
     sys.path.append(str(a.source/".venv/Lib/site-packages"))
     if a.serve:
+        slot_dir=os.environ.get("MYATOM_BUILD_SLOTS")
+        if slot_dir and (Path(slot_dir).parent/"paused").is_file():
+            raise SystemExit("Evaluation paused by the controller")
         from repair_v3 import install,limit_build_disk
-        install(a.profile,a.serve);limit_build_disk()
+        os.environ.setdefault("MYATOM_DATA_DIR",str((a.tmp/"interactive").resolve()))
+        install(a.profile,a.serve)
+        if slot_dir:
+            provider_guard(Path(slot_dir).parent/"paused")
+            limit_build_disk()
         import uvicorn
         uvicorn.run("backend.api:app",host="127.0.0.1",port=a.port,access_log=False,loop="asyncio",http="h11",ws="none",log_level="error")
         return
+    if a.resume:resume_provider(a)
+    if (a.tmp/"paused").exists():p.error("Provider unavailable. Use --resume after funding the configured account.")
     os.environ["MYATOM_DATA_DIR"]=str((a.tmp/"controller").resolve())
     from tests.live_examples_smoke import plan_gaps
     cases=pack()
@@ -188,6 +229,9 @@ def main():
     jobs=list({(j[0],j[1],j[3]["id"],j[4]):j for j in jobs}.values())
     if a.ablation and a.profile!="all":
         jobs=[j for j in jobs if j[4]==a.profile]
+    from archive65 import records
+    completed={(t["arm"],t["rep"],t["case_id"],t["profile"]) for t in records(a.out)}
+    jobs=[j for j in jobs if (j[0],j[1],j[3]["id"],j[4]) not in completed]
     from queue import Queue,Empty
     queue=Queue()
     for job in jobs:queue.put(job)

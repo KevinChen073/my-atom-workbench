@@ -1,0 +1,133 @@
+﻿case,split,arm,rep,profile,run_id,version_id,status,outcome,passed,built,browser_stop,http,input,output,tokens,steps,model_s,wall_s,handoff_calls,handoff_input,handoff_output,fix_rounds
+N01,main,multi,1,all,d881a648-83e5-403d-9a5a-e3c0f50311f0,27306c69-0fdf-4e21-8fa2-3c4a015c51fc,completed,passed,1,1,,[],53849,5912,59761,13,72.42,185.35,5,25586,1394,1
+N02,main,multi,1,all,cfb01c9d-ad9b-407c-887a-b215c81762ab,44ec7e9b-ae58-4bae-8719-996745a8ddcf,completed,passed,1,1,,[],65549,6049,71598,11,70.53,179.91,4,34377,1436,0
+N03,main,multi,1,all,7a782300-ed5e-4f01-ba93-c914c09b9e2e,34f6182d-a4ab-411b-8f65-10f14d70fdfe,completed,passed,1,1,,[],48900,10638,59538,10,89.22,200.48,3,19669,734,0
+N04,main,multi,1,all,ee87b732-60a7-48b0-aaf5-7821d69ca57b,,awaiting_budget,budget,0,0,,[],56386,15097,71483,11,101.39,186.03,4,28472,1219,0
+N05,main,multi,1,all,892075aa-6eca-47d7-9e8d-c8078e90546d,81cb61d4-e32b-42f3-a2f7-ed24ebbfa370,completed,browser_failed,0,1,reload retains order,[],59212,10864,70076,11,83.78,198.56,4,26393,1657,0
+N06,main,multi,1,all,b24a8518-3196-4267-9daa-2a46f52830f8,e85f1981-4920-4237-a0e9-1b7341ac403f,completed,browser_failed,0,1,T 清晨的站台,[],34635,5121,39756,11,78.34,188.19,4,16182,1345,0
+N07,main,multi,1,all,ab97c42c-2b7f-4129-b5da-b683e2ecf2b3,07b3df3f-2f0c-4e07-8174-d4e296b1d831,completed,passed,1,1,,[],36064,6561,42625,11,79.99,187.38,4,16147,1350,0
+N08,main,multi,1,all,6bf5b053-5f89-44c5-a923-2689fb2ea2e0,f618d6b4-271d-4b4a-bebd-2f967cb1c9f5,completed,passed,1,1,,[],31556,5279,36835,10,72.3,174.91,4,15946,1200,0
+N09,main,multi,1,all,3cc442a5-f923-4349-bcad-1f717e5d0c3c,b25c17de-cc3b-49d7-b7d3-2c2b5a984527,completed,passed,1,1,,[],48120,8654,56774,12,68.77,166.92,6,30832,2689,0
+N10,main,multi,1,all,3cd1df1e-b440-416b-966c-ca6ec6f78201,d09eaff9-4fe7-45fe-84e2-526a7b35acec,completed,passed,1,1,,[],33887,6957,40844,11,73.82,181.81,3,14003,818,0
+N11,main,multi,1,all,56e26cc6-5feb-4af4-8276-718d50ff5bae,8f6647a3-1484-4b30-a5ea-dea0bc71d791,completed,passed,1,1,,[],31944,5765,37709,10,59.46,167.43,4,15989,1330,0
+N12,main,multi,1,all,ffde53f9-4d09-4b95-b4f3-03d028172c88,899cacca-df2d-4106-b666-cd500d1de13a,completed,passed,1,1,,[],32963,5155,38118,11,64.2,187.04,4,16879,1451,0
+N13,main,multi,1,all,545fbdac-b7dd-4a7a-bdb0-d2c1c10fc213,16245a43-68dc-499e-adb8-ff145126fabd,completed,passed,1,1,,[],24436,4070,28506,9,55.91,171.19,3,11166,970,0
+N14,main,multi,1,all,522a33cb-86e4-46c9-afc8-520a4d4ff709,,failed,failed_plan_validation_failed,0,0,,[],2034,1362,3396,4,25.82,64.69,0,0,0,0
+N15,main,multi,1,all,fe6e5f94-ebd4-4fec-9e93-b93ea0b86a84,08a7bb36-ce62-40de-ba02-7625aa6e6ffc,completed,passed,1,1,,[],31303,4760,36063,10,63.06,194.92,3,13187,1038,0
+N16,main,multi,1,all,1028bef0-8815-4056-951a-837d44da443c,,awaiting_budget,budget,0,0,,[],79523,9119,88642,16,93.52,241.13,7,42259,3224,1
+N17,main,multi,1,all,79dacc20-b25e-485a-aa13-b2e669f984c0,227347f1-1c12-4f0c-a306-fc3609a09415,completed,passed,1,1,,[],30805,5639,36444,9,62.89,172.61,3,14358,778,0
+N18,main,multi,1,all,bc871d64-885b-4ecd-afa9-84a7f25c79b2,,failed,failed_plan_validation_failed,0,0,,[],2174,1410,3584,4,29.03,64.86,0,0,0,0
+N19,main,multi,1,all,a28c2e0c-228f-4e67-ac6f-f2d5872d5cc5,,awaiting_budget,budget,0,0,,[],74849,8471,83320,16,93.26,228.08,8,47559,3571,1
+N20,main,multi,1,all,d7979cc5-b0f4-46ae-96a9-8c82a5c8168a,5e8d36b9-27d8-4dc4-8737-39132dd8f86e,completed,passed,1,1,,[],40304,6671,46975,11,62.2,163.01,5,24414,1928,0
+N21,main,multi,1,all,88d440a5-eca3-44ac-a539-f747cfa5cf47,,failed,failed_plan_validation_failed,0,0,,[],3997,3411,7408,7,56.21,101.8,0,0,0,0
+N22,main,multi,1,all,c8917488-6517-4e56-ab47-cf9dee2c49b8,52c5bf24-a596-40a0-82eb-bb2c9166c067,completed,passed,1,1,,[],40470,6902,47372,11,69.17,181.62,4,18622,1597,0
+N23,main,multi,1,all,6a53a552-4908-4684-8ff0-dffc4e0da35e,dd613e4c-9e11-47ff-9c45-d1bcab31e056,completed,passed,1,1,,[],49830,6922,56752,16,80.06,195.13,7,27215,2449,1
+N24,main,multi,1,all,4f8d76f4-6356-4cee-b156-ad94339814c6,5deaf0e8-303d-4620-9853-71bde7446e62,completed,passed,1,1,,[],31540,5249,36789,10,73.41,160.84,3,13029,693,0
+N25,main,multi,1,all,155a955a-6f4d-4070-adc4-bfa47e80d474,4d003fe9-95d0-407a-8559-de22da96e9b6,completed,passed,1,1,,[],34179,6036,40215,10,59.28,144.35,4,17308,1600,0
+N01,main,multi,2,all,e7259bf0-5024-4f7e-8915-49c14fbd20cb,7f83754d-aa75-4b9b-9bac-cabda5553403,completed,passed,1,1,,[],38091,6361,44452,11,73.87,183.77,4,20026,1761,0
+N02,main,multi,2,all,d8f127fa-e998-4982-a297-5275391add51,bf2f34d4-d27c-4534-83fe-c209bde21fab,completed,passed,1,1,,[],62218,5908,68126,10,73.03,179.84,4,34121,1170,0
+N03,main,multi,2,all,d6c28e90-b649-4834-9da1-6bf843d4b687,,awaiting_budget,budget,0,0,,[],49366,12138,61504,10,77.49,157.98,5,39514,1953,0
+N04,main,multi,2,all,89852f4e-4974-4d7c-b7c3-e8ff67463dc0,,awaiting_budget,budget,0,0,,[],57662,14524,72186,11,102.78,200.26,4,29881,1444,0
+N05,main,multi,2,all,e2543cfb-dacc-4107-92bd-5213b85624d1,414cab2f-3c0e-4832-8a95-54cdf255ed61,completed,browser_failed,0,1,submit order,[],43842,8505,52347,9,87.91,185.88,3,20869,735,0
+N06,main,multi,2,all,fbc7458d-44c6-48ab-929a-ae3a59d623ef,42a5d994-2d0a-45b6-a882-9eccd82d89dd,completed,passed,1,1,,[],37313,6075,43388,11,76.52,181.05,5,20855,2393,0
+N07,main,multi,2,all,33fe88d9-1992-4532-bf65-e6e3fb292332,9073aade-8bd9-4298-8a54-19a475c062c8,completed,passed,1,1,,[],37710,7111,44821,10,60.47,150.67,3,15424,750,0
+N08,main,multi,2,all,b3fcb105-9bf8-4d72-bd35-af21e31fddf3,a484f94a-6636-443a-a175-fa460bf54947,completed,passed,1,1,,[],29289,5418,34707,9,58.02,150.0,3,13650,757,0
+N09,main,multi,2,all,eaf51fe6-f6c4-4e2b-867c-7f108a8218ad,d9e43c07-b9da-4255-8499-31ad8274a0a8,completed,passed,1,1,,[],33125,5681,38806,10,70.95,157.32,3,13635,922,0
+N10,main,multi,2,all,eee8c5a1-5992-4d9a-8640-8787d3ccf5fd,1b584803-15ce-4c11-9a9d-65e88b217c18,completed,passed,1,1,,[],26158,4620,30778,9,58.91,141.04,3,11971,782,0
+N11,main,multi,2,all,1d8bf78e-b386-443b-b166-58e7e222057c,2d1d6bc6-5a2f-4e21-97dc-4b3d5996bad9,completed,passed,1,1,,[],34578,5286,39864,11,74.46,158.87,4,19109,1388,0
+N12,main,multi,2,all,8f3b6840-4543-4d88-90d0-34d554b291b5,,failed,failed_plan_validation_failed,0,0,,[],2623,2287,4910,5,37.66,70.14,0,0,0,0
+N13,main,multi,2,all,86fc719c-ecaa-4dff-a128-d7a6b4129143,5a6b37aa-b660-430d-8d24-01cc1991bb09,completed,passed,1,1,,[],72382,10429,82811,16,81.57,211.78,6,34246,1988,1
+N14,main,multi,2,all,fe02fd90-2e9c-4a93-89b1-391738335bfb,da90d030-29e2-4444-9cf2-bb729c3cf9f5,completed,passed,1,1,,[],29842,5391,35233,10,56.46,138.19,3,12223,812,0
+N15,main,multi,2,all,630448fb-6f30-4020-9696-fbd279fd9980,,awaiting_budget,budget,0,0,,[],77074,7484,84558,16,95.5,207.39,7,44919,2068,2
+N16,main,multi,2,all,923fed5b-b8fa-490c-9b08-0524e06e8cca,1e247a44-c268-49ee-b2a5-454b8c70a688,completed,passed,1,1,,[],67039,8709,75748,15,87.66,204.96,6,33316,2084,1
+N17,main,multi,2,all,fb829e00-7a66-48b7-a203-00dcf716ad21,fca1d18e-08af-42b9-8184-329ade2e06a6,completed,passed,1,1,,[],65537,7295,72832,15,74.96,179.74,6,32009,1975,1
+N18,main,multi,2,all,06198ffe-c3ef-457e-8fed-63e0701ffb1c,a43e7d33-eca4-419d-a79f-71f0d8bca4da,completed,passed,1,1,,[],42568,7010,49578,12,59.17,151.43,5,23450,2412,0
+N19,main,multi,2,all,048ccab0-67d7-4fbf-a343-fed9d38f4ee9,f4bbd4f2-c152-4417-b235-49a4a0efc3b1,completed,passed,1,1,,[],41965,7248,49213,10,63.12,141.27,3,17432,764,0
+N20,main,multi,2,all,f584d296-c457-4f7f-ab63-f15a9c609030,c68cd48b-539d-482f-a62b-37b1e6641dfc,completed,browser_failed,0,1,H 待办,[],32037,6242,38279,9,79.19,162.78,3,14938,905,0
+N01,main,multi,3,all,b223850d-28b6-4d11-b4f5-8f33845d3d0d,20d29821-44a9-4b2a-b1a4-29e4fee1b662,completed,passed,1,1,,[],33915,4949,38864,10,71.7,157.39,3,14466,886,0
+N02,main,multi,3,all,91ac50a5-9eb3-480b-9f8a-481c5bc1cad0,,awaiting_budget,budget,0,0,,[],74049,6218,80267,12,86.84,170.13,5,42321,2225,1
+N03,main,multi,3,all,d2d89090-300c-4efa-bcd5-319f8863df26,,awaiting_budget,budget,0,0,,[],56377,11181,67558,10,77.71,150.26,4,33632,2000,1
+N04,main,multi,3,all,4c8a5f7e-f06b-43a9-8672-2349e72bbe91,,awaiting_budget,budget,0,0,,[],44941,17685,62626,10,85.93,142.97,5,34784,2658,0
+N05,main,multi,3,all,5d9077f8-d2eb-4380-a351-5c2edb93d2fe,43db71de-933d-4906-913f-d27efd9e2f2c,completed,browser_failed,0,1,add product,[],61199,11867,73066,11,77.67,178.62,4,27848,2146,0
+N06,main,multi,3,all,cd4025dd-8cb6-4b8f-8f93-2755407f6d2d,1485e3f9-aa46-4be4-882f-7a1d3ad69eaf,completed,browser_failed,0,1,T 清晨的站台,[],33324,5500,38824,9,61.11,151.77,3,15562,872,0
+N07,main,multi,3,all,25ed5703-03c8-49a8-8dab-bd7cce4c4cbc,5149ae9a-c2d7-476f-8fd8-3f51fb2dd54c,completed,passed,1,1,,[],38004,8971,46975,11,65.97,150.33,4,16951,1349,0
+N08,main,multi,3,all,103b15e4-1381-4d2e-a81b-ef4f770e9efb,d7d8106a-c5d6-422b-82cd-28795757c0dc,completed,passed,1,1,,[],31897,6149,38046,11,65.5,142.92,4,14611,1799,0
+N09,main,multi,3,all,d14ac729-fe6c-4c41-9d85-831f3f8cce85,579592a2-24ab-42b8-87cf-bb07a1a4e51f,completed,passed,1,1,,[],31364,5553,36917,9,66.33,128.27,3,14518,976,0
+N10,main,multi,3,all,88b3bef0-2553-40f4-a31e-555081a71d74,,awaiting_budget,budget,0,0,,[],79162,9656,88818,16,93.34,205.23,6,36221,2519,1
+N11,main,multi,3,all,fb3e105d-68e1-4fa7-9155-cc0bae9b4377,512eb330-c83a-44f2-ac5e-d105dfdf6ff3,completed,passed,1,1,,[],32074,5952,38026,10,55.63,140.57,4,16351,1690,0
+N12,main,multi,3,all,00293cc8-daad-43ba-8214-049327ccd6f9,,failed,failed_plan_validation_failed,0,0,,[],1878,1684,3562,4,25.16,46.49,0,0,0,0
+N13,main,multi,3,all,75f7458d-504b-476c-94a8-17c35bd32c34,c56571d5-27f1-4f47-8faa-f5de283e617f,completed,passed,1,1,,[],33063,5669,38732,10,64.23,155.79,3,13993,1023,0
+N14,main,multi,3,all,997a2c42-4486-46cb-82ec-6a6898827c89,a89446c9-342f-441c-9f48-149960e9bd82,completed,passed,1,1,,[],41830,6403,48233,11,73.14,165.84,4,22070,1693,0
+N15,main,multi,3,all,ec32368a-6c5a-4e1f-bb0e-dbe523b58d26,,awaiting_budget,budget,0,0,,[],73248,8316,81564,16,98.36,244.95,7,39715,2682,2
+N16,main,multi,3,all,d6b66715-47ef-4b30-8f56-f97defa9314b,0830d895-d38f-4feb-bb08-058e378289b8,completed,browser_failed,0,1,shift names by table row,[],32100,5406,37506,10,51.8,150.36,4,16540,1583,0
+N17,main,multi,3,all,0d250cc4-c1b2-4e9a-8eb1-4519a4d7d063,fd5ed59c-7493-42d2-9abf-239616635d8d,completed,passed,1,1,,[],65456,7429,72885,16,97.55,241.2,6,31501,2003,1
+N18,main,multi,3,all,d693c261-a5f7-4173-bb67-2a8c54989a32,494a7ff4-f3a3-4793-a097-ac3ed65a74c1,completed,passed,1,1,,[],31867,6688,38555,10,80.21,184.08,3,13184,1018,0
+N19,main,multi,3,all,0fdf0965-3629-4f1a-ace9-96ed536df6bc,08039a17-4d40-4c9a-a056-47082875f5bd,completed,passed,1,1,,[],50477,7978,58455,12,86.62,180.71,5,27853,2233,0
+N20,main,multi,3,all,51489552-6de5-448c-9abf-1a11c6fe27f8,5acb4622-10df-4b98-bfbd-aeca391bf6c3,completed,passed,1,1,,[],38512,7246,45758,10,80.46,168.04,3,15597,1163,0
+N01,main,single,1,all,77627d99-9a8a-4daf-8e13-b3e26d9ac0fb,e52fb547-46e9-4714-9350-5f7d6cafbc3d,completed,passed,1,1,,[],16797,8289,25086,9,65.92,151.96,0,0,0,1
+N02,main,single,1,all,bc2d4920-0b1f-45e1-a74c-ae58a52454f6,f7103050-8fa6-4b1e-b54d-754246b6b364,completed,passed,1,1,,[],26231,7702,33933,8,51.03,127.74,0,0,0,0
+N03,main,single,1,all,feac5271-9a8e-4add-b771-924110164a4a,48cbd240-9a99-4c88-b104-998dd91acf83,completed,passed,1,1,,[],14032,8739,22771,8,67.86,152.26,0,0,0,0
+N04,main,single,1,all,ca43217d-b593-4869-9c0e-1790289e9ac2,3354df01-a406-4a7d-b68e-c821bd09ccca,completed,passed,1,1,,[],35250,22264,57514,11,130.58,231.51,0,0,0,1
+N05,main,single,1,all,484f7f3e-99e8-49fc-bfd7-62cbfbed808a,1f816f24-19a1-4191-ac2e-fa4ec45ab560,completed,browser_failed,0,1,submit order,[],26275,13057,39332,8,76.55,177.05,0,0,0,1
+N06,main,single,1,all,65b143f3-8583-49d4-9d07-e7576bfb1d65,9f36f707-15a3-4c0c-83f9-bf4893a7b034,completed,browser_failed,0,1,T 清晨的站台,[],7554,4269,11823,7,47.81,141.11,0,0,0,0
+N07,main,single,1,all,ba7870f7-99de-4b63-87a2-281e7b085a1b,a7c5bc8e-7ab9-4113-85a3-7b33af9ee272,completed,passed,1,1,,[],8625,5142,13767,6,47.4,121.34,0,0,0,0
+N08,main,single,1,all,eddc21e7-e7bc-4ec0-b571-eb7b408c2247,4a09a8a7-59ec-4b54-8712-de73416aa631,completed,passed,1,1,,[],6296,3102,9398,6,36.78,120.61,0,0,0,0
+N09,main,single,1,all,3db4e8f8-5bd2-4c77-b621-4b342ea1799b,786121a8-949b-474c-b451-399811943a5c,completed,passed,1,1,,[],7846,4209,12055,6,41.83,85.21,0,0,0,0
+N10,main,single,1,all,c0a63439-d995-4a36-849e-d916317ea2bc,,failed,failed_plan_validation_failed,0,0,,[],1833,1467,3300,4,30.05,50.32,0,0,0,0
+N11,main,single,1,all,7ab2a710-6966-46c5-b7a8-be8843ad87f8,cd33ca50-33d1-43ce-b0e5-1a767109e1f5,completed,passed,1,1,,[],7771,3138,10909,7,45.25,136.29,0,0,0,0
+N12,main,single,1,all,4ea71adc-dbd1-4286-8cbc-11ff995fdd3f,2a3a7eaf-0450-4a8a-9150-6bc49412a66c,completed,passed,1,1,,[],6627,3783,10410,7,41.49,128.56,0,0,0,0
+N13,main,single,1,all,4242b33d-2ac4-44f4-8346-330bdb8c91ca,5c56e499-e3a1-415c-bf37-2a7546e6aa64,completed,passed,1,1,,[],7116,4151,11267,6,45.46,134.24,0,0,0,0
+N14,main,single,1,all,33622e42-b19f-4996-a298-dfdb6aeea9e2,7776057e-998e-4348-9809-01c9b328d292,completed,passed,1,1,,[],7936,4549,12485,6,41.42,117.38,0,0,0,0
+N15,main,single,1,all,2fc3a154-1ae7-4a11-8bf3-10f604d77e4b,7a517227-7542-4cbf-8fa6-fc76d2d82847,completed,browser_failed,0,1,T 历史 乙丙丁戊己,[],7992,3282,11274,7,44.16,147.51,0,0,0,0
+N16,main,single,1,all,5bcaf9e2-a14e-434d-9784-9ae0426bc3b1,d6c5f84a-8196-4ea9-8e86-60437069fa58,completed,passed,1,1,,[],7333,3731,11064,6,36.23,102.99,0,0,0,0
+N17,main,single,1,all,41d54eda-499e-4dd8-8d20-1905b51a7f2f,71183f7c-2227-45ae-a40f-b2596fd0a073,completed,passed,1,1,,[],10528,4290,14818,7,47.54,134.29,0,0,0,0
+N18,main,single,1,all,33acaac3-178d-48ca-89d5-38308a45fd53,5cb5ed82-d1eb-4b27-8221-c2e63e573cca,completed,browser_failed,0,1,T 当前 A2,[],12802,6793,19595,7,63.63,177.13,0,0,0,0
+N19,main,single,1,all,644021ef-b7a9-449c-8703-7f6161d0d3e1,34f7fda1-9bf4-4c2b-b8bb-6309972601b9,completed,passed,1,1,,[],20230,7995,28225,9,66.58,186.1,0,0,0,1
+N20,main,single,1,all,68ab5a39-7850-42b9-ab55-7fb9c4643a1b,e359f56d-27f0-4c26-9614-ce9c36f31b5e,completed,passed,1,1,,[],7545,4646,12191,6,46.42,114.97,0,0,0,0
+N21,main,single,1,all,cd68ae33-3bd1-4cde-8c88-1e25c80fcdac,3f233cbb-465d-4d36-a1e9-68c55315ed59,completed,passed,1,1,,[],10193,4694,14887,7,58.01,126.89,0,0,0,0
+N22,main,single,1,all,a6506546-44ce-4ffa-b9e7-eca8440d50c1,dc941c23-e566-45af-8329-a78741fe1c94,completed,passed,1,1,,[],13006,6591,19597,8,68.0,151.01,0,0,0,0
+N23,main,single,1,all,09799216-8cb1-4b01-99fc-a10c022e2c89,f1a909c3-5db7-4fc3-af76-21f2b299a0cd,completed,passed,1,1,,[],9103,3797,12900,7,55.31,119.42,0,0,0,0
+N24,main,single,1,all,d436dba5-a4c6-40d0-bd3a-6b729b724345,55586a31-3baa-4fb6-8991-f7e07aa86465,completed,browser_failed,0,1,"ORDER ol li 海边,山顶,小镇",[],5359,2532,7891,6,35.28,101.28,0,0,0,0
+N25,main,single,1,all,03babae0-59e6-4e4f-87a7-77f6e2140caa,,awaiting_repair,human_repair,0,0,,[],24587,8021,32608,11,66.38,148.77,0,0,0,2
+N26,main,single,1,all,d50e18c4-1620-4a7c-ba34-986bd48bceff,3897a6a1-560c-4d5e-bbac-c4447e94cacf,completed,passed,1,1,,[],10374,4581,14955,7,41.58,122.25,0,0,0,0
+N27,main,single,1,all,07b15f12-344d-4354-b594-017eeeac52de,a57c645a-8236-4ad4-806e-39376714f465,completed,passed,1,1,,[],7559,4422,11981,6,42.62,108.6,0,0,0,0
+N01,main,single,2,all,4314e87e-c8df-468c-99cf-93dce6465884,9b493668-e7bb-411f-bf03-a3ea22417f27,completed,passed,1,1,,[],9493,3681,13174,7,48.22,137.26,0,0,0,0
+N02,main,single,2,all,8986a714-e1ce-40c3-bb40-e7f1b214da10,667f41d5-2c11-4082-a5e3-247e7e34c442,completed,browser_failed,0,1,undo once,[],27916,5134,33050,9,69.22,195.15,0,0,0,1
+N03,main,single,2,all,526e1b3c-310a-43ab-885a-46962f2506fc,7e786e4d-5426-4a9f-b49b-d0dd4ea80610,completed,passed,1,1,,[],28985,11142,40127,8,80.07,154.05,0,0,0,0
+N04,main,single,2,all,7defa684-cbf0-4bc4-b407-636e4b5eba50,ac3cc4c7-0b55-4647-a837-ceea3adf7104,completed,browser_failed,0,1,start round,[],27904,14121,42025,8,84.19,166.4,0,0,0,0
+N05,main,single,2,all,424b0f39-c8eb-455c-95d9-67f23fc29b6e,bc908e5c-4862-4faa-add8-72e9876fc63a,completed,browser_failed,0,1,reload retains order,[],27352,12696,40048,8,71.59,166.27,0,0,0,1
+N06,main,single,2,all,d4864d3b-d162-4e0e-a015-340bb167df0d,b0e92ad7-8d11-4f2d-8ed7-ea97db74dabe,completed,passed,1,1,,[],18262,5629,23891,9,57.21,166.63,0,0,0,1
+N07,main,single,2,all,6404d1eb-2a3d-4150-bbe6-bd65b55224b8,c836c9fb-3fce-434f-bc31-1d482999a9fa,completed,passed,1,1,,[],9521,5883,15404,6,46.6,102.07,0,0,0,0
+N08,main,single,2,all,5f2d9c63-bb44-41f6-8b93-cdda96c5d8e5,68d23c58-5043-4eb0-bac1-c38c866c931c,completed,passed,1,1,,[],7599,4254,11853,6,41.4,114.98,0,0,0,0
+N09,main,single,2,all,6995ce29-4604-4de9-bbdc-efe4dd203404,753ee0fa-a1ad-4ca9-afa7-0b4a4a745c1c,completed,passed,1,1,,[],7816,4773,12589,6,45.78,116.16,0,0,0,0
+N10,main,single,2,all,45202e5a-0c18-49f5-841d-3829ae731f2a,53e60b76-22e9-4ce8-a491-97c4e0ef6b0a,completed,passed,1,1,,[],5866,2595,8461,6,42.67,90.69,0,0,0,0
+N11,main,single,2,all,2fb191b1-0736-47de-abf5-c51d5bf9e5a0,249a5a8e-c58a-46a1-bffb-dca4721680cf,completed,passed,1,1,,[],12727,5611,18338,9,66.87,138.13,0,0,0,0
+N12,main,single,2,all,e6686639-73d9-488c-b18f-36dfc19e65c7,4b2df762-82d9-40d7-b7fe-5546487c2329,completed,passed,1,1,,[],6482,2739,9221,8,43.32,108.22,0,0,0,0
+N13,main,single,2,all,c9173dc2-0d25-4516-8fc3-10b53ede3ca5,2184d542-0986-4766-922f-1837e1c05504,completed,passed,1,1,,[],11628,5385,17013,7,61.25,109.89,0,0,0,0
+N14,main,single,2,all,d8fc82e2-cda7-4951-94e8-088108b00438,fc4476b9-ba42-4ea8-be08-3beee07c9915,completed,passed,1,1,,[],17612,6123,23735,9,57.88,143.55,0,0,0,1
+N15,main,single,2,all,5221738d-f3c7-4eac-aa13-669f188854c3,76bbe25f-8eb3-449f-b578-100a19b740a8,completed,browser_failed,0,1,T 历史 乙丙丁戊己,[],6241,3059,9300,6,34.3,96.22,0,0,0,0
+N16,main,single,2,all,f2b257f8-9e87-47db-980d-d124d53352c9,2d038102-990b-41c4-beff-d2a89481bc11,completed,passed,1,1,,[],10470,5053,15523,7,48.81,120.39,0,0,0,0
+N17,main,single,2,all,1ae61f9c-e8ec-4a28-88bb-736edc1e2575,591aab3c-f12b-4d2f-9d5a-5c5ae3350288,completed,passed,1,1,,[],11770,5543,17313,8,48.92,119.31,0,0,0,0
+N18,main,single,2,all,f7e84438-e6e4-4da5-a513-7db8ac431800,29e9a43c-a879-46ea-9c3d-9574a117e6b3,completed,passed,1,1,,[],12934,4702,17636,8,42.12,123.02,0,0,0,1
+N19,main,single,2,all,de5074b2-728e-4cb1-81cc-23b1d753edd7,60aa95ea-f394-4bb8-beb7-f268e902b3e1,completed,passed,1,1,,[],8714,5221,13935,6,46.49,102.7,0,0,0,0
+N20,main,single,2,all,120d3fd4-4c84-469e-949f-6115a0e5319c,2e3c8036-ba06-4089-af49-d296c578759b,completed,browser_failed,0,1,F 备注内容 临时,[],8109,4811,12920,6,45.02,94.45,0,0,0,0
+N01,main,single,3,all,dfd597ef-d925-4e75-ac1b-e2b665b72224,0b37017d-1ab9-4e4f-8cd1-1c8bd57db033,completed,passed,1,1,,[],12423,4450,16873,9,62.84,143.81,0,0,0,1
+N02,main,single,3,all,54e71e1d-1390-4d65-a54d-c387f72e1022,eef2bfd9-c32f-486f-82d6-43ae449a9c32,completed,passed,1,1,,[],14723,4876,19599,6,54.29,118.52,0,0,0,0
+N03,main,single,3,all,e16ea7c2-3164-4a15-ad84-dfa65dcf1592,4cd78306-4e4a-43e9-835d-feae67f77bc0,completed,passed,1,1,,[],42539,16343,58882,10,89.0,167.73,0,0,0,1
+N04,main,single,3,all,31a1d6df-92f5-4d80-aa50-9b801655742b,1583d624-ee66-490e-8c6f-f7f592c41a3d,completed,passed,1,1,,[],38317,15283,53600,10,97.31,193.14,0,0,0,1
+N05,main,single,3,all,a4c797e3-36a2-4238-97fe-28228e4441e8,ce65dd2a-d7f0-410b-b5a4-0da652473ae9,completed,browser_failed,0,1,submit order,[],52854,33145,85999,12,135.53,231.23,0,0,0,2
+N06,main,single,3,all,3df21bf7-941a-4836-94be-0eaff53e5d69,e22c411f-987c-458f-b3c9-bbbc65a89206,completed,passed,1,1,,[],9543,4449,13992,7,50.09,111.31,0,0,0,0
+N07,main,single,3,all,b2294836-8d79-409d-8a31-8a830644b925,0ecdcc80-212d-4222-8a70-fdedeecf5e72,completed,passed,1,1,,[],8106,4644,12750,6,43.52,100.38,0,0,0,0
+N08,main,single,3,all,c6c12665-6c26-48ae-a5de-e2fd981382aa,d2e85711-6201-493d-bf89-48f1d87af15d,completed,passed,1,1,,[],10023,4086,14109,7,49.59,102.82,0,0,0,0
+N09,main,single,3,all,746035db-731b-432c-af4d-df90a785ea8c,9e117cb4-ff66-4fe1-ad0d-96065c510188,completed,passed,1,1,,[],7524,4000,11524,6,46.58,102.02,0,0,0,0
+N10,main,single,3,all,01bd48fc-6a0a-4d73-999a-351fe66e1a25,,failed,failed_plan_validation_failed,0,0,,[],2123,1432,3555,4,26.09,49.93,0,0,0,0
+N11,main,single,3,all,00cd5de7-2066-451e-8b85-f571a8a37e85,13a2335f-3d16-423c-9d5d-194cd0fe79c7,completed,passed,1,1,,[],9858,4118,13976,7,41.3,99.79,0,0,0,0
+N12,main,single,3,all,9c61083e-826c-4c98-b777-9c94e2ee0b1c,c93e8303-9792-4ef9-8ec1-4fd833492b1e,completed,passed,1,1,,[],6077,2944,9021,6,37.3,95.33,0,0,0,0
+N13,main,single,3,all,26ed0043-bab6-4b42-a312-0c092ba891a4,73812259-ca36-4d39-93b8-6fc74b7a9ffe,completed,browser_failed,0,1,B 加一,[],11071,4880,15951,7,54.69,127.82,0,0,0,0
+N14,main,single,3,all,c1071312-d04a-4c85-bef8-d6ed39b3642d,29184166-137b-4ee4-880c-dd431ec9e22b,completed,passed,1,1,,[],10349,4463,14812,7,37.78,98.12,0,0,0,0
+N15,main,single,3,all,0de215ec-f6b4-4f25-9bf8-a8313104aab7,574b19e7-8332-4f85-9d5c-c20462ddd198,completed,browser_failed,0,1,T 历史 乙丙丁戊己,[],6684,3569,10253,6,46.22,128.81,0,0,0,0
+N16,main,single,3,all,911f4b98-74c6-4a57-ac8c-2f1be3f1904f,f2a5b1da-d40e-4724-a05e-cc28c6ec82c9,completed,passed,1,1,,[],9461,4786,14247,7,57.55,129.74,0,0,0,0
+N17,main,single,3,all,dde7a00c-aa0f-42a9-bf50-d9a51e6dfc8a,041fb58c-b86a-49c4-bf98-8f9c5b9cd60a,completed,passed,1,1,,[],10530,5274,15804,7,40.26,110.35,0,0,0,0
+N18,main,single,3,all,3f74b76a-3477-48b4-a2ab-1df465fc7e66,2bd7ed16-7691-4732-a955-610794416041,completed,browser_failed,0,1,T 当前 A2,[],20931,7244,28175,9,59.78,144.61,0,0,0,1
+N19,main,single,3,all,c19b1505-63a2-4bde-b112-aa9e01b6c9a4,f0e79682-6c1a-4d67-bcc0-37862a12ab62,completed,passed,1,1,,[],8934,5711,14645,6,55.19,109.67,0,0,0,0
+N20,main,single,3,all,1da854aa-b034-45b4-acbd-bb75a3a759de,0e12d7ff-8c04-447d-8c7f-00d6eeefe198,completed,passed,1,1,,[],31980,11318,43298,11,83.7,193.44,0,0,0,2
