@@ -1,0 +1,194 @@
+[
+  {
+    "lane": "multi-r1-g1",
+    "case_id": "N08",
+    "original_run": "4cdd0005-447c-4988-b211-0c7b7ea5a1b9",
+    "additional_model_calls": 0,
+    "source_sha256": "1edf6fd132d92d9a31e5b7ff8559a88a7016f59205396cb7436205507c9e46e4",
+    "stage": "source",
+    "review_fields": [
+      "action",
+      "issues"
+    ],
+    "action": "repair",
+    "target": null,
+    "issue": null,
+    "issue_codes": [
+      "updater_side_effect"
+    ]
+  },
+  {
+    "lane": "multi-r1-g1",
+    "case_id": "N13",
+    "original_run": "a2712126-4631-4a03-a2c6-d50230ee333b",
+    "additional_model_calls": 0,
+    "source_sha256": "8237c00d21eae9274d055c6565072188cbcd9266697c423d929a873d8814e2a0",
+    "stage": "browser",
+    "review_fields": [
+      "file",
+      "issue",
+      "type"
+    ],
+    "action": null,
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "缺失文件：src/App.tsx 从 './hooks/generatedAppStorage' 导入 generatedAppStorage 并调用 getItem/setItem，但交付内容中未提供 src/hooks/generatedAppStorage.ts，导致模块无法解析、应用无法编译运行。同时 src/main.tsx（挂载入口与样式引入）也未提供，需补齐这两个实际文件，确保可编译且 localStorage 读写可通过 try/catch 抛错以触发写入失败提示路径。",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "multi-r1-g2",
+    "case_id": "N15",
+    "original_run": "d06afeb7-669f-42c7-b5e7-4d434b4efbb4",
+    "additional_model_calls": 0,
+    "source_sha256": "5adbb90232a31e79c762650acd8afe000c24da6381ac57ceaad09b678515b52f",
+    "stage": "build",
+    "review_fields": [
+      "action",
+      "file",
+      "issue"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "候选文件未提供 src/hooks/generatedAppStorage.ts，但 src/App.tsx 依赖其中的 generatedAppStorage；同时 src/hooks/useAppState.ts 缺失（定位目标要求）。验收中的保存/读取与写入失败提示无法确认实现。需补齐存储适配器模块（含 getItem/setItem、异常与失败返回），或改为在 App.tsx 内直接安全使用 localStorage。",
+    "build": false
+  },
+  {
+    "lane": "multi-r2-g1",
+    "case_id": "N11",
+    "original_run": "cac79485-e70a-45c7-8212-433afdd689dd",
+    "additional_model_calls": 0,
+    "source_sha256": "276b72e8e22952e01b374bd9ce8bac3b46c5b5f30eb034e93699ec2dd367aefd",
+    "stage": "browser",
+    "review_fields": [
+      "action",
+      "file",
+      "issue",
+      "type"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "交付文件清单缺少 src/hooks/generatedAppStorage.ts（useAppState.ts 直接 import { generatedAppStorage } from './generatedAppStorage'），该存储适配器的 getItem/setItem 接口无法核对，持久化与写入失败检测验收项存在构建/运行风险。另 src/app.css 在结果样式后被截断，需确认样式文件完整。请补充并核对 generatedAppStorage.ts，并确认 app.css 完整。",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "multi-r2-g1",
+    "case_id": "N19",
+    "original_run": "3a8e4d79-5677-4635-8a5a-e5781cc64248",
+    "additional_model_calls": 0,
+    "source_sha256": "08f2b767bb0800a1956ed395a9defb06814e8fe96abf7bc7f91841d283efc39c",
+    "stage": "browser",
+    "review_fields": [
+      "action",
+      "file",
+      "issue"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "候选交付中 src/App.tsx 引用了 './hooks/generatedAppStorage' 导出的 generatedAppStorage，但 files 中未提供该文件内容，无法确认其存在、导出形态及 localStorage 前缀封装是否正确；同时 src/App.tsx 内容截断（末尾停在 <h1 className=\"app__title\">表格清空</h1> 附近，未闭合返回 JSX），文件不完整无法构建。需补齐完整可编译的 src/App.tsx 与 src/hooks/generatedAppStorage.ts（包含 getItem/setItem 并对 setItem 失败抛错以便页面显示写入失败提示）。另 src/hooks/useAppState.ts 若被模板/构建引用也需提供，或确认无用。",
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "multi-r3-g0",
+    "case_id": "N10",
+    "original_run": "643f1c8f-772f-4747-9e86-10b3e11480d0",
+    "additional_model_calls": 0,
+    "source_sha256": "ae20c90258634a4cf67ba2064a63084c3e51e79ae826df3601874bd883a776e8",
+    "stage": "browser",
+    "review_fields": [
+      "action",
+      "file",
+      "issues"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": null,
+    "build": true,
+    "native_preview": true,
+    "browser": "sample_checks_passed",
+    "stop": null
+  },
+  {
+    "lane": "multi-r3-g1",
+    "case_id": "N08",
+    "original_run": "ba650915-5f00-40fb-9a9a-fdddb1227f58",
+    "additional_model_calls": 0,
+    "source_sha256": "86d63082c73e9ad8098b09a08f4c941a6788aafd9b93d45e6d9f1a7aa8881a90",
+    "stage": "browser",
+    "review_fields": [
+      "action",
+      "file",
+      "issue"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "缺少项目存储适配器 generatedAppStorage.ts 的实现文件，导致 useAppState.ts 的 import 无法解析、应用无法运行；请补全该适配器并确保其使用共享 origin 的 localStorage、键为 briefings。另：src/App.tsx 额外引入「清空全部简报」按钮与「第一条」标记，超出已批准范围，应移除只保留「删除河岸简报」按钮；src/app.css 交付内容疑似被截断，请检查文件完整性。",
+    "build": true,
+    "native_preview": true,
+    "browser": "check_incomplete",
+    "stop": "T 河岸简报"
+  },
+  {
+    "lane": "multi-r3-g1",
+    "case_id": "N13",
+    "original_run": "4247a9d4-e677-48da-a878-ed5b1aa2dfd8",
+    "additional_model_calls": 0,
+    "source_sha256": "8221ffb04f799cb4154754f6e1421ba3a2d8fdbd6864e948fc5df9c2c6dfdc28",
+    "stage": "source",
+    "review_fields": [
+      "action",
+      "file",
+      "issue",
+      "type"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "缺少存储适配器文件 src/hooks/generatedAppStorage.ts 的实现，但 src/hooks/useAppState.ts 通过 import { generatedAppStorage } from './generatedAppStorage' 依赖它导出 getItem/setItem。该文件缺失或未提供内容，将导致构建失败、类型无法解析，持久化读回、写入失败提示等验收点均无法验证；同时 src/main.tsx 入口挂载文件也未提供，无法确认应用是否挂载渲染。需补齐 generatedAppStorage.ts（导出 generatedAppStorage，包含 getItem 读取与 setItem 写入，setItem 在 localStorage 写入失败时抛出异常以便 hook 捕获显示提示）和 src/main.tsx 入口挂载，之后再复核全部验收点。",
+    "issue_codes": [
+      "updater_side_effect"
+    ]
+  },
+  {
+    "lane": "multi-r3-g2",
+    "case_id": "N05",
+    "original_run": "95f9070b-6b19-4dfb-b594-58d096736689",
+    "additional_model_calls": 0,
+    "source_sha256": "366469a12d31c08486293f4d2f5324c8359ca4ffc02d2593de36e32029435ac4",
+    "stage": "build",
+    "review_fields": [
+      "action",
+      "file",
+      "issue"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "交接材料声明订单通过 src/hooks/generatedAppStorage.ts 读写 localStorage，但交付文件清单中缺少该文件内容（仅 src/App.tsx、src/app.css、src/hooks/useAppState.ts、readme.md），而 useAppState 直接 import { generatedAppStorage } from './generatedAppStorage'，缺失将导致构建失败且无法验收 localStorage 读写与写失败保留购物车。请补齐该存储适配器文件（提供 getItem/setItem 封装，setItem 抛错时向调用方传递错误），或改为在 useAppState 内直接使用 localStorage 并在写失败路径抛出错误。",
+    "build": false
+  },
+  {
+    "lane": "multi-r3-g2",
+    "case_id": "N15",
+    "original_run": "1e850579-7be0-470a-af4e-92827689e29c",
+    "additional_model_calls": 0,
+    "source_sha256": "ef2233e4725ec0f40d65676f62e82cf7691319a7a98dc208017e6101464b54ee",
+    "stage": "source",
+    "review_fields": [
+      "action",
+      "file",
+      "issue"
+    ],
+    "action": "repair",
+    "target": "src/hooks/generatedAppStorage.ts",
+    "issue": "候选文件集未包含 useAppState.ts 所导入的 src/hooks/generatedAppStorage.ts（缺失该文件，也未提交其实现），因此无法确认存储适配器确实读写 localStorage 键 keyHistory、写入失败时会抛出异常，无法满足刷新读回与写入失败提示的验收条件。请补充 src/hooks/generatedAppStorage.ts 的实现，确保 getItem/setItem 代理到 localStorage 并在异常时抛出。",
+    "issue_codes": [
+      "updater_side_effect"
+    ]
+  }
+]
