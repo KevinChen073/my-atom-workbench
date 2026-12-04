@@ -13,10 +13,11 @@ def dist(values):
 def aggregate(rows):
  return {'n':len(rows),**{k:sum(r[k] for r in rows) for k in ('passed','built','tokens','calls','responses','input_tokens','output_tokens','fix_rounds','reviewed','review_rework')},
  'cost_per_pass':round(sum(r['tokens'] for r in rows)/sum(r['passed'] for r in rows),1) if any(r['passed'] for r in rows) else None,
- 'outcomes':dict(Counter(r['outcome'] for r in rows)),'stages':{stage:sum(r[stage] for r in rows) for stage in ('clarify','clarity_gate','plan','code_loop','review')},
+ 'outcomes':dict(Counter(r['outcome'] for r in rows)),'stages':{stage:sum(r[stage] for r in rows) for stage in ('clarify','clarity_gate','plan','code_loop','review','locate','handoff') if stage in rows[0]},
  'timing':{k:dist([r[k] for r in rows]) for k in ('wall_seconds','native_seconds','model_seconds','calls','tokens')}}
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('work',type=Path);ap.add_argument('data',type=Path);ap.add_argument('out',type=Path);a=ap.parse_args();out=a.out;out.mkdir(parents=True,exist_ok=True)
+ ap=argparse.ArgumentParser();ap.add_argument('work',type=Path);ap.add_argument('data',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--deployment',action='store_true');a=ap.parse_args();out=a.out;out.mkdir(parents=True,exist_ok=True)
+ stages=('clarify','clarity_gate','plan','code_loop','review')+(('locate','handoff') if a.deployment else ())
  dataset=[json.loads(s) for s in (Path(__file__).resolve().parents[2]/'dataset/myatom/v2/cases.jsonl').read_text('utf8').splitlines()]
  rows=[];calls=[];traces=[];seeds=[];started=[];ended=[]
  for p in sorted(a.work.glob('*-r?-g?/[0-9][0-9].json')):
@@ -31,6 +32,8 @@ def main():
     if typ=='model_response':
      responses+=1;node=terminal_node=payload['node'];ip=payload['prompt_tokens'];op=payload['completion_tokens'];duration=(ts-start).total_seconds() if start else 0
      calls.append({**key,'call':responses,'node':node,'role':('single' if arm=='single' else 'reviewer' if node=='review' else 'coder' if node=='code_loop' else 'planner'),'input':ip,'output':op,'total':ip+op,'seconds':round(duration,3),'finish':payload.get('finish_reason')})
+     if a.deployment and arm=='multi':
+      calls[-1]['role']={'handoff':'handoff','locate':'location','code_loop':'coding','review':'verification'}.get(node,'clarification')
      inp+=ip;answer+=op;usage[node]+=ip+op;secs+=duration;start=None
     if typ=='experiment_review':reviewed+=1;rework+=int(payload.get('repair',False))
     if typ in ('plan_validation_failed','source_validation_failed','model_error','model_output_issue','experiment_review','business_data_check','build_harness','failed','version_saved','build_diagnosis','clarity_result'):
@@ -50,6 +53,9 @@ def main():
    if t.get('driver_error'):outcome='driver:'+t['driver_error']
    rows.append({**key,'title':dataset[n-1].get('title') or dataset[n-1]['task'],'run_id':r['id'],'version_id':r['version_id'],'outcome':outcome,'built':int(built),'passed':int(passed),'browser_stop':browser.get('stopped_at'),'calls':r['model_calls'],'responses':responses,'tokens':r['tokens_used'],'input_tokens':inp,'output_tokens':answer,**{k:usage[k] for k in ('clarify','clarity_gate','plan','code_loop','review')},'fix_rounds':r['fix_rounds'],'reviewed':reviewed,'review_rework':rework,'model_seconds':round(secs,2),'native_seconds':t['elapsed_seconds'],'wall_seconds':t['wall_seconds']})
    started.append(datetime.fromisoformat(r['created_at']));ended.append(datetime.fromisoformat(r['updated_at']))
+   if a.deployment:
+    rows[-1].update({k:usage[k] for k in stages})
+    assert sum(rows[-1][k] for k in stages)==r['tokens_used']
    traces.append({**key,'run_id':r['id'],'version_id':r['version_id'],'decisions':t.get('decisions'),'native_error':t.get('native_error'),'browser':{k:browser[k] for k in ('status','checks','http','stopped_at','error_type') if k in browser},'events':trace})
  assert len(rows)==120 and len({r['run_id'] for r in rows})==120 and len(seeds)==6
  pairs={};summary={};rounds={}

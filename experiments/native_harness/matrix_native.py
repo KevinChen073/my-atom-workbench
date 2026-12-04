@@ -14,7 +14,11 @@ def serve(a):
     sys.path.insert(0,str(a.source.resolve()))
     install_plan(True,True);install_read()
     if a.intent:install_clarity()
-    install_roles(a.arm)
+    if a.deployment:
+        from deployment_roles import install
+        install(a.arm)
+    else:
+        install_roles(a.arm)
     import uvicorn
     uvicorn.run('backend.api:app',host='127.0.0.1',port=a.port,access_log=False,loop='asyncio',http='h11',ws='none',log_level='error')
 def seed_project(http,source_db,local_db):
@@ -37,6 +41,9 @@ def lane(a,job):
     env={**os.environ,'MYATOM_DATA_DIR':str(data),'WORKBENCH_ORIGIN':url,'APP_ENV':'local','PYTHONDONTWRITEBYTECODE':'1','BENCH_HOST_ISOLATED':'1','PYTHONUTF8':'1'}
     command=[sys.executable,str(Path(__file__).resolve()),str(a.source),'--serve','--port',str(port),'--arm',arm]
     if a.intent:command.append('--intent')
+    if a.deployment:
+        command.append('--deployment')
+        env.update(MODEL_REASONING_EFFORT='none', MODEL_CODE_REASONING_EFFORT='none')
     with (folder/'service.log').open('a',encoding='utf8') as log:
         server=subprocess.Popen(command,env=env,stdout=log,stderr=log)
         try:
@@ -72,9 +79,15 @@ def main():
     tmp=Path(tempfile.gettempdir())
     p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('--serve',action='store_true');p.add_argument('--arm',choices=['single','multi']);p.add_argument('--intent',action='store_true');p.add_argument('--port',type=int,default=18740)
     p.add_argument('--work',type=Path,default=ROOT/'.work/dec04-matrix');p.add_argument('--data',type=Path,default=tmp/'myatom-native-dec04-matrix');p.add_argument('--npm-cache',type=Path,default=tmp/'myatom-native-batch-dec03-v1/npm-cache/_cacache');p.add_argument('--seed-db',type=Path,default=tmp/'myatom-native-dec03-20x3/r1-lane0/myatom.sqlite3');p.add_argument('--jobs',type=int,default=9)
+    p.add_argument('--deployment',action='store_true',help='Use isolated role workers and sender handoffs vs a staged actor')
     a=p.parse_args();sys.path[:0]=[str(a.source.resolve()),str(ROOT)]
     sys.path.append(str(a.source/'.venv/Lib/site-packages'))
     if a.serve:serve(a);return
+    if a.deployment and (a.work.resolve()==(ROOT/'.work/dec04-matrix').resolve() or a.data.resolve()==(tmp/'myatom-native-dec04-matrix').resolve()):
+        p.error('--deployment requires separate --work and --data directories')
+    if a.deployment:
+        os.environ['MYATOM_DATA_DIR']=str((a.data/'controller').resolve())
+        from tests.live_examples_smoke import plan_gaps  # Initialize the upstream app before launching lane threads.
     a.cfg=dotenv_values(a.source/'.env');a.cases=[json.loads(l) for l in (ROOT/'dataset/myatom/v2/cases.jsonl').read_text('utf8').splitlines()]
     jobs=[]
     for rep in (1,2,3):
