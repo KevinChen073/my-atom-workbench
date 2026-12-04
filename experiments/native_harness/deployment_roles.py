@@ -4,6 +4,7 @@ Each multi-role activation gets a fresh local worker over private JSON-lines pip
 Only its host broker has access to the run's native model gateway.
 """
 import json
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -77,6 +78,16 @@ def worker_env():
             "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}
 
 
+def recent_outputs(store, rid):
+    # Native operation keys are write-once. Each completed business call has its own key.
+    with sqlite3.connect(Path(store.path).resolve().as_uri() + "?mode=ro", uri=True) as db:
+        rows = db.execute(
+            "select result_json from operations where run_id=? and operation_key glob 'deployment:output:*' "
+            "order by rowid desc limit 2", (rid,)
+        ).fetchall()
+    return [json.loads(row[0]) for row in reversed(rows)]
+
+
 def install(arm):
     from backend.model import ModelGateway
     original = ModelGateway.generate
@@ -88,7 +99,7 @@ def install(arm):
             envelope_key = "deployment:input:" + stage + ":" + step
             history = store.operation_get(rid, envelope_key)
             if history is None:
-                history = store.operation_get(rid, "deployment:history") or {"entries": []}
+                history = {"entries": recent_outputs(store, rid)}
                 store.operation_set(rid, envelope_key, history)
             entries = history["entries"]
             sender = entries[-1]["role"] if entries and entries[-1]["role"] != role else None
@@ -105,7 +116,7 @@ def install(arm):
             result = run_worker(job, request) if arm == "multi" else enact(job, request)
             entry = {"role": role, "stage": stage, "input": context[:HISTORY_LIMIT],
                      "output": encode(result)[:HISTORY_LIMIT]}
-            store.operation_set(rid, "deployment:history", {"entries": (entries + [entry])[-2:]})
+            store.operation_set(rid, "deployment:output:" + stage + ":" + step, entry)
             return result
 
         cached = store.cache_get(rid, node, key)

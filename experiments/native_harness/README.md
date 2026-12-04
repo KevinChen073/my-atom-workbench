@@ -35,4 +35,26 @@ python experiments/native_harness/summarize.py $work $data .work/native-matrix-r
 
 单 Agent 在澄清、计划、实现、评审之间传递自身阶段摘要。多 Agent 由规划、实现和独立评审三个角色组成，各有角色指令及私有阶段摘要；通过已确认问答、批准计划、候选代码和评审意见交接。两组均有首次候选评审、最多一次评审要求的返工，再进入相同原生源码和构建检查。部分计划会在流转到评审前终止。框架默认网关每次发起新的模型请求，角色上下文通过显式状态传递。此对照覆盖固定编排的角色分工。
 
+## 测试跨进程角色交接
+
+在上节的工作台根目录、Python 依赖和 Chromium 环境中运行。为新批次选择独立目录。两组共用同一模型网关和 run 级预算。多角色每次跨角色时，调用模型生成交接摘要，下一角色同时使用摘要和最多两段上下游记录；单角色直接消费阶段状态。过程隔离通过本地标准输入输出实现。运行条件与验收口径见[冻结协议](../../evaluations/agent/myatom/2026-12-04-deployment/protocol.md)。
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:APP_ENV = 'local'
+$env:PYTHONPATH = Join-Path $env:TEMP 'myatom-native-deps-dec03'
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $env:TEMP 'myatom-workbench-browsers'
+# 仅用于本地已隔离的评测宿主。浏览器在客户端进程启动，因此客户端也需要该变量。
+$env:BENCH_HOST_ISOLATED = '1'
+$work = '.work/deployment-comparison-new'
+$data = Join-Path $env:TEMP 'myatom-deployment-comparison-new'
+python experiments/native_harness/check_deployment.py $repo
+if ($LASTEXITCODE -ne 0) { throw '角色交接契约检查失败' }
+python -c "import sys;sys.path.insert(0,'experiments/native_harness');from calibrate import fixture,probe,NEW;assert all((probe(NEW,'bulletin',fixture('bulletin',b))['status']=='sample_checks_passed')!=b for b in (False,True))"
+if ($LASTEXITCODE -ne 0) { throw '浏览器验收器对照失败' }
+python experiments/native_harness/matrix_native.py $repo --deployment --intent --work $work --data $data --port 19600 --jobs 12 --npm-cache $cache --seed-db "$inputs/seed.sqlite3"
+python experiments/native_harness/summarize.py $work $data .work/deployment-results --deployment
+```
+
 `drafts.py` 只读数据库，在完整初稿上复验源码和业务数据检查。`recover_review.py` 对 R1 的 N01、N03、N04、N05 中因评审截断退出的初稿执行原生检查、构建和浏览器回放，额外模型调用为零。诊断数据单独归档。
