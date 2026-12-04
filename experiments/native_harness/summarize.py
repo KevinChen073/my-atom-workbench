@@ -19,12 +19,25 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('work',type=Path);ap.add_argument('data',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--deployment',action='store_true');a=ap.parse_args();out=a.out;out.mkdir(parents=True,exist_ok=True)
  stages=('clarify','clarity_gate','plan','code_loop','review')+(('locate','handoff') if a.deployment else ())
  dataset=[json.loads(s) for s in (Path(__file__).resolve().parents[2]/'dataset/myatom/v2/cases.jsonl').read_text('utf8').splitlines()]
- rows=[];calls=[];traces=[];seeds=[];started=[];ended=[]
+ rows=[];calls=[];traces=[];seeds=[];started=[];ended=[];handoffs=[]
  for p in sorted(a.work.glob('*-r?-g?/[0-9][0-9].json')):
   arm,rep,group=p.parent.name.split('-');rep=int(rep[1:]);t=json.loads(p.read_text('utf8'));n=t['trial'];key={'arm':arm,'rep':rep,'case_id':f'N{n:02}'}
   with sqlite3.connect((a.data/p.parent.name/'myatom.sqlite3').resolve().as_uri()+'?mode=ro',uri=True) as db:
    db.row_factory=sqlite3.Row;r=db.execute('select * from runs where id=?',(t['run_id'],)).fetchone()
    assert r and r['tokens_used']==t['tokens'] and r['model_calls']==t['attempts']
+   if a.deployment and arm=='multi':
+    envelopes=db.execute("select operation_key,result_json from operations where run_id=? and operation_key glob 'deployment:input:*' order by rowid",(r['id'],))
+    for op,raw in envelopes:
+     _,_,stage,step=op.split(':',3)
+     history=json.loads(raw)['entries']
+     role={'locate':'location','review':'verification','code_loop':'coding'}.get(stage,'clarification')
+     if not history or history[-1]['role']==role:continue
+     received=db.execute("select 1 from node_outputs where run_id=? and node='handoff' and cache_key=?",(r['id'],stage+':'+step)).fetchone()
+     completed=db.execute("select 1 from operations where run_id=? and operation_key=?",(r['id'],'deployment:output:'+stage+':'+step)).fetchone()
+     handoffs.append({**key,'run_id':r['id'],'from_role':history[-1]['role'],'to_role':role,'step':step,
+                      'history_stages':','.join(h['stage'] for h in history),
+                      'history_chars':sum(len(h['input'])+len(h['output']) for h in history),
+                      'handoff_json_cached':int(bool(received)),'receiving_work_completed':int(bool(completed))})
    start=None;secs=0;usage=Counter();trace=[];reviewed=rework=0;inp=answer=0;responses=0;terminal_node=''
    for ev in db.execute('select seq,at,type,payload_json from events where run_id=? order by seq',(r['id'],)):
     payload=json.loads(ev['payload_json']);typ=ev['type'];ts=datetime.fromisoformat(ev['at'])
@@ -36,6 +49,8 @@ def main():
       calls[-1]['role']={'handoff':'handoff','locate':'location','code_loop':'coding','review':'verification'}.get(node,'clarification')
      inp+=ip;answer+=op;usage[node]+=ip+op;secs+=duration;start=None
     if typ=='experiment_review':reviewed+=1;rework+=int(payload.get('repair',False))
+    if a.deployment and typ=='budget_exceeded':
+     trace.append({'seq':ev['seq'],'event':typ,'kind':payload.get('kind')})
     if typ in ('plan_validation_failed','source_validation_failed','model_error','model_output_issue','experiment_review','business_data_check','build_harness','failed','version_saved','build_diagnosis','clarity_result'):
      trace.append({'seq':ev['seq'],'event':typ,**{k:payload[k] for k in ('reason_code','category','decision','repair','file','ok','complete','stop_code') if k in payload}})
    assert sum(usage.values())==r['tokens_used'] and 'unknown' not in usage
@@ -78,4 +93,5 @@ def main():
  table(out/'trials.csv',rows);table(out/'calls.csv',calls);table(out/'by-case.csv',by_case);table(out/'pairs.csv',perpair);lines(out/'traces.jsonl',traces);dump(out/'fixtures.json',seeds)
  dump(out/'summary.json',{'arms':summary,'rounds':rounds,'paired':categories,'multi_minus_single_pp':round(100*statistics.mean(deltas),2),'paired_case_bootstrap_95_pp':[round(boot[249],2),round(boot[9749],2)],'native_batch_span_seconds':round((max(ended)-min(started)).total_seconds(),2)})
  print('verified',len(rows),'runs',len(calls),'responses',dict(categories))
+ if a.deployment:table(out/'handoffs.csv',handoffs)
 if __name__=='__main__':main()

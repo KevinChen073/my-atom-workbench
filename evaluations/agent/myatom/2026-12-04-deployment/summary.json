@@ -1,0 +1,470 @@
+{
+  "arms": {
+    "single": {
+      "n": 60,
+      "passed": 46,
+      "built": 56,
+      "tokens": 1521542,
+      "calls": 457,
+      "responses": 457,
+      "input_tokens": 940487,
+      "output_tokens": 581055,
+      "fix_rounds": 29,
+      "reviewed": 57,
+      "review_rework": 26,
+      "cost_per_pass": 33077.0,
+      "outcomes": {
+        "passed": 46,
+        "failed:plan": 3,
+        "browser": 10,
+        "awaiting_repair:source_validation_failed": 1
+      },
+      "stages": {
+        "clarify": 35948,
+        "clarity_gate": 34290,
+        "plan": 106658,
+        "code_loop": 894297,
+        "review": 257839,
+        "locate": 192510,
+        "handoff": 0
+      },
+      "timing": {
+        "wall_seconds": {
+          "mean": 117.41,
+          "median": 110.35,
+          "p95": 196.29
+        },
+        "native_seconds": {
+          "mean": 112.06,
+          "median": 102.78,
+          "p95": 183.32
+        },
+        "model_seconds": {
+          "mean": 62.62,
+          "median": 54.83,
+          "p95": 129.76
+        },
+        "calls": {
+          "mean": 7.62,
+          "median": 7.0,
+          "p95": 11
+        },
+        "tokens": {
+          "mean": 25359.03,
+          "median": 19004.5,
+          "p95": 68717
+        }
+      }
+    },
+    "multi": {
+      "n": 60,
+      "passed": 18,
+      "built": 19,
+      "tokens": 3760763,
+      "calls": 702,
+      "responses": 702,
+      "input_tokens": 3207857,
+      "output_tokens": 552906,
+      "fix_rounds": 24,
+      "reviewed": 38,
+      "review_rework": 25,
+      "cost_per_pass": 208931.3,
+      "outcomes": {
+        "awaiting_budget": 28,
+        "passed": 18,
+        "failed:review": 10,
+        "failed:plan": 2,
+        "failed:handoff": 1,
+        "browser": 1
+      },
+      "stages": {
+        "clarify": 34943,
+        "clarity_gate": 32707,
+        "plan": 103973,
+        "code_loop": 916002,
+        "review": 466714,
+        "locate": 300417,
+        "handoff": 1906007
+      },
+      "timing": {
+        "wall_seconds": {
+          "mean": 144.31,
+          "median": 141.46,
+          "p95": 195.91
+        },
+        "native_seconds": {
+          "mean": 143.09,
+          "median": 140.72,
+          "p95": 195.9
+        },
+        "model_seconds": {
+          "mean": 79.68,
+          "median": 83.44,
+          "p95": 103.85
+        },
+        "calls": {
+          "mean": 11.7,
+          "median": 11.0,
+          "p95": 15
+        },
+        "tokens": {
+          "mean": 62679.38,
+          "median": 65537.5,
+          "p95": 88637
+        }
+      }
+    }
+  },
+  "rounds": {
+    "single": {
+      "1": {
+        "n": 20,
+        "passed": 16,
+        "built": 19,
+        "tokens": 472989,
+        "calls": 146,
+        "responses": 146,
+        "input_tokens": 293497,
+        "output_tokens": 179492,
+        "fix_rounds": 7,
+        "reviewed": 19,
+        "review_rework": 8,
+        "cost_per_pass": 29561.8,
+        "outcomes": {
+          "passed": 16,
+          "failed:plan": 1,
+          "browser": 3
+        },
+        "stages": {
+          "clarify": 11502,
+          "clarity_gate": 10616,
+          "plan": 38584,
+          "code_loop": 272754,
+          "review": 82652,
+          "locate": 56881,
+          "handoff": 0
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 120.9,
+            "median": 114.98,
+            "p95": 190.36
+          },
+          "native_seconds": {
+            "mean": 114.22,
+            "median": 105.19,
+            "p95": 183.32
+          },
+          "model_seconds": {
+            "mean": 59.56,
+            "median": 54.39,
+            "p95": 114.74
+          },
+          "calls": {
+            "mean": 7.3,
+            "median": 7.0,
+            "p95": 11
+          },
+          "tokens": {
+            "mean": 23649.45,
+            "median": 15474.5,
+            "p95": 68869
+          }
+        }
+      },
+      "2": {
+        "n": 20,
+        "passed": 16,
+        "built": 19,
+        "tokens": 522779,
+        "calls": 162,
+        "responses": 162,
+        "input_tokens": 322151,
+        "output_tokens": 200628,
+        "fix_rounds": 14,
+        "reviewed": 20,
+        "review_rework": 8,
+        "cost_per_pass": 32673.7,
+        "outcomes": {
+          "passed": 16,
+          "browser": 3,
+          "awaiting_repair:source_validation_failed": 1
+        },
+        "stages": {
+          "clarify": 11994,
+          "clarity_gate": 11306,
+          "plan": 33713,
+          "code_loop": 304799,
+          "review": 86769,
+          "locate": 74198,
+          "handoff": 0
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 129.29,
+            "median": 115.09,
+            "p95": 200.02
+          },
+          "native_seconds": {
+            "mean": 122.91,
+            "median": 106.3,
+            "p95": 196.27
+          },
+          "model_seconds": {
+            "mean": 63.38,
+            "median": 54.09,
+            "p95": 131.93
+          },
+          "calls": {
+            "mean": 8.1,
+            "median": 7.0,
+            "p95": 11
+          },
+          "tokens": {
+            "mean": 26138.95,
+            "median": 21965.0,
+            "p95": 60570
+          }
+        }
+      },
+      "3": {
+        "n": 20,
+        "passed": 14,
+        "built": 18,
+        "tokens": 525774,
+        "calls": 149,
+        "responses": 149,
+        "input_tokens": 324839,
+        "output_tokens": 200935,
+        "fix_rounds": 8,
+        "reviewed": 18,
+        "review_rework": 10,
+        "cost_per_pass": 37555.3,
+        "outcomes": {
+          "passed": 14,
+          "failed:plan": 2,
+          "browser": 4
+        },
+        "stages": {
+          "clarify": 12452,
+          "clarity_gate": 12368,
+          "plan": 34361,
+          "code_loop": 316744,
+          "review": 88418,
+          "locate": 61431,
+          "handoff": 0
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 102.02,
+            "median": 91.53,
+            "p95": 184.04
+          },
+          "native_seconds": {
+            "mean": 99.05,
+            "median": 89.95,
+            "p95": 177.2
+          },
+          "model_seconds": {
+            "mean": 64.92,
+            "median": 55.63,
+            "p95": 123.79
+          },
+          "calls": {
+            "mean": 7.45,
+            "median": 7.0,
+            "p95": 11
+          },
+          "tokens": {
+            "mean": 26288.7,
+            "median": 18231.5,
+            "p95": 65209
+          }
+        }
+      }
+    },
+    "multi": {
+      "1": {
+        "n": 20,
+        "passed": 5,
+        "built": 5,
+        "tokens": 1298995,
+        "calls": 236,
+        "responses": 236,
+        "input_tokens": 1112437,
+        "output_tokens": 186558,
+        "fix_rounds": 9,
+        "reviewed": 12,
+        "review_rework": 7,
+        "cost_per_pass": 259799.0,
+        "outcomes": {
+          "awaiting_budget": 11,
+          "passed": 5,
+          "failed:review": 3,
+          "failed:plan": 1
+        },
+        "stages": {
+          "clarify": 11744,
+          "clarity_gate": 10966,
+          "plan": 32574,
+          "code_loop": 308205,
+          "review": 160891,
+          "locate": 108552,
+          "handoff": 666063
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 151.66,
+            "median": 159.38,
+            "p95": 195.91
+          },
+          "native_seconds": {
+            "mean": 150.46,
+            "median": 157.71,
+            "p95": 195.9
+          },
+          "model_seconds": {
+            "mean": 78.17,
+            "median": 83.75,
+            "p95": 102.87
+          },
+          "calls": {
+            "mean": 11.8,
+            "median": 12.5,
+            "p95": 15
+          },
+          "tokens": {
+            "mean": 64949.75,
+            "median": 70738.0,
+            "p95": 88264
+          }
+        }
+      },
+      "2": {
+        "n": 20,
+        "passed": 7,
+        "built": 7,
+        "tokens": 1328658,
+        "calls": 243,
+        "responses": 243,
+        "input_tokens": 1135273,
+        "output_tokens": 193385,
+        "fix_rounds": 9,
+        "reviewed": 14,
+        "review_rework": 10,
+        "cost_per_pass": 189808.3,
+        "outcomes": {
+          "passed": 7,
+          "awaiting_budget": 10,
+          "failed:review": 2,
+          "failed:plan": 1
+        },
+        "stages": {
+          "clarify": 11722,
+          "clarity_gate": 10954,
+          "plan": 37934,
+          "code_loop": 327005,
+          "review": 155669,
+          "locate": 105710,
+          "handoff": 679664
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 156.91,
+            "median": 164.15,
+            "p95": 212.39
+          },
+          "native_seconds": {
+            "mean": 155.36,
+            "median": 160.73,
+            "p95": 212.38
+          },
+          "model_seconds": {
+            "mean": 79.52,
+            "median": 84.69,
+            "p95": 103.85
+          },
+          "calls": {
+            "mean": 12.15,
+            "median": 12.0,
+            "p95": 16
+          },
+          "tokens": {
+            "mean": 66432.9,
+            "median": 72587.0,
+            "p95": 88795
+          }
+        }
+      },
+      "3": {
+        "n": 20,
+        "passed": 6,
+        "built": 7,
+        "tokens": 1133110,
+        "calls": 223,
+        "responses": 223,
+        "input_tokens": 960147,
+        "output_tokens": 172963,
+        "fix_rounds": 6,
+        "reviewed": 12,
+        "review_rework": 8,
+        "cost_per_pass": 188851.7,
+        "outcomes": {
+          "passed": 6,
+          "failed:handoff": 1,
+          "awaiting_budget": 7,
+          "failed:review": 5,
+          "browser": 1
+        },
+        "stages": {
+          "clarify": 11477,
+          "clarity_gate": 10787,
+          "plan": 33465,
+          "code_loop": 280792,
+          "review": 150154,
+          "locate": 86155,
+          "handoff": 560280
+        },
+        "timing": {
+          "wall_seconds": {
+            "mean": 124.36,
+            "median": 126.09,
+            "p95": 155.83
+          },
+          "native_seconds": {
+            "mean": 123.47,
+            "median": 125.28,
+            "p95": 155.81
+          },
+          "model_seconds": {
+            "mean": 81.34,
+            "median": 82.4,
+            "p95": 107.42
+          },
+          "calls": {
+            "mean": 11.15,
+            "median": 10.5,
+            "p95": 14
+          },
+          "tokens": {
+            "mean": 56655.5,
+            "median": 57056.0,
+            "p95": 84778
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "single_only": 31,
+    "both": 15,
+    "neither": 11,
+    "multi_only": 3
+  },
+  "multi_minus_single_pp": -46.67,
+  "paired_case_bootstrap_95_pp": [
+    -60.0,
+    -33.33
+  ],
+  "native_batch_span_seconds": 1753.66
+}
